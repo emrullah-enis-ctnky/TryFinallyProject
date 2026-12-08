@@ -3,22 +3,25 @@ import "./globals.css";
 
 import { Providers } from "@/components/Providers";
 import { Toaster } from "sonner";
+import { getMessages } from "@/i18n/server";
 
-export const metadata: Metadata = {
-  title: "TryFinally — Yeni Başlayanlar İçin Kodlama ve Topluluk Platformu",
-  description: "Yazılıma yeni başlayanlar için kodlama pratikleri ve topluluk alanı.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { m } = await getMessages();
+  return { title: m.meta.title, description: m.meta.description };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { locale } = await getMessages();
+
   return (
-    <html lang="tr" className="dark">
+    <html lang={locale} className="dark">
       <body className="min-h-screen bg-background text-foreground flex flex-col antialiased overflow-x-hidden">     
 
-        <Providers>  
+        <Providers locale={locale}>  
           <Toaster position="bottom-right" richColors />
           {children}
         </Providers>

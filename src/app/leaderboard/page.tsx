@@ -4,11 +4,14 @@ import { Crown, Medal, Trophy, Users, ArrowRight } from "lucide-react";
 
 import { auth } from "@/auth";
 import { getLeaderboard } from "@/features/gamification/leaderboard-service";
+import { getMessages } from "@/i18n/server";
+import { format } from "@/i18n/config";
+import { INTL_LOCALES } from "@/i18n/config";
 
-export const metadata: Metadata = {
-  title: "Liderlik Tablosu | TryFinally",
-  description: "En çok puan kazanan TryFinally kullanıcılarını keşfet.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { m } = await getMessages();
+  return { title: m.meta.leaderboardTitle, description: m.meta.leaderboardDescription };
+}
 
 // Puanlar değiştiğinde sıralama da güncel veritabanından okunmalı.
 export const dynamic = "force-dynamic";
@@ -32,6 +35,8 @@ function getInitials(name: string): string {
 
 export default async function LeaderboardPage() {
   const session = await auth();
+  const { locale, m } = await getMessages();
+  const numberLocale = INTL_LOCALES[locale];
   const { entries, totalUsers, currentUser } = await getLeaderboard(
     session?.user?.email
   );
@@ -46,15 +51,15 @@ export default async function LeaderboardPage() {
         <div>
           <h1 className="flex items-center gap-3 text-3xl font-extrabold text-foreground">
             <Trophy className="h-8 w-8 text-accent" />
-            <span>Liderlik Tablosu</span>
+            <span>{m.leaderboard.title}</span>
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Problem çözerek puan kazan, seviyeni yükselt ve topluluktaki yerini gör.
+            {m.leaderboard.subtitle}
           </p>
         </div>
         <div className="flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-3 text-sm text-muted-foreground">
           <Users className="h-4 w-4 text-primary" />
-          <span>{totalUsers} kullanıcı</span>
+          <span>{format(m.leaderboard.userCount, { n: totalUsers })}</span>
         </div>
       </section>
 
@@ -62,10 +67,10 @@ export default async function LeaderboardPage() {
         <section className="rounded-lg border border-dashed border-border bg-surface px-6 py-14 text-center">
           <Trophy className="mx-auto mb-4 h-10 w-10 text-muted-foreground" />
           <h2 className="text-lg font-bold text-foreground">
-            Henüz sıralamada kullanıcı bulunmuyor.
+            {m.leaderboard.emptyTitle}
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            İlk problemini çözerek liderlik tablosunda yerini alabilirsin.
+            {m.leaderboard.emptyText}
           </p>
         </section>
       ) : (
@@ -73,7 +78,7 @@ export default async function LeaderboardPage() {
           {/* İlk üç sıradaki kullanıcılar */}
           <section aria-labelledby="top-three-title" className="space-y-4">
             <h2 id="top-three-title" className="text-lg font-bold text-foreground">
-              En Başarılı Kullanıcılar
+              {m.leaderboard.topUsers}
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {topThree.map((user, index) => (
@@ -88,7 +93,7 @@ export default async function LeaderboardPage() {
                       <Medal className={`h-6 w-6 ${medalColors[index]}`} />
                     )}
                     <span className="text-sm font-bold text-foreground">
-                      {user.rank}. sıra
+                      {format(m.leaderboard.rank, { n: user.rank })}
                     </span>
                   </div>
                   <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full border border-primary/30 bg-primary/15 text-lg font-bold text-primary">
@@ -98,17 +103,17 @@ export default async function LeaderboardPage() {
                     {user.name}
                     {user.isCurrentUser && (
                       <span className="ml-2 text-xs font-semibold text-accent">
-                        (Sen)
+                        {m.leaderboard.you}
                       </span>
                     )}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Seviye {user.level}
+                    {format(m.common.level, { n: user.level })}
                   </p>
                   <p className="mt-3 text-xl font-extrabold text-primary">
-                    {user.totalPoints.toLocaleString("tr-TR")}
+                    {user.totalPoints.toLocaleString(numberLocale)}
                     <span className="ml-1 text-xs font-medium text-muted-foreground">
-                      puan
+                      {m.common.pointsLower}
                     </span>
                   </p>
                 </div>
@@ -120,7 +125,7 @@ export default async function LeaderboardPage() {
           {remainingUsers.length > 0 && (
             <section className="overflow-hidden rounded-lg border border-border bg-surface shadow-sm">
               <div className="border-b border-border px-5 py-4">
-                <h2 className="font-bold text-foreground">Diğer Sıralamalar</h2>
+                <h2 className="font-bold text-foreground">{m.leaderboard.others}</h2>
               </div>
               <ol className="divide-y divide-border">
                 {remainingUsers.map((user) => (
@@ -140,15 +145,15 @@ export default async function LeaderboardPage() {
                       <p className="truncate text-sm font-semibold text-foreground">
                         {user.name}
                         {user.isCurrentUser && (
-                          <span className="ml-2 text-xs text-accent">(Sen)</span>
+                          <span className="ml-2 text-xs text-accent">{m.leaderboard.you}</span>
                         )}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        Seviye {user.level}
+                        {format(m.common.level, { n: user.level })}
                       </p>
                     </div>
                     <span className="shrink-0 text-sm font-bold text-primary">
-                      {user.totalPoints.toLocaleString("tr-TR")} puan
+                      {user.totalPoints.toLocaleString(numberLocale)} {m.common.pointsLower}
                     </span>
                   </li>
                 ))}
@@ -163,20 +168,20 @@ export default async function LeaderboardPage() {
                 {currentUser.rank}.
               </div>
               <div className="min-w-0 flex-1">
-                <h2 className="font-bold text-foreground">Senin Sıralaman</h2>
+                <h2 className="font-bold text-foreground">{m.leaderboard.yourRanking}</h2>
                 <p className="text-sm text-muted-foreground">
-                  {currentUser.name} · Seviye {currentUser.level}
+                  {currentUser.name} · {format(m.common.level, { n: currentUser.level })}
                 </p>
               </div>
               <span className="shrink-0 text-sm font-bold text-primary">
-                {currentUser.totalPoints.toLocaleString("tr-TR")} puan
+                {currentUser.totalPoints.toLocaleString(numberLocale)} {m.common.pointsLower}
               </span>
             </section>
           )}
 
           {currentUser && currentUser.rank <= entries.length && (
             <p className="text-center text-sm text-muted-foreground">
-              Senin sıran: <strong className="text-primary">{currentUser.rank}.</strong>
+              {m.leaderboard.yourRank} <strong className="text-primary">{currentUser.rank}.</strong>
             </p>
           )}
         </>
@@ -185,16 +190,16 @@ export default async function LeaderboardPage() {
       {/* Kullanıcıları daha fazla problem çözmeye yönlendir */}
       <div className="flex flex-col items-center gap-4 rounded-lg border border-border bg-secondary/30 p-6 text-center sm:flex-row sm:justify-between sm:text-left">
         <div>
-          <h2 className="font-bold text-foreground">Sıralamada yükselmeye hazır mısın?</h2>
+          <h2 className="font-bold text-foreground">{m.leaderboard.ctaTitle}</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Yeni problemler çözerek puanını artırabilirsin.
+            {m.leaderboard.ctaText}
           </p>
         </div>
         <Link
           href={session?.user ? "/problems" : "/login"}
           className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
         >
-          {session?.user ? "Problem Çöz" : "Giriş Yap"}
+          {session?.user ? m.leaderboard.solveProblem : m.common.login}
           <ArrowRight className="h-4 w-4" />
         </Link>
       </div>

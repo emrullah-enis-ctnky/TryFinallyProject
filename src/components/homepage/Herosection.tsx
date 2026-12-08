@@ -1,7 +1,9 @@
 import { Code2, Sparkles, ChevronDown } from "lucide-react";
 import Link from "next/link";
+import { getMessages } from "@/i18n/server";
 
-export default function Herosection() {
+export default async function Herosection() {
+  const { m } = await getMessages();
   return (
     <section
       id="hero"
@@ -20,18 +22,16 @@ export default function Herosection() {
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface border border-border shadow-sm mb-4">
           <Sparkles className="w-4 h-4 text-accent" />
           <span className="text-sm font-medium text-foreground">
-            Geleceğin Yazılımcıları İçin Geliştirildi (İşsiz kalmazsanız
-            tabii){" "}
+            {m.landing.heroBadge}
           </span>
         </div>
 
         <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-foreground drop-shadow-sm">
-          Yazılıma İlk Adımını <span className="text-primary">Sağlam At</span>
+          {m.landing.heroTitle} <span className="text-primary">{m.landing.heroTitleAccent}</span>
         </h1>
 
         <p className="text-lg md:text-2xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-          Kod yazmayı ezberleyerek değil, deneyimleyerek öğren. Eğlenceli
-          pratikler yap, takıldığın yerde yapay zekadan destek al.
+          {m.landing.heroText}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
@@ -40,7 +40,7 @@ export default function Herosection() {
             className="flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-bold text-lg hover:opacity-90 transition-all cursor-pointer shadow-lg shadow-primary/25 hover:scale-105"
           >
             <Code2 className="w-6 h-6" />
-            <span>Hemen Başla — 250€</span>
+            <span>{m.landing.heroCta}</span>
           </Link>
         </div>
       </div>
@@ -49,7 +49,7 @@ export default function Herosection() {
         href="#features"
         className="absolute bottom-10 z-10 animate-bounce text-muted-foreground flex flex-col items-center gap-2 hover:text-primary transition-colors cursor-pointer"
       >
-        <span className="text-sm font-medium">Keşfet</span>
+        <span className="text-sm font-medium">{m.landing.explore}</span>
         <ChevronDown className="w-6 h-6" />
       </a>
     </section>

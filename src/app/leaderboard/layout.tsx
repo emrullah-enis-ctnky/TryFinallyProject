@@ -1,3 +1,4 @@
+import { FooterTagline } from "@/components/ui/FooterTagline";
 import { Navbar } from "@/components/ui/Navbar";
 
 export default function LeaderboardLayout({
@@ -17,7 +18,7 @@ export default function LeaderboardLayout({
 
       <footer className="mt-auto border-t border-border bg-surface py-6 text-xs text-muted-foreground">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 sm:px-6">
-          <p>© {new Date().getFullYear()} TryFinally — Birlikte öğreniyoruz.</p>
+          <p>© {new Date().getFullYear()} TryFinally — <FooterTagline /></p>
         </div>
       </footer>
     </div>

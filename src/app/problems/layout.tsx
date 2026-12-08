@@ -1,3 +1,4 @@
+import { FooterTagline } from "@/components/ui/FooterTagline";
 import { Navbar } from "@/components/ui/Navbar";
 
 export default function UserLayout({
@@ -17,7 +18,7 @@ export default function UserLayout({
 
       <footer className="border-t border-border bg-surface text-muted-foreground text-xs py-6 mt-auto">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© {new Date().getFullYear()} TryFinally — Birlikte öğreniyoruz.</p>
+          <p>© {new Date().getFullYear()} TryFinally — <FooterTagline /></p>
         </div>
       </footer>
     </div>

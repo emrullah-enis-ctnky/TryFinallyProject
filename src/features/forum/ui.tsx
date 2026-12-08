@@ -18,6 +18,8 @@ import {
   toggleCommentVoteAction,
   addCommentAction,
 } from "./actions";
+import { useI18n } from "@/i18n/client";
+import { format, INTL_LOCALES } from "@/i18n/config";
 
 interface UpvoteButtonProps {
   threadId: string;
@@ -30,6 +32,7 @@ export const UpvoteButton: React.FC<UpvoteButtonProps> = ({
   initialVotes,
   showLabel = false,
 }) => {
+  const { m } = useI18n();
   const [votes, setVotes] = useState(initialVotes);
   const [hasVoted, setHasVoted] = useState(false);
   const [isPending, setIsPending] = useState(false);
@@ -95,7 +98,7 @@ export const UpvoteButton: React.FC<UpvoteButtonProps> = ({
     >
       <ThumbsUp className={`w-3.5 h-3.5 ${hasVoted ? "text-primary-foreground" : "text-primary"}`} />
       <span>{votes}</span>
-      {showLabel && <span>Beğeni</span>}
+      {showLabel && <span>{m.forum.like}</span>}
     </button>
   );
 };
@@ -209,6 +212,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
   isSubmittingReply,
   onReplySubmit,
 }) => {
+  const { locale, m } = useI18n();
   const isReplying = replyingToId === comment.id;
   // Ekranın sağa doğru aşırı daralmasını önlemek için girintiyi 5. seviyede sabitle
   const shouldIndent = depth > 0 && depth <= 5;
@@ -232,7 +236,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
         <div className="flex items-center justify-between text-xs text-muted-foreground">
           <span className="font-semibold text-foreground">{comment.authorName}</span>
           <span>
-            {new Date(comment.createdAt).toLocaleTimeString("tr-TR", {
+            {new Date(comment.createdAt).toLocaleTimeString(INTL_LOCALES[locale], {
               hour: "2-digit",
               minute: "2-digit",
             })}
@@ -265,7 +269,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
             className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:text-primary transition-colors cursor-pointer"
           >
             <CornerDownRight className="w-3 h-3" />
-            <span>{isReplying ? "Vazgeç" : "Yanıtla"}</span>
+            <span>{isReplying ? m.forum.cancel : m.forum.reply}</span>
           </button>
         </div>
 
@@ -278,7 +282,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
             <textarea
               value={replyText}
               onChange={(e) => setReplyText(e.target.value)}
-              placeholder={`${comment.authorName} kullanıcısına yanıt yaz...`}
+              placeholder={format(m.forum.replyTo, { name: comment.authorName })}
               rows={2}
               required
               autoFocus
@@ -291,7 +295,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-primary text-primary-foreground text-xs font-semibold cursor-pointer hover:opacity-95 disabled:opacity-50"
               >
                 <Send className="w-3 h-3" />
-                <span>{isSubmittingReply ? "Gönderiliyor..." : "Yanıtı Gönder"}</span>
+                <span>{isSubmittingReply ? m.common.sending : m.forum.sendReply}</span>
               </button>
             </div>
           </form>
@@ -330,6 +334,7 @@ export const ForumCommentsSection: React.FC<ForumCommentsSectionProps> = ({
   threadId,
   comments,
 }) => {
+  const { m } = useI18n();
   const [replyingToId, setReplyingToId] = useState<string | null>(null);
   const [replyText, setReplyText] = useState("");
   const [isSubmittingReply, setIsSubmittingReply] = useState(false);
@@ -356,12 +361,12 @@ export const ForumCommentsSection: React.FC<ForumCommentsSectionProps> = ({
     <div className="space-y-4">
       <h2 className="text-base font-bold text-foreground flex items-center gap-2">
         <MessageSquare className="w-4 h-4 text-primary" />
-        <span>Topluluk Yanıtları ({totalCount})</span>
+        <span>{format(m.forum.communityReplies, { n: totalCount })}</span>
       </h2>
 
       {comments.length === 0 ? (
         <div className="p-6 rounded-lg border border-border bg-surface/50 text-center text-xs text-muted-foreground">
-          Henüz yanıt yazılmamış. İlk yanıtı sen ver!
+          {m.forum.noReplies}
         </div>
       ) : (
         <div className="space-y-4">
@@ -391,6 +396,7 @@ interface ForumThreadCardProps {
 }
 
 export const ForumThreadCard: React.FC<ForumThreadCardProps> = ({ thread, onClick }) => {
+  const { m } = useI18n();
   return (
     <div
       onClick={() => onClick?.(thread.id)}
@@ -400,12 +406,12 @@ export const ForumThreadCard: React.FC<ForumThreadCardProps> = ({ thread, onClic
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-secondary text-secondary-foreground font-medium uppercase tracking-wider">
-              {thread.category}
+              {m.forum.categories[thread.category] ?? thread.category}
             </span>
             {thread.isResolved && (
               <span className="flex items-center gap-1 text-xs text-accent font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                Çözüldü
+                {m.common.resolved}
               </span>
             )}
           </div>
@@ -432,7 +438,7 @@ export const ForumThreadCard: React.FC<ForumThreadCardProps> = ({ thread, onClic
           <UpvoteButton threadId={thread.id} initialVotes={thread.votes} />
           <span className="flex items-center gap-1">
             <MessageSquare className="w-4 h-4" />
-            {thread.commentCount} yanıt
+            {format(m.forum.replies, { n: thread.commentCount })}
           </span>
         </div>
       </div>
@@ -444,15 +450,10 @@ interface ForumThreadListProps {
   initialThreads: ForumThread[];
 }
 
-const CATEGORIES = [
-  { label: "Tüm Başlıklar", value: "ALL" },
-  { label: "Genel", value: "genel" },
-  { label: "Algoritmalar", value: "algoritmalar" },
-  { label: "JavaScript", value: "javascript" },
-  { label: "Python", value: "python" },
-];
+const CATEGORY_FILTERS = ["ALL", "genel", "algoritmalar", "javascript", "python"];
 
 export const ForumThreadList: React.FC<ForumThreadListProps> = ({ initialThreads }) => {
+  const { m } = useI18n();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("ALL");
 
@@ -481,13 +482,14 @@ export const ForumThreadList: React.FC<ForumThreadListProps> = ({ initialThreads
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Konularda veya etiketlerde ara..."
+            placeholder={m.forum.searchPlaceholder}
             className="w-full pl-9 pr-8 py-2 rounded-lg bg-surface border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
+              aria-label={m.common.clearSearch}
               className="absolute right-2.5 top-2.5 text-muted-foreground hover:text-foreground cursor-pointer"
             >
               <X className="w-4 h-4" />
@@ -496,20 +498,20 @@ export const ForumThreadList: React.FC<ForumThreadListProps> = ({ initialThreads
         </div>
 
         <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
-          {CATEGORIES.map((cat) => {
-            const isActive = selectedCategory === cat.value;
+          {CATEGORY_FILTERS.map((cat) => {
+            const isActive = selectedCategory === cat;
             return (
               <button
-                key={cat.value}
+                key={cat}
                 type="button"
-                onClick={() => setSelectedCategory(cat.value)}
+                onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 cursor-pointer transition-colors ${
                   isActive
                     ? "bg-primary text-primary-foreground"
                     : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
                 }`}
               >
-                {cat.label}
+                {cat === "ALL" ? m.forum.allThreads : m.forum.categories[cat]}
               </button>
             );
           })}
@@ -519,10 +521,10 @@ export const ForumThreadList: React.FC<ForumThreadListProps> = ({ initialThreads
       {filteredThreads.length === 0 ? (
         <div className="p-10 rounded-lg border border-border bg-surface/50 text-center space-y-2">
           <p className="text-sm font-semibold text-foreground">
-            Aramanızla eşleşen bir konu bulunamadı.
+            {m.forum.noResults}
           </p>
           <p className="text-xs text-muted-foreground">
-            Farklı anahtar kelimeler deneyebilir veya filtreleri sıfırlayabilirsiniz.
+            {m.forum.noResultsHint}
           </p>
           {(searchQuery || selectedCategory !== "ALL") && (
             <button
@@ -533,7 +535,7 @@ export const ForumThreadList: React.FC<ForumThreadListProps> = ({ initialThreads
               }}
               className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-secondary text-secondary-foreground text-xs font-semibold hover:bg-secondary/80 cursor-pointer"
             >
-              Filtreleri Temizle
+              {m.common.clearFilters}
             </button>
           )}
         </div>
@@ -549,16 +551,16 @@ export const ForumThreadList: React.FC<ForumThreadListProps> = ({ initialThreads
                 <div className="flex-1 space-y-2">
                   <div className="flex items-center gap-2">
                     <span className="text-xs px-2.5 py-0.5 rounded-full bg-secondary text-secondary-foreground font-medium uppercase tracking-wider">
-                      {thread.category}
+                      {m.forum.categories[thread.category] ?? thread.category}
                     </span>
                     {thread.isResolved && (
                       <span className="flex items-center gap-1 text-xs text-accent font-medium">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        Çözüldü
+                        {m.common.resolved}
                       </span>
                     )}
                     <span className="text-xs text-muted-foreground">
-                      • {thread.authorName} tarafından paylaşıldı
+                      {format(m.forum.postedBy, { name: thread.authorName })}
                     </span>
                   </div>
 
@@ -587,7 +589,7 @@ export const ForumThreadList: React.FC<ForumThreadListProps> = ({ initialThreads
                   <UpvoteButton threadId={thread.id} initialVotes={thread.votes} />
                   <span className="flex items-center gap-1">
                     <MessageSquare className="w-3.5 h-3.5" />
-                    {thread.commentCount} yanıt
+                    {format(m.forum.replies, { n: thread.commentCount })}
                   </span>
                 </div>
               </div>

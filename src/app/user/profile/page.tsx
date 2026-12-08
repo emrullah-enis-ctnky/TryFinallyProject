@@ -4,9 +4,13 @@ import { redirect } from "next/navigation";
 import { currentDbUser } from "@/lib/session-user";
 import { getProfileStats } from "@/features/gamification/profile-service";
 import { getLevelInfo } from "@/features/gamification/levels";
+import { getProblems } from "@/features/problems";
 import { ProfileStatsCard } from "@/features/gamification/ProfileStatsCard";
 
 import { SignOutButton } from "@/components/profile/SignOutButton";
+import { getMessages } from "@/i18n/server";
+import { format } from "@/i18n/config";
+import { INTL_LOCALES } from "@/i18n/config";
 
 function getInitials(name: string): string {
   return name
@@ -24,14 +28,18 @@ export default async function ProfilePage() {
     redirect("/login");
   }
 
-  const stats = await getProfileStats(user.id);
+  const { locale, m } = await getMessages();
+  const [stats, problems] = await Promise.all([getProfileStats(user.id), getProblems(locale)]);
+  // Çözülen sorunun başlığı veritabanında tek dilde durur; seçili dildeki başlığı soru dosyasından al.
+  const problemTitles = new Map(problems.map((problem) => [problem.slug, problem.title]));
+  const dateLocale = INTL_LOCALES[locale];
 
   if (!stats) {
     throw new Error("Profil istatistikleri yüklenemedi.");
   }
 
-  const displayName = user.name?.trim() || user.email || "TryFinally Kullanıcısı";
-  const email = user.email ?? "E-posta bilgisi bulunmuyor";
+  const displayName = user.name?.trim() || user.email || m.profile.defaultName;
+  const email = user.email ?? m.profile.noEmail;
   const initials = getInitials(displayName);
 
   // Toplam puana göre seviye ve ilerleme bilgilerini hesapla.
@@ -49,7 +57,7 @@ export default async function ProfilePage() {
             <div className="flex items-center justify-center sm:justify-start gap-2">
               <h1 className="text-2xl font-black text-foreground">{displayName}</h1>
               <span className="text-xs px-2 py-0.5 rounded-full bg-accent/20 text-accent font-semibold">
-                Seviye {levelInfo.level}
+                {format(m.common.level, { n: levelInfo.level })}
               </span>
             </div>
             <p className="text-sm text-muted-foreground mt-0.5">
@@ -58,7 +66,7 @@ export default async function ProfilePage() {
             <div className="flex items-center justify-center sm:justify-start gap-4 text-xs text-muted-foreground mt-2">
               <span className="flex items-center gap-1 text-accent font-medium">
                 <Shield className="w-3.5 h-3.5" />
-                Aktif Üye
+                {m.profile.activeMember}
               </span>
             </div>
           </div>
@@ -79,21 +87,21 @@ export default async function ProfilePage() {
           <div className="flex items-center gap-2">
             <Star className="w-5 h-5 text-primary" />
             <h2 className="text-lg font-bold text-foreground">
-              Seviye İlerlemesi
+              {m.profile.levelProgress}
             </h2>
           </div>
           <span className="text-sm font-semibold text-primary">
-            Seviye {levelInfo.level}
+            {format(m.common.level, { n: levelInfo.level })}
           </span>
         </div>
 
         {/* İlerleme Bilgileri */}
         <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
           <span>
-            Bu seviyede {levelInfo.currentLevelPoints} / 100 puan
+            {format(m.profile.pointsInLevel, { current: levelInfo.currentLevelPoints })}
           </span>
           <span>
-            %{levelInfo.progressPercent}
+            {format(m.profile.percent, { n: levelInfo.progressPercent })}
           </span>
         </div>
 
@@ -101,7 +109,7 @@ export default async function ProfilePage() {
         <div
           className="w-full h-3 rounded-full bg-secondary overflow-hidden"
           role="progressbar"
-          aria-label="Seviye ilerlemesi"
+          aria-label={m.profile.levelProgress}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={levelInfo.progressPercent}
@@ -115,10 +123,10 @@ export default async function ProfilePage() {
         {/* Sonraki Seviye Bilgisi */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-muted-foreground">
           <span>
-            Bir sonraki seviyeye {levelInfo.pointsRemaining} puan kaldı.
+            {format(m.profile.pointsToNext, { n: levelInfo.pointsRemaining })}
           </span>
           <span>
-            Sonraki seviye: {levelInfo.nextLevelPoints} toplam puan
+            {format(m.profile.nextLevel, { n: levelInfo.nextLevelPoints })}
           </span>
         </div>
       </div>
@@ -127,17 +135,17 @@ export default async function ProfilePage() {
       <div className="p-6 rounded-lg border border-border bg-surface space-y-4">
         <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
           <Award className="w-5 h-5 text-primary" />
-          <span>Kazanılan Rozetler ({stats.badges.length})</span>
+          <span>{format(m.profile.badgesTitle, { n: stats.badges.length })}</span>
         </h2>
 
         {stats.badges.length === 0 ? (
           <div className="p-6 rounded-lg bg-secondary/20 border border-dashed border-border text-center space-y-2">
             <Award className="w-8 h-8 text-muted-foreground mx-auto" />
             <p className="text-sm font-medium text-foreground">
-              Henüz kazanılmış bir rozet bulunmuyor.
+              {m.profile.noBadges}
             </p>
             <p className="text-xs text-muted-foreground">
-              Problemleri çözerek yeni başarımlar kazanmaya başlayabilirsin.
+              {m.profile.noBadgesHint}
             </p>
           </div>
         ) : (
@@ -152,16 +160,18 @@ export default async function ProfilePage() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-foreground">
-                    {badge.name}
+                    {m.badges[badge.id]?.name ?? badge.name}
                   </h3>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    {badge.description}
+                    {m.badges[badge.id]?.description ?? badge.description}
                   </p>
                   <p className="text-xs text-muted-foreground mt-2">
-                    Kazanıldı: {new Date(badge.unlockedAt).toLocaleDateString("tr-TR", {
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
+                    {format(m.profile.earnedOn, {
+                      date: new Date(badge.unlockedAt).toLocaleDateString(dateLocale, {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      }),
                     })}
                   </p>
                 </div>
@@ -175,17 +185,17 @@ export default async function ProfilePage() {
       <div className="p-6 rounded-lg border border-border bg-surface space-y-4">
         <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
           <CheckCircle className="w-5 h-5 text-accent" />
-          <span>Son Çözüm Geçmişi</span>
+          <span>{m.profile.historyTitle}</span>
         </h2>
 
         {stats.recentSolutions.length === 0 ? (
           <div className="p-6 rounded-lg bg-secondary/20 border border-dashed border-border text-center space-y-2">
             <CheckCircle className="w-8 h-8 text-muted-foreground mx-auto" />
             <p className="text-sm font-medium text-foreground">
-              Henüz çözülmüş bir problem bulunmuyor.
+              {m.profile.noSolutions}
             </p>
             <p className="text-xs text-muted-foreground">
-              İlk problemini çözerek ilerlemeni burada görebilirsin.
+              {m.profile.noSolutionsHint}
             </p>
           </div>
         ) : (
@@ -197,18 +207,18 @@ export default async function ProfilePage() {
               >
                 <div>
                   <span className="font-bold text-foreground">
-                    {solution.title}
+                    {problemTitles.get(solution.problemId) ?? solution.title}
                   </span>
                   <span className="ml-2 text-muted-foreground">
-                    {solution.language} ile çözüldü
+                    {format(m.profile.solvedWith, { language: solution.language })}
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-accent font-semibold">
-                    Başarılı
+                    {m.profile.success}
                   </span>
                   <span className="text-muted-foreground">
-                    {new Date(solution.solvedAt).toLocaleDateString("tr-TR", {
+                    {new Date(solution.solvedAt).toLocaleDateString(dateLocale, {
                       day: "numeric",
                       month: "long",
                       year: "numeric",

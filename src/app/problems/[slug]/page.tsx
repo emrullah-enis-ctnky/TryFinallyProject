@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getProblemBySlug } from "@/features/problems";
 import { ProblemDetail } from "@/features/problems/ProblemDetail";
+import { getLocale } from "@/i18n/server";
 
 interface ProblemDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -8,7 +9,7 @@ interface ProblemDetailPageProps {
 
 export default async function ProblemDetailPage({ params }: ProblemDetailPageProps) {
   const { slug } = await params;
-  const problem = await getProblemBySlug(slug);
+  const problem = await getProblemBySlug(slug, await getLocale());
 
   if (!problem) notFound();
 

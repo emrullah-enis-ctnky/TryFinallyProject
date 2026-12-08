@@ -1,6 +1,7 @@
 
 import { Trophy } from "lucide-react";
 import { UserStatsCard } from "@/features/gamification";
+import { getMessages } from "@/i18n/server";
 
 type GamificationSectionProps = {
   stats: Awaited<
@@ -8,9 +9,10 @@ type GamificationSectionProps = {
   >;
 };
 
-export default function GamificationSection({
+export default async function GamificationSection({
   stats,
 }: GamificationSectionProps) {
+  const { m } = await getMessages();
   return (
     <section
       id="gamification"
@@ -24,13 +26,12 @@ export default function GamificationSection({
         </div>
 
         <h2 className="text-4xl md:text-5xl font-bold text-foreground max-w-3xl">
-          Motivasyonunu Yüksek Tut,{" "}
-          <span className="text-accent">Rozetleri Topla</span>
+          {m.landing.gamificationTitle}{" "}
+          <span className="text-accent">{m.landing.gamificationTitleAccent}</span>
         </h2>
 
         <p className="text-lg text-muted-foreground max-w-2xl">
-          Sürekli kod yazma alışkanlığı kazan. Çözdüğün her problem seni bir
-          üst seviyeye taşır, yeni rozetler ve unvanlar kazandırır.
+          {m.landing.gamificationText}
         </p>
 
         <div className="w-full max-w-4xl mt-8">

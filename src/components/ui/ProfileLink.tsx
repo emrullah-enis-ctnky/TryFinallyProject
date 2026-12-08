@@ -3,9 +3,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { useI18n } from "@/i18n/client";
 
 export function ProfileLink() {
   const pathname = usePathname();
+  const { m } = useI18n();
   const isActive = pathname === "/user/profile";
 
   return (
@@ -20,7 +22,7 @@ export function ProfileLink() {
       >
         <Image
           src="/default-avatar.jpg" 
-          alt="Profilim"
+          alt={m.common.myProfile}
           fill
           className="object-cover"
           sizes="36px"

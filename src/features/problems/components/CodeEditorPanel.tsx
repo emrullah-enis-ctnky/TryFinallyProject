@@ -6,6 +6,7 @@ import CodeMirror from "@uiw/react-codemirror";
 import { tryFinallyEditorTheme } from "../editorTheme";
 import { getLanguageExtensions } from "../completions";
 import type { SupportedLanguage } from "../types";
+import { useI18n } from "@/i18n/client";
 
 const STARTER_LANGUAGE_OPTIONS: { id: SupportedLanguage; label: string }[] = [
   { id: "cpp", label: "C++" },
@@ -36,6 +37,7 @@ export function CodeEditorPanel({
   isRunning = false,
   isSubmitting = false,
 }: CodeEditorPanelProps) {
+  const { m } = useI18n();
   const languageExtensions = useMemo(() => getLanguageExtensions(language), [language]);
 
   const isRunDisabled = !onRun || isRunning || isSubmitting;
@@ -64,7 +66,7 @@ export function CodeEditorPanel({
             type="button"
             disabled={isRunDisabled}
             onClick={onRun}
-            title={!onRun ? "Kod çalıştırma motoru henüz bağlı değil." : "Örnek testlerle çalıştır"}
+            title={!onRun ? m.editor.runUnavailable : m.editor.runTitle}
             className={`flex items-center gap-1.5 rounded-md bg-secondary px-3 py-1.5 text-xs font-semibold ${
               isRunDisabled
                 ? "cursor-not-allowed text-muted-foreground opacity-60"
@@ -72,14 +74,14 @@ export function CodeEditorPanel({
             }`}
           >
             <Play className="h-3.5 w-3.5 text-accent" />
-            <span>{isRunning ? "Çalışıyor..." : "Çalıştır"}</span>
+            <span>{isRunning ? m.editor.running : m.editor.run}</span>
           </button>
 
           <button
             type="button"
             disabled={isSubmitDisabled}
             onClick={onSubmit}
-            title={!onSubmit ? "Gönderme akışı henüz bağlı değil." : "Tüm testlerle gönder"}
+            title={!onSubmit ? m.editor.submitUnavailable : m.editor.submitTitle}
             className={`flex items-center gap-1.5 rounded-md bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground ${
               isSubmitDisabled
                 ? "cursor-not-allowed opacity-60"
@@ -87,7 +89,7 @@ export function CodeEditorPanel({
             }`}
           >
             <Send className="h-3.5 w-3.5" />
-            <span>{isSubmitting ? "Gönderiliyor..." : "Gönder"}</span>
+            <span>{isSubmitting ? m.common.sending : m.common.send}</span>
           </button>
         </div>
       </div>
@@ -102,11 +104,11 @@ export function CodeEditorPanel({
             <button
               type="button"
               onClick={onResetCode}
-              title="Mevcut dildeki kodu ilk haline sıfırla"
+              title={m.editor.resetTitle}
               className="flex cursor-pointer items-center gap-1 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
             >
               <RotateCcw className="h-3 w-3" />
-              <span>Kodu Sıfırla</span>
+              <span>{m.editor.reset}</span>
             </button>
             <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               {language} • UTF-8

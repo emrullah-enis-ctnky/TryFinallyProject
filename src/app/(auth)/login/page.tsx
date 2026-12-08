@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { signIn } from "@/auth";
 import { Code2, Zap } from "lucide-react";
+import { getMessages } from "@/i18n/server";
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  const { m } = await getMessages();
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4">
       {/* Geri Dönüş Linki */}
@@ -10,7 +12,7 @@ export default function LoginPage() {
         href="/" 
         className="absolute top-8 left-8 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
       >
-        ← Ana Sayfaya Dön
+        {m.login.backHome}
       </Link>
 
       <div className="w-full max-w-md bg-surface border border-border rounded-2xl shadow-xl p-8 space-y-6 text-center">
@@ -21,10 +23,10 @@ export default function LoginPage() {
             <Code2 className="w-6 h-6" />
           </div>
           <h1 className="text-2xl font-bold text-surface-foreground tracking-tight">
-            Try<span className="text-primary">Finally</span>&apos;e Hoş Geldin
+            {m.login.welcomePrefix}Try<span className="text-primary">Finally</span>{m.login.welcomeSuffix}
           </h1>
           <p className="text-sm text-muted-foreground">
-            Topluluğa katılmak ve ilerlemeni kaydetmek için giriş yap.
+            {m.login.subtitle}
           </p>
         </div>
 
@@ -47,14 +49,14 @@ export default function LoginPage() {
                 <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
                 <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
               </svg>
-              Google ile Devam Et
+              {m.login.google}
             </button>
           </form>
 
           {/* Ayırıcı Çizgi */}
           <div className="relative flex items-center py-2">
             <div className="flex-grow border-t border-border"></div>
-            <span className="flex-shrink-0 mx-4 text-xs text-muted-foreground uppercase tracking-wider">veya</span>
+            <span className="flex-shrink-0 mx-4 text-xs text-muted-foreground uppercase tracking-wider">{m.login.or}</span>
             <div className="flex-grow border-t border-border"></div>
           </div>
 
@@ -71,13 +73,13 @@ export default function LoginPage() {
               className="w-full flex items-center justify-center gap-3 bg-secondary text-secondary-foreground font-medium py-3 px-4 rounded-xl hover:bg-secondary/80 border border-border transition-colors shadow-sm"
             >
               <Zap className="w-5 h-5 text-accent" />
-              Test Hesabı ile Hızlı Giriş
+              {m.login.testAccount}
             </button>
           </form>
         </div>
 
         <div className="text-xs text-muted-foreground pt-4 border-t border-border/50">
-          Giriş yaparak Hizmet Şartlarımızı ve Gizlilik Politikamızı kabul etmiş olursun.
+          {m.login.terms}
         </div>
       </div>
     </div>

@@ -3,6 +3,9 @@ import { ArrowLeft, CheckCircle2, User, AlertCircle, Send } from "lucide-react";
 import { getThreadById } from "@/features/forum/service";
 import { addCommentAction } from "@/features/forum/actions";
 import { UpvoteButton, ForumCommentsSection } from "@/features/forum/ui";
+import { getMessages } from "@/i18n/server";
+import { format } from "@/i18n/config";
+import { INTL_LOCALES } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +15,7 @@ interface ThreadDetailPageProps {
 
 export default async function ThreadDetailPage({ params }: ThreadDetailPageProps) {
   const { id } = await params;
-  const thread = await getThreadById(id);
+  const [thread, { locale, m }] = await Promise.all([getThreadById(id), getMessages()]);
 
   if (!thread) {
     return (
@@ -20,9 +23,9 @@ export default async function ThreadDetailPage({ params }: ThreadDetailPageProps
         <div className="flex justify-center text-muted-foreground">
           <AlertCircle className="w-12 h-12" />
         </div>
-        <h2 className="text-xl font-bold text-foreground">Konu Bulunamadı</h2>
+        <h2 className="text-xl font-bold text-foreground">{m.forum.notFound}</h2>
         <p className="text-sm text-muted-foreground">
-          Aradığınız tartışma başlığı silinmiş veya mevcut değil olabilir.
+          {m.forum.notFoundText}
         </p>
         <div>
           <Link
@@ -30,7 +33,7 @@ export default async function ThreadDetailPage({ params }: ThreadDetailPageProps
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:opacity-95 transition-opacity"
           >
             <ArrowLeft className="w-4 h-4" />
-            Foruma Geri Dön
+            {m.forum.backToForumLong}
           </Link>
         </div>
       </div>
@@ -46,7 +49,7 @@ export default async function ThreadDetailPage({ params }: ThreadDetailPageProps
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
-        <span>Foruma Dön</span>
+        <span>{m.forum.backToForum}</span>
       </Link>
 
       {/* Ana Başlık Kartı */}
@@ -54,17 +57,17 @@ export default async function ThreadDetailPage({ params }: ThreadDetailPageProps
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs">
             <span className="px-2.5 py-0.5 rounded-full bg-secondary text-secondary-foreground font-semibold uppercase">
-              {thread.category}
+              {m.forum.categories[thread.category] ?? thread.category}
             </span>
             {thread.isResolved && (
               <span className="flex items-center gap-1 text-accent font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                Çözüldü
+                {m.common.resolved}
               </span>
             )}
           </div>
           <span className="text-xs text-muted-foreground font-mono">
-            Soru #{thread.id}
+            {format(m.forum.questionId, { id: thread.id })}
           </span>
         </div>
 
@@ -76,7 +79,7 @@ export default async function ThreadDetailPage({ params }: ThreadDetailPageProps
             <span>{thread.authorName}</span>
           </div>
           <span>•</span>
-          <span>{new Date(thread.createdAt).toLocaleDateString("tr-TR")}</span>
+          <span>{new Date(thread.createdAt).toLocaleDateString(INTL_LOCALES[locale])}</span>
         </div>
 
         <div className="prose prose-sm text-foreground/90 leading-relaxed space-y-3 whitespace-pre-wrap">
@@ -115,10 +118,10 @@ export default async function ThreadDetailPage({ params }: ThreadDetailPageProps
         }}
         className="p-4 rounded-lg border border-border bg-surface space-y-3"
       >
-        <h3 className="text-xs font-bold text-foreground">Sen de Yanıtla</h3>
+        <h3 className="text-xs font-bold text-foreground">{m.forum.replyTitle}</h3>
         <textarea
           name="content"
-          placeholder="Düşüncelerini ve yardımını buraya yaz..."
+          placeholder={m.forum.replyPlaceholder}
           rows={3}
           required
           className="w-full p-3 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-primary text-sm resize-none"
@@ -129,7 +132,7 @@ export default async function ThreadDetailPage({ params }: ThreadDetailPageProps
             className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary text-primary-foreground text-xs font-semibold cursor-pointer hover:opacity-95"
           >
             <Send className="w-3.5 h-3.5" />
-            <span>Yanıtı Gönder</span>
+            <span>{m.forum.sendReply}</span>
           </button>
         </div>
       </form>
