@@ -4,9 +4,11 @@ import type { Messages } from "./tr";
 export const en: Messages = {
   meta: {
     title: "TryFinally — Coding and Community Platform for Beginners",
-    description: "Coding practice and a community space for people new to programming.",
+    description:
+      "Coding practice and a community space for people new to programming.",
     leaderboardTitle: "Leaderboard | TryFinally",
-    leaderboardDescription: "Discover the TryFinally users with the most points.",
+    leaderboardDescription:
+      "Discover the TryFinally users with the most points.",
   },
   common: {
     language: "Interface language",
@@ -58,7 +60,8 @@ export const en: Messages = {
     aiSampleExplanation:
       "Stuck somewhere? Instead of handing you the answer, our assistant guides you towards the right logic.",
     aiSampleConcept: "Debugging Tips",
-    aiSampleEncouragement: "Remember, every bug is a chance to learn something new!",
+    aiSampleEncouragement:
+      "Remember, every bug is a chance to learn something new!",
     communityForum: "Community Forum",
     communityTitle: "You're Not Alone,",
     communityTitleAccent: "We Grow Together",
@@ -74,7 +77,8 @@ export const en: Messages = {
     google: "Continue with Google",
     or: "or",
     testAccount: "Quick Login with Test Account",
-    terms: "By logging in, you agree to our Terms of Service and Privacy Policy.",
+    terms:
+      "By logging in, you agree to our Terms of Service and Privacy Policy.",
   },
   dashboard: {
     title: "Take Your First Step Into Coding",
@@ -83,9 +87,11 @@ export const en: Messages = {
     askExplore: "Ask & Explore",
     starterPractice: "Starter Exercises",
     guide: "Helper Guide (In Development)",
-    guideExplanation: "Even a single missing bracket or semicolon in your code can confuse the computer.",
+    guideExplanation:
+      "Even a single missing bracket or semicolon in your code can confuse the computer.",
     guideConcept: "Following Code Line by Line",
-    guideEncouragement: "Making mistakes is the most natural part of learning. Calmly try again!",
+    guideEncouragement:
+      "Making mistakes is the most natural part of learning. Calmly try again!",
     latestQuestions: "Latest Questions from the Community",
     goToForum: "Go to Forum",
   },
@@ -138,10 +144,12 @@ export const en: Messages = {
   },
   leaderboard: {
     title: "Leaderboard",
-    subtitle: "Earn points by solving problems, level up and see where you stand in the community.",
+    subtitle:
+      "Earn points by solving problems, level up and see where you stand in the community.",
     userCount: "Users: {n}",
     emptyTitle: "No users on the leaderboard yet.",
-    emptyText: "Solve your first problem to claim your spot on the leaderboard.",
+    emptyText:
+      "Solve your first problem to claim your spot on the leaderboard.",
     topUsers: "Top Users",
     rank: "Rank {n}",
     you: "(You)",
@@ -154,7 +162,8 @@ export const en: Messages = {
   },
   problems: {
     title: "Algorithm Problems",
-    subtitle: "Carefully selected practice problems for beginners, solvable right in the browser with no setup.",
+    subtitle:
+      "Carefully selected practice problems for beginners, solvable right in the browser with no setup.",
     searchPlaceholder: "Search problems or tags...",
     all: "All",
     solve: "Solve",
@@ -166,6 +175,11 @@ export const en: Messages = {
     aiAssistant: "AI Assistant",
     showHint: "Show hint",
     hideHint: "Hide hint",
+    // Problemleri sayfalayan bileşende kullanılan metinler
+    showingRange: "Showing {start}–{end} of {total} problems",
+    paginationAria: "Pagination",
+    previousPage: "Previous page",
+    nextPage: "Next page",
   },
   difficulty: {
     kolay: "Easy",
@@ -232,7 +246,8 @@ export const en: Messages = {
   },
   ai: {
     unexpectedError: "An unexpected error occurred. Please try again.",
-    fallbackNotice: "Note: No AI key is configured, so this answer comes from a ready-made template.",
+    fallbackNotice:
+      "Note: No AI key is configured, so this answer comes from a ready-made template.",
     cardTitle: "Smart Code Guide",
     suggestedConcept: "Suggested Topic:",
     close: "Close",
@@ -255,14 +270,16 @@ export const en: Messages = {
     complexity: "Complexity:",
     nextStep: "Next step:",
     reviewAgain: "Review again",
-    chatIntro: "Ask anything about the problem or your code. E.g. \"Why is a nested loop slow?\"",
+    chatIntro:
+      'Ask anything about the problem or your code. E.g. "Why is a nested loop slow?"',
     thinking: "The assistant is thinking…",
     questionPlaceholder: "Type your question…",
     questionAria: "Question for the AI",
   },
   forum: {
     title: "Community Forum",
-    subtitle: "A community space where beginners freely ask about what they're stuck on and help each other.",
+    subtitle:
+      "A community space where beginners freely ask about what they're stuck on and help each other.",
     newThread: "Start a New Topic",
     searchPlaceholder: "Search topics or tags...",
     allThreads: "All Topics",
@@ -272,7 +289,8 @@ export const en: Messages = {
     replies: "{n} replies",
     like: "Likes",
     notFound: "Topic Not Found",
-    notFoundText: "The discussion you're looking for may have been deleted or may not exist.",
+    notFoundText:
+      "The discussion you're looking for may have been deleted or may not exist.",
     backToForumLong: "Back to the Forum",
     backToForum: "Back to Forum",
     questionId: "Question #{id}",
@@ -284,12 +302,14 @@ export const en: Messages = {
     reply: "Reply",
     cancel: "Cancel",
     replyTo: "Write a reply to {name}...",
-    createSubtitle: "Share your problem or the topic you want to discuss with the community.",
+    createSubtitle:
+      "Share your problem or the topic you want to discuss with the community.",
     titleLabel: "Title",
     titlePlaceholder: "E.g. How does async/await work in JavaScript?",
     categoryLabel: "Category",
     contentLabel: "Content",
-    contentPlaceholder: "Describe your problem in detail and share a code sample if you have one...",
+    contentPlaceholder:
+      "Describe your problem in detail and share a code sample if you have one...",
     tagsLabel: "Tags (comma-separated)",
     tagsPlaceholder: "E.g. javascript, async, beginner",
     publish: "Publish Topic",
@@ -304,7 +324,8 @@ export const en: Messages = {
   },
   learn: {
     title: "Learning Roadmap",
-    subtitle: "A beginner curriculum that guides you step by step from zero to algorithmic thinking.",
+    subtitle:
+      "A beginner curriculum that guides you step by step from zero to algorithmic thinking.",
     steps: "Curriculum Steps",
     module1: "1. Basic Algorithmic Thinking",
     module2: "2. Arrays and Pointers",
@@ -325,7 +346,8 @@ export const en: Messages = {
     definitenessTerm: "Definiteness:",
     definitenessText: "Every step is clear and leaves no room for doubt.",
     finitenessTerm: "Finiteness:",
-    finitenessText: "It finishes after a finite number of steps without looping forever.",
+    finitenessText:
+      "It finishes after a finite number of steps without looping forever.",
     practiceLink: "Solve this topic's practice problem (Two Sum)",
     nextTopic: "Next Topic",
   },

@@ -4,9 +4,11 @@ import type { Messages } from "./tr";
 export const de: Messages = {
   meta: {
     title: "TryFinally — Programmier- und Community-Plattform für Einsteiger",
-    description: "Programmierübungen und ein Community-Bereich für Programmiereinsteiger.",
+    description:
+      "Programmierübungen und ein Community-Bereich für Programmiereinsteiger.",
     leaderboardTitle: "Bestenliste | TryFinally",
-    leaderboardDescription: "Entdecke die TryFinally-Nutzer mit den meisten Punkten.",
+    leaderboardDescription:
+      "Entdecke die TryFinally-Nutzer mit den meisten Punkten.",
   },
   common: {
     language: "Sprache der Oberfläche",
@@ -35,7 +37,8 @@ export const de: Messages = {
     community: "Community",
   },
   landing: {
-    heroBadge: "Entwickelt für die Entwickler von morgen (sofern ihr einen Job findet)",
+    heroBadge:
+      "Entwickelt für die Entwickler von morgen (sofern ihr einen Job findet)",
     heroTitle: "Mach deinen ersten Schritt",
     heroTitleAccent: "ins Programmieren",
     heroText:
@@ -58,7 +61,8 @@ export const de: Messages = {
     aiSampleExplanation:
       "Kommst du nicht weiter? Statt dir die Lösung direkt zu verraten, führt dich unser Assistent zur richtigen Denkweise.",
     aiSampleConcept: "Tipps zur Fehlersuche (Debugging)",
-    aiSampleEncouragement: "Denk dran: Jeder Fehler ist eine Chance, etwas Neues zu lernen!",
+    aiSampleEncouragement:
+      "Denk dran: Jeder Fehler ist eine Chance, etwas Neues zu lernen!",
     communityForum: "Community-Forum",
     communityTitle: "Du bist nicht allein,",
     communityTitleAccent: "wir wachsen gemeinsam",
@@ -70,11 +74,13 @@ export const de: Messages = {
     backHome: "← Zurück zur Startseite",
     welcomePrefix: "Willkommen bei ",
     welcomeSuffix: "",
-    subtitle: "Melde dich an, um der Community beizutreten und deinen Fortschritt zu speichern.",
+    subtitle:
+      "Melde dich an, um der Community beizutreten und deinen Fortschritt zu speichern.",
     google: "Weiter mit Google",
     or: "oder",
     testAccount: "Schnellanmeldung mit Testkonto",
-    terms: "Mit der Anmeldung akzeptierst du unsere Nutzungsbedingungen und Datenschutzerklärung.",
+    terms:
+      "Mit der Anmeldung akzeptierst du unsere Nutzungsbedingungen und Datenschutzerklärung.",
   },
   dashboard: {
     title: "Mach deinen ersten Schritt ins Programmieren",
@@ -83,9 +89,11 @@ export const de: Messages = {
     askExplore: "Fragen & Entdecken",
     starterPractice: "Einstiegsübungen",
     guide: "Hilfe-Leitfaden (in Entwicklung)",
-    guideExplanation: "Schon eine fehlende Klammer oder ein fehlendes Semikolon kann den Computer verwirren.",
+    guideExplanation:
+      "Schon eine fehlende Klammer oder ein fehlendes Semikolon kann den Computer verwirren.",
     guideConcept: "Code Zeile für Zeile verfolgen",
-    guideEncouragement: "Fehler gehören ganz natürlich zum Lernen. Versuch es in Ruhe noch einmal!",
+    guideEncouragement:
+      "Fehler gehören ganz natürlich zum Lernen. Versuch es in Ruhe noch einmal!",
     latestQuestions: "Neueste Fragen aus der Community",
     goToForum: "Zum Forum",
   },
@@ -114,7 +122,8 @@ export const de: Messages = {
     earnedOn: "Erhalten: {date}",
     historyTitle: "Letzte Lösungen",
     noSolutions: "Du hast noch keine Aufgabe gelöst.",
-    noSolutionsHint: "Löse deine erste Aufgabe, um hier deinen Fortschritt zu sehen.",
+    noSolutionsHint:
+      "Löse deine erste Aufgabe, um hier deinen Fortschritt zu sehen.",
     solvedWith: "gelöst mit {language}",
     success: "Erfolgreich",
   },
@@ -125,11 +134,13 @@ export const de: Messages = {
     },
     "badge-five-solves": {
       name: "Beständiger Löser",
-      description: "Du hast 5 verschiedene Programmieraufgaben erfolgreich gelöst.",
+      description:
+        "Du hast 5 verschiedene Programmieraufgaben erfolgreich gelöst.",
     },
     "badge-ten-solves": {
       name: "Aufgabenmeister",
-      description: "Du hast 10 verschiedene Programmieraufgaben erfolgreich gelöst.",
+      description:
+        "Du hast 10 verschiedene Programmieraufgaben erfolgreich gelöst.",
     },
     "badge-hundred-points": {
       name: "Punktejäger",
@@ -138,10 +149,12 @@ export const de: Messages = {
   },
   leaderboard: {
     title: "Bestenliste",
-    subtitle: "Sammle Punkte durch gelöste Aufgaben, steige im Level auf und sieh deinen Platz in der Community.",
+    subtitle:
+      "Sammle Punkte durch gelöste Aufgaben, steige im Level auf und sieh deinen Platz in der Community.",
     userCount: "{n} Nutzer",
     emptyTitle: "Noch keine Nutzer in der Bestenliste.",
-    emptyText: "Löse deine erste Aufgabe, um dir einen Platz in der Bestenliste zu sichern.",
+    emptyText:
+      "Löse deine erste Aufgabe, um dir einen Platz in der Bestenliste zu sichern.",
     topUsers: "Die besten Nutzer",
     rank: "Platz {n}",
     you: "(Du)",
@@ -154,7 +167,8 @@ export const de: Messages = {
   },
   problems: {
     title: "Algorithmus-Aufgaben",
-    subtitle: "Sorgfältig ausgewählte Übungsaufgaben für Einsteiger, ohne Installation direkt im Browser lösbar.",
+    subtitle:
+      "Sorgfältig ausgewählte Übungsaufgaben für Einsteiger, ohne Installation direkt im Browser lösbar.",
     searchPlaceholder: "Aufgaben oder Tags suchen...",
     all: "Alle",
     solve: "Lösen",
@@ -166,6 +180,11 @@ export const de: Messages = {
     aiAssistant: "KI-Assistent",
     showHint: "Hinweis anzeigen",
     hideHint: "Hinweis ausblenden",
+    // Problemleri sayfalayan bileşende kullanılan metinler
+    showingRange: "Zeige {start}–{end} von {total} Aufgaben",
+    paginationAria: "Seitennummerierung",
+    previousPage: "Vorherige Seite",
+    nextPage: "Nächste Seite",
   },
   difficulty: {
     kolay: "Leicht",
@@ -199,7 +218,8 @@ export const de: Messages = {
   judge: {
     createFailed: "Die Einreichung konnte nicht erstellt werden.",
     resultFailed: "Das Ergebnis konnte nicht abgerufen werden.",
-    timeout: "Zeitüberschreitung bei der Auswertung. Bitte versuche es später erneut.",
+    timeout:
+      "Zeitüberschreitung bei der Auswertung. Bitte versuche es später erneut.",
     connectionLost: "Die Verbindung zum Server wurde unterbrochen.",
     networkError: "Beim Senden der Anfrage ist ein Netzwerkfehler aufgetreten.",
     failed: "Vorgang fehlgeschlagen",
@@ -231,8 +251,10 @@ export const de: Messages = {
     },
   },
   ai: {
-    unexpectedError: "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut.",
-    fallbackNotice: "Hinweis: Es ist kein KI-Schlüssel hinterlegt, daher stammt diese Antwort aus einer Vorlage.",
+    unexpectedError:
+      "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut.",
+    fallbackNotice:
+      "Hinweis: Es ist kein KI-Schlüssel hinterlegt, daher stammt diese Antwort aus einer Vorlage.",
     cardTitle: "Intelligenter Code-Leitfaden",
     suggestedConcept: "Empfohlenes Thema:",
     close: "Schließen",
@@ -249,20 +271,23 @@ export const de: Messages = {
     hintHeader: "Stufe {n} · {label}",
     getHint: "Hinweis holen",
     nextHint: "Nächster Hinweis ({label})",
-    noCode: "Es gibt keinen Code zum Prüfen. Schreibe zuerst deinen Code in den Editor.",
+    noCode:
+      "Es gibt keinen Code zum Prüfen. Schreibe zuerst deinen Code in den Editor.",
     reviewIntro:
       "Der Assistent liest den aktuellen Code im Editor und weist auf mögliche Fehler, übersehene Fälle und die Komplexität hin.",
     complexity: "Komplexität:",
     nextStep: "Nächster Schritt:",
     reviewAgain: "Erneut prüfen",
-    chatIntro: "Frag alles zur Aufgabe oder zu deinem Code. Z. B. \"Warum ist eine verschachtelte Schleife langsam?\"",
+    chatIntro:
+      'Frag alles zur Aufgabe oder zu deinem Code. Z. B. "Warum ist eine verschachtelte Schleife langsam?"',
     thinking: "Der Assistent denkt nach…",
     questionPlaceholder: "Schreib deine Frage…",
     questionAria: "Frage an die KI",
   },
   forum: {
     title: "Community-Forum",
-    subtitle: "Ein Community-Bereich, in dem Einsteiger frei fragen, wo sie feststecken, und sich gegenseitig helfen.",
+    subtitle:
+      "Ein Community-Bereich, in dem Einsteiger frei fragen, wo sie feststecken, und sich gegenseitig helfen.",
     newThread: "Neues Thema starten",
     searchPlaceholder: "Themen oder Tags durchsuchen...",
     allThreads: "Alle Themen",
@@ -272,7 +297,8 @@ export const de: Messages = {
     replies: "{n} Antworten",
     like: "Gefällt mir",
     notFound: "Thema nicht gefunden",
-    notFoundText: "Die gesuchte Diskussion wurde möglicherweise gelöscht oder existiert nicht.",
+    notFoundText:
+      "Die gesuchte Diskussion wurde möglicherweise gelöscht oder existiert nicht.",
     backToForumLong: "Zurück zum Forum",
     backToForum: "Zurück zum Forum",
     questionId: "Frage #{id}",
@@ -284,12 +310,14 @@ export const de: Messages = {
     reply: "Antworten",
     cancel: "Abbrechen",
     replyTo: "Antwort an {name} schreiben...",
-    createSubtitle: "Teile dein Problem oder das Thema, das du diskutieren möchtest, mit der Community.",
+    createSubtitle:
+      "Teile dein Problem oder das Thema, das du diskutieren möchtest, mit der Community.",
     titleLabel: "Titel",
     titlePlaceholder: "Z. B. Wie funktioniert async/await in JavaScript?",
     categoryLabel: "Kategorie",
     contentLabel: "Inhalt",
-    contentPlaceholder: "Beschreibe dein Problem ausführlich und teile ggf. ein Codebeispiel...",
+    contentPlaceholder:
+      "Beschreibe dein Problem ausführlich und teile ggf. ein Codebeispiel...",
     tagsLabel: "Tags (durch Kommas getrennt)",
     tagsPlaceholder: "Z. B. javascript, async, anfänger",
     publish: "Thema veröffentlichen",
@@ -304,7 +332,8 @@ export const de: Messages = {
   },
   learn: {
     title: "Lern-Roadmap",
-    subtitle: "Ein Einsteiger-Lehrplan, der dich Schritt für Schritt vom Nullpunkt zum algorithmischen Denken führt.",
+    subtitle:
+      "Ein Einsteiger-Lehrplan, der dich Schritt für Schritt vom Nullpunkt zum algorithmischen Denken führt.",
     steps: "Lehrplan-Schritte",
     module1: "1. Grundlagen des algorithmischen Denkens",
     module2: "2. Arrays und Zeiger",
@@ -325,7 +354,8 @@ export const de: Messages = {
     definitenessTerm: "Eindeutigkeit:",
     definitenessText: "Jeder Schritt ist klar und lässt keinen Zweifel zu.",
     finitenessTerm: "Endlichkeit:",
-    finitenessText: "Er endet nach einer endlichen Anzahl von Schritten, ohne Endlosschleife.",
+    finitenessText:
+      "Er endet nach einer endlichen Anzahl von Schritten, ohne Endlosschleife.",
     practiceLink: "Übungsaufgabe zu diesem Thema lösen (Summe zweier Zahlen)",
     nextTopic: "Zum nächsten Thema",
   },

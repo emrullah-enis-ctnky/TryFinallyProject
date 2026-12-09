@@ -6,9 +6,11 @@
 export const tr = {
   meta: {
     title: "TryFinally — Yeni Başlayanlar İçin Kodlama ve Topluluk Platformu",
-    description: "Yazılıma yeni başlayanlar için kodlama pratikleri ve topluluk alanı.",
+    description:
+      "Yazılıma yeni başlayanlar için kodlama pratikleri ve topluluk alanı.",
     leaderboardTitle: "Liderlik Tablosu | TryFinally",
-    leaderboardDescription: "En çok puan kazanan TryFinally kullanıcılarını keşfet.",
+    leaderboardDescription:
+      "En çok puan kazanan TryFinally kullanıcılarını keşfet.",
   },
   common: {
     language: "Arayüz dili",
@@ -37,7 +39,8 @@ export const tr = {
     community: "Topluluk",
   },
   landing: {
-    heroBadge: "Geleceğin Yazılımcıları İçin Geliştirildi (İşsiz kalmazsanız tabii)",
+    heroBadge:
+      "Geleceğin Yazılımcıları İçin Geliştirildi (İşsiz kalmazsanız tabii)",
     heroTitle: "Yazılıma İlk Adımını",
     heroTitleAccent: "Sağlam At",
     heroText:
@@ -60,7 +63,8 @@ export const tr = {
     aiSampleExplanation:
       "Bir yerde takıldın mı? Asistanımız sana doğrudan cevabı vermek yerine, seni doğru mantığa yönlendirir.",
     aiSampleConcept: "Hata Ayıklama (Debugging) Tüyoları",
-    aiSampleEncouragement: "Unutma, her hata yeni bir şey öğrenmek için fırsattır!",
+    aiSampleEncouragement:
+      "Unutma, her hata yeni bir şey öğrenmek için fırsattır!",
     communityForum: "Topluluk Forumu",
     communityTitle: "Yalnız Değilsin,",
     communityTitleAccent: "Birlikte Gelişiyoruz",
@@ -76,7 +80,8 @@ export const tr = {
     google: "Google ile Devam Et",
     or: "veya",
     testAccount: "Test Hesabı ile Hızlı Giriş",
-    terms: "Giriş yaparak Hizmet Şartlarımızı ve Gizlilik Politikamızı kabul etmiş olursun.",
+    terms:
+      "Giriş yaparak Hizmet Şartlarımızı ve Gizlilik Politikamızı kabul etmiş olursun.",
   },
   dashboard: {
     title: "Yazılıma İlk Adımını At",
@@ -88,7 +93,8 @@ export const tr = {
     guideExplanation:
       "Kodundaki küçük bir parantez veya noktalı virgül eksikliği bile bilgisayarın kafasını karıştırabilir.",
     guideConcept: "Kod Satırlarını Sırayla Takip Etmek",
-    guideEncouragement: "Hata yapmak öğrenmenin en doğal parçasıdır. Sakince tekrar dene!",
+    guideEncouragement:
+      "Hata yapmak öğrenmenin en doğal parçasıdır. Sakince tekrar dene!",
     latestQuestions: "Topluluktan Son Sorular",
     goToForum: "Foruma Git",
   },
@@ -113,7 +119,8 @@ export const tr = {
     nextLevel: "Sonraki seviye: {n} toplam puan",
     badgesTitle: "Kazanılan Rozetler ({n})",
     noBadges: "Henüz kazanılmış bir rozet bulunmuyor.",
-    noBadgesHint: "Problemleri çözerek yeni başarımlar kazanmaya başlayabilirsin.",
+    noBadgesHint:
+      "Problemleri çözerek yeni başarımlar kazanmaya başlayabilirsin.",
     earnedOn: "Kazanıldı: {date}",
     historyTitle: "Son Çözüm Geçmişi",
     noSolutions: "Henüz çözülmüş bir problem bulunmuyor.",
@@ -141,7 +148,8 @@ export const tr = {
   } as Record<string, { name: string; description: string }>,
   leaderboard: {
     title: "Liderlik Tablosu",
-    subtitle: "Problem çözerek puan kazan, seviyeni yükselt ve topluluktaki yerini gör.",
+    subtitle:
+      "Problem çözerek puan kazan, seviyeni yükselt ve topluluktaki yerini gör.",
     userCount: "{n} kullanıcı",
     emptyTitle: "Henüz sıralamada kullanıcı bulunmuyor.",
     emptyText: "İlk problemini çözerek liderlik tablosunda yerini alabilirsin.",
@@ -157,7 +165,8 @@ export const tr = {
   },
   problems: {
     title: "Algoritma Soruları",
-    subtitle: "Yeni başlayanlar için özenle seçilmiş, kurulumsuz tarayıcıda çözülebilen pratik problemleri.",
+    subtitle:
+      "Yeni başlayanlar için özenle seçilmiş, kurulumsuz tarayıcıda çözülebilen pratik problemleri.",
     searchPlaceholder: "Soru veya etiket ara...",
     all: "Tümü",
     solve: "Çöz",
@@ -169,6 +178,11 @@ export const tr = {
     aiAssistant: "AI Asistan",
     showHint: "İpucunu göster",
     hideHint: "İpucunu gizle",
+    // Problemleri sayfalayan bileşende kullanılan metinler
+    showingRange: "{total} sorudan {start}–{end} arası gösteriliyor",
+    paginationAria: "Sayfalandırma",
+    previousPage: "Önceki sayfa",
+    nextPage: "Sonraki sayfa",
   },
   difficulty: {
     kolay: "Kolay",
@@ -202,7 +216,8 @@ export const tr = {
   judge: {
     createFailed: "Gönderim oluşturulamadı.",
     resultFailed: "Sonuç alınamadı.",
-    timeout: "Değerlendirme zaman aşımına uğradı. Lütfen daha sonra tekrar dene.",
+    timeout:
+      "Değerlendirme zaman aşımına uğradı. Lütfen daha sonra tekrar dene.",
     connectionLost: "Sunucu ile bağlantı kesildi.",
     networkError: "İstek gönderilirken bir ağ hatası oluştu.",
     failed: "İşlem Başarısız",
@@ -235,7 +250,8 @@ export const tr = {
   },
   ai: {
     unexpectedError: "Beklenmeyen bir hata oluştu. Lütfen tekrar dene.",
-    fallbackNotice: "Not: AI anahtarı tanımlı olmadığı için bu yanıt hazır bir şablondan geldi.",
+    fallbackNotice:
+      "Not: AI anahtarı tanımlı olmadığı için bu yanıt hazır bir şablondan geldi.",
     cardTitle: "Akıllı Kod Rehberi",
     suggestedConcept: "Önerilen Konu:",
     close: "Kapat",
@@ -258,7 +274,8 @@ export const tr = {
     complexity: "Karmaşıklık:",
     nextStep: "Sonraki adım:",
     reviewAgain: "Tekrar incele",
-    chatIntro: "Problemle veya kodunla ilgili istediğini sor. Örn: \"Neden iç içe döngü yavaş?\"",
+    chatIntro:
+      'Problemle veya kodunla ilgili istediğini sor. Örn: "Neden iç içe döngü yavaş?"',
     thinking: "Asistan düşünüyor…",
     questionPlaceholder: "Sorunu yaz…",
     questionAria: "AI'a soru",
@@ -271,12 +288,14 @@ export const tr = {
     searchPlaceholder: "Konularda veya etiketlerde ara...",
     allThreads: "Tüm Başlıklar",
     noResults: "Aramanızla eşleşen bir konu bulunamadı.",
-    noResultsHint: "Farklı anahtar kelimeler deneyebilir veya filtreleri sıfırlayabilirsiniz.",
+    noResultsHint:
+      "Farklı anahtar kelimeler deneyebilir veya filtreleri sıfırlayabilirsiniz.",
     postedBy: "• {name} tarafından paylaşıldı",
     replies: "{n} yanıt",
     like: "Beğeni",
     notFound: "Konu Bulunamadı",
-    notFoundText: "Aradığınız tartışma başlığı silinmiş veya mevcut değil olabilir.",
+    notFoundText:
+      "Aradığınız tartışma başlığı silinmiş veya mevcut değil olabilir.",
     backToForumLong: "Foruma Geri Dön",
     backToForum: "Foruma Dön",
     questionId: "Soru #{id}",
@@ -308,7 +327,8 @@ export const tr = {
   },
   learn: {
     title: "Öğrenme Yol Haritası",
-    subtitle: "Sıfırdan algoritmik düşünceye adım adım rehberlik eden başlangıç müfredatı.",
+    subtitle:
+      "Sıfırdan algoritmik düşünceye adım adım rehberlik eden başlangıç müfredatı.",
     steps: "Müfredat Adımları",
     module1: "1. Temel Algoritmik Düşünce",
     module2: "2. Diziler ve Göstericiler",
@@ -327,7 +347,8 @@ export const tr = {
     inputTerm: "Girdi (Input):",
     inputText: "İşlenecek veriler.",
     definitenessTerm: "Belirlilik:",
-    definitenessText: "Her adımın net ve şüpheye yer bırakmayacak biçimde olması.",
+    definitenessText:
+      "Her adımın net ve şüpheye yer bırakmayacak biçimde olması.",
     finitenessTerm: "Sonluluk:",
     finitenessText: "Sonsuz döngüye girmeden belirli sayıda adımda bitmesi.",
     practiceLink: "Bu konunun pratik sorusunu çöz (İki Sayının Toplamı)",
