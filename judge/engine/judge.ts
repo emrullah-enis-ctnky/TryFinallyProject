@@ -8,7 +8,7 @@
  *   5. Her testi beklenen çıktıyla karşılaştır   (compare.ts) ve sonucu döndür
  */
 
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import type { JudgeRequest, JudgeResult, JudgeTestCase, TestRunDetail, Verdict } from "../../src/features/judge/types.ts";
@@ -90,6 +90,8 @@ export async function judge(request: JudgeRequest, options: JudgeOptions = {}): 
   // 3. Geçici klasör
   const workDir = await mkdtemp(path.join(process.env.JUDGE_WORK_DIR ?? os.tmpdir(), "tf-judge-"));
   try {
+    // mkdtemp klasörü 700 açıyor; Linux'ta konteynerdeki "nobody" kullanıcısı içine giremiyor.
+    await chmod(workDir, 0o755);
     for (const [name, content] of Object.entries(files)) {
       await writeFile(path.join(workDir, name), content, "utf8");
     }
