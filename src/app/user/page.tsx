@@ -10,6 +10,9 @@ import { currentDbUser } from "@/lib/session-user";
 import { AiExplanationCard } from "@/features/ai";
 import { getMessages } from "@/i18n/server";
 
+const STARTER_PROBLEMS_LIMIT = 3;
+const LATEST_THREADS_LIMIT = 4;
+
 export default async function HomePage() {
   // Oturumdaki kullanıcının veritabanı kaydını getir.
   const user = await currentDbUser();
@@ -29,6 +32,16 @@ export default async function HomePage() {
   if (!stats) {
     throw new Error("Kullanıcı istatistikleri yüklenemedi.");
   }
+
+  // Öncelikle kolay seviyedeki sorulardan ilk 3 tanesini seç, yoksa genel listeden al.
+  const easyProblems = problems.filter(
+    (p) => p.difficulty.toLowerCase().trim() === "kolay",
+  );
+  const starterProblems = (
+    easyProblems.length > 0 ? easyProblems : problems
+  ).slice(0, STARTER_PROBLEMS_LIMIT);
+
+  const latestThreads = threads.slice(0, LATEST_THREADS_LIMIT);
 
   return (
     <div className="space-y-12">
@@ -85,7 +98,7 @@ export default async function HomePage() {
           </div>
 
           <div className="space-y-3">
-            {problems.map((problem) => (
+            {starterProblems.map((problem) => (
               <ProblemCard key={problem.id} problem={problem} />
             ))}
           </div>
@@ -124,7 +137,7 @@ export default async function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {threads.map((thread) => (
+          {latestThreads.map((thread) => (
             <ForumThreadCard key={thread.id} thread={thread} />
           ))}
         </div>
