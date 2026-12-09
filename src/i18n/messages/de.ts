@@ -35,6 +35,7 @@ export const de: Messages = {
     features: "Funktionen",
     gamification: "Gamification",
     community: "Community",
+    lernpfad: "Lernpfad",
   },
   landing: {
     heroBadge:

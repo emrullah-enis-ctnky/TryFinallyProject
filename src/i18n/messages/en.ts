@@ -35,6 +35,7 @@ export const en: Messages = {
     features: "Features",
     gamification: "Gamification",
     community: "Community",
+    lernpfad: "Lern Path",
   },
   landing: {
     heroBadge: "Built for the Developers of Tomorrow (assuming you find a job)",

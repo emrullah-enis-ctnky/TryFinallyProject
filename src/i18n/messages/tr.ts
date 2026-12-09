@@ -37,6 +37,7 @@ export const tr = {
     features: "Özellikler",
     gamification: "Oyunlaştırma",
     community: "Topluluk",
+    lernpfad: "Öğrenmeli Birşeyler",
   },
   landing: {
     heroBadge:
