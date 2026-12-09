@@ -1,6 +1,9 @@
 import Link from "next/link"
+import { getMessages } from "@/i18n/server";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 
-export default function Navbar (){
+export default async function Navbar (){
+    const { m } = await getMessages();
 
     return(
         
@@ -12,22 +15,23 @@ export default function Navbar (){
 
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
             <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">
-              Özellikler
+              {m.nav.features}
             </a>
             <a href="#gamification" className="text-muted-foreground hover:text-foreground transition-colors">
-              Oyunlaştırma
+              {m.nav.gamification}
             </a>
             <a href="#community" className="text-muted-foreground hover:text-foreground transition-colors">
-              Topluluk
+              {m.nav.community}
             </a>
           </nav>
 
           <div className="flex items-center gap-4">
+            <LanguageSwitcher />
             <Link 
               href="/login"
               className="px-5 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover:opacity-90 shadow-sm transition-opacity"
             >
-              Giriş Yap
+              {m.common.login}
             </Link>
           </div>
         </div>

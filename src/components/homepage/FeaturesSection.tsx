@@ -2,12 +2,14 @@
 import Link from "next/link";
 import { ArrowRight, Target } from "lucide-react";
 import { ProblemCard } from "@/features/problems";
+import { getMessages } from "@/i18n/server";
 
 type FeaturesSectionProps = {
   problems: Awaited<ReturnType<typeof import("@/features/problems").getProblems>>;
 };
 
-export default function FeaturesSection({ problems }: FeaturesSectionProps) {
+export default async function FeaturesSection({ problems }: FeaturesSectionProps) {
+  const { m } = await getMessages();
   return (
     <section
       id="features"
@@ -20,42 +22,41 @@ export default function FeaturesSection({ problems }: FeaturesSectionProps) {
           </div>
 
           <h2 className="text-4xl md:text-5xl font-bold text-surface-foreground">
-            Zorluk Seviyene Uygun <br />
-            <span className="text-primary">Görevler</span>
+            {m.landing.featuresTitle} <br />
+            <span className="text-primary">{m.landing.featuresTitleAccent}</span>
           </h2>
 
           <p className="text-lg text-muted-foreground">
-            Değişkenlerden döngülere, algoritmalardan veri yapılarına kadar
-            her seviyeye uygun yüzlerce problemi çöz. Kendi hızında ilerle.
+            {m.landing.featuresText}
           </p>
 
           <ul className="space-y-3 pt-4 text-surface-foreground font-medium">
             <li className="flex items-center gap-3">
               <ArrowRight className="w-5 h-5 text-accent" />
-              Gerçek hayat senaryoları
+              {m.landing.featureRealLife}
             </li>
 
             <li className="flex items-center gap-3">
               <ArrowRight className="w-5 h-5 text-accent" />
-              Anında kod derleme ve test sonuçları
+              {m.landing.featureInstant}
             </li>
 
             <li className="flex items-center gap-3">
               <ArrowRight className="w-5 h-5 text-accent" />
-              Farklı programlama dilleri desteği
+              {m.landing.featureLanguages}
             </li>
           </ul>
         </div>
 
         <div className="bg-background p-6 rounded-2xl border border-border shadow-xl space-y-4">
           <div className="flex items-center justify-between border-b border-border pb-4">
-            <h3 className="font-bold text-foreground">Örnek Pratikler</h3>
+            <h3 className="font-bold text-foreground">{m.landing.samplePractice}</h3>
 
             <Link
               href="/problems"
               className="text-sm text-primary hover:underline"
             >
-              Tümünü Gör
+              {m.common.seeAll}
             </Link>
           </div>
 

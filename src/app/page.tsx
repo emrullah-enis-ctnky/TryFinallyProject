@@ -1,6 +1,7 @@
 import { getProblems } from "@/features/problems";
 import { getForumThreads } from "@/features/forum";
 import { getUserStats } from "@/features/gamification";
+import { getLocale } from "@/i18n/server";
 
 import Navbar from "@/components/homepage/Navbar";
 import Herosection from "@/components/homepage/Herosection";
@@ -9,8 +10,9 @@ import GamificationSection from "@/components/homepage/GamificationSection";
 import CommunitySection from "@/components/homepage/CommunitySection";
 
 export default async function LandingPage() {
+  const locale = await getLocale();
   const [problems, threads, stats] = await Promise.all([
-    getProblems(),
+    getProblems(locale),
     getForumThreads(),
     getUserStats(),
   ]);

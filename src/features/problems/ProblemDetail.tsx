@@ -9,6 +9,7 @@ import { CodeEditorPanel } from "./components/CodeEditorPanel";
 import { TestPanel } from "./components/TestPanel";
 import { SubmissionResultView } from "./components/SubmissionResultView";
 import { AiAssistantPanel, type AiProblemContext } from "@/features/ai";
+import { useI18n } from "@/i18n/client";
 import type {
   Problem,
   ProblemContentLanguage,
@@ -25,8 +26,9 @@ const POLL_INTERVAL_MS = 1000;
 const MAX_POLL_ATTEMPTS = 60;
 
 export function ProblemDetail({ problem }: { problem: Problem }) {
+  const { locale, m } = useI18n();
   const [contentLanguage, setContentLanguage] =
-    useState<ProblemContentLanguage>("tr");
+    useState<ProblemContentLanguage>(locale);
   const [language, setLanguage] = useState<SupportedLanguage>("cpp");
   const [activeTestPanel, setActiveTestPanel] = useState<"testcase" | "result">(
     "testcase",
@@ -165,7 +167,7 @@ export function ProblemDetail({ problem }: { problem: Problem }) {
               data?.detail ??
               JSON.stringify(data));
         setJudgeError(
-          `(${res.status}) ${errMsg || "Gönderim oluşturulamadı."}`,
+          `(${res.status}) ${errMsg || m.judge.createFailed}`,
         );
         setActiveKind(null);
         return;
@@ -184,7 +186,7 @@ export function ProblemDetail({ problem }: { problem: Problem }) {
 
           if (!pollRes.ok) {
             setJudgeError(
-              pollData?.error ?? pollData?.message ?? "Sonuç alınamadı.",
+              pollData?.error ?? pollData?.message ?? m.judge.resultFailed,
             );
             setActiveKind(null);
             return;
@@ -195,9 +197,7 @@ export function ProblemDetail({ problem }: { problem: Problem }) {
 
           if (view.status === "PENDING" || view.status === "RUNNING") {
             if (attempts >= MAX_POLL_ATTEMPTS) {
-              setJudgeError(
-                "Değerlendirme zaman aşımına uğradı. Lütfen daha sonra tekrar dene.",
-              );
+              setJudgeError(m.judge.timeout);
               setActiveKind(null);
               return;
             }
@@ -206,14 +206,14 @@ export function ProblemDetail({ problem }: { problem: Problem }) {
             setActiveKind(null);
           }
         } catch {
-          setJudgeError("Sunucu ile bağlantı kesildi.");
+          setJudgeError(m.judge.connectionLost);
           setActiveKind(null);
         }
       };
 
       pollTimerRef.current = setTimeout(poll, POLL_INTERVAL_MS);
     } catch {
-      setJudgeError("İstek gönderilirken bir ağ hatası oluştu.");
+      setJudgeError(m.judge.networkError);
       setActiveKind(null);
     }
   }
@@ -225,11 +225,11 @@ export function ProblemDetail({ problem }: { problem: Problem }) {
           href="/problems"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground"
         >
-          <ArrowLeft className="h-4 w-4" /> Problemlere Dön
+          <ArrowLeft className="h-4 w-4" /> {m.problems.backToProblems}
         </Link>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs text-muted-foreground">Soru dili</span>
+          <span className="text-xs text-muted-foreground">{m.problems.contentLanguage}</span>
           <select
             value={contentLanguage}
             onChange={(event) =>
@@ -238,7 +238,7 @@ export function ProblemDetail({ problem }: { problem: Problem }) {
               )
             }
             className="rounded-md border border-border bg-surface px-2 py-1.5 text-xs text-foreground"
-            aria-label="Problem dili"
+            aria-label={m.problems.contentLanguageAria}
           >
             {PROBLEM_CONTENT_LANGUAGES.map((option) => (
               <option key={option.id} value={option.id}>

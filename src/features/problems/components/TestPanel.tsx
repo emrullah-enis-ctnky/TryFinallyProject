@@ -3,6 +3,8 @@
 import { useState, type ReactNode } from "react";
 import { Terminal } from "lucide-react";
 import type { Problem } from "../types";
+import { useI18n } from "@/i18n/client";
+import { format } from "@/i18n/config";
 
 function formatCompactJson(value: string): string {
   try {
@@ -39,6 +41,7 @@ export function TestPanel({
   onTabChange,
   resultContent,
 }: TestPanelProps) {
+  const { m } = useI18n();
   const visibleCases = testCases.filter((testCase) => !testCase.isHidden);
   const hiddenCasesCount = testCases.length - visibleCases.length;
 
@@ -51,7 +54,7 @@ export function TestPanel({
 
   return (
     <section className="min-h-[210px] overflow-hidden rounded-lg border border-border bg-surface text-surface-foreground">
-      <div role="tablist" aria-label="Test paneli" className="flex items-center gap-5 border-b border-border px-4">
+      <div role="tablist" aria-label={m.tests.panelAria} className="flex items-center gap-5 border-b border-border px-4">
         <button
           type="button"
           role="tab"
@@ -63,7 +66,7 @@ export function TestPanel({
               : "border-transparent text-muted-foreground hover:text-foreground"
           }`}
         >
-          Testcase
+          {m.tests.testcase}
         </button>
 
         <button
@@ -77,13 +80,13 @@ export function TestPanel({
               : "border-transparent text-muted-foreground hover:text-foreground"
           }`}
         >
-          <Terminal className="h-3.5 w-3.5" /> Test Result
+          <Terminal className="h-3.5 w-3.5" /> {m.tests.result}
         </button>
       </div>
 
       {activeTab === "testcase" ? (
         <div role="tabpanel" className="p-4">
-          <div role="tablist" aria-label="Testcase seçimi" className="mb-4 flex gap-2 overflow-x-auto">
+          <div role="tablist" aria-label={m.tests.caseSelectAria} className="mb-4 flex gap-2 overflow-x-auto">
             {visibleCases.map((testCase, index) => (
               <button
                 key={testCase.id}
@@ -97,7 +100,7 @@ export function TestPanel({
                     : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
                 }`}
               >
-                Case {index + 1}
+                {format(m.tests.case, { n: index + 1 })}
               </button>
             ))}
           </div>
@@ -105,25 +108,25 @@ export function TestPanel({
           {selectedTestCase ? (
             <div className="space-y-3">
               <div>
-                <h3 className="mb-1.5 text-[11px] font-semibold text-muted-foreground">Input</h3>
+                <h3 className="mb-1.5 text-[11px] font-semibold text-muted-foreground">{m.tests.input}</h3>
                 <pre className="overflow-x-auto rounded-md border border-border bg-secondary/40 p-3 font-mono text-xs text-foreground">
                   {formatInputs(selectedTestCase.input, inputNames)}
                 </pre>
               </div>
               <div>
-                <h3 className="mb-1.5 text-[11px] font-semibold text-muted-foreground">Expected output</h3>
+                <h3 className="mb-1.5 text-[11px] font-semibold text-muted-foreground">{m.tests.expected}</h3>
                 <pre className="overflow-x-auto rounded-md border border-border bg-secondary/40 p-3 font-mono text-xs text-accent">
                   {formatCompactJson(selectedTestCase.expectedOutput)}
                 </pre>
               </div>
               {hiddenCasesCount > 0 && (
                 <p className="text-[11px] text-muted-foreground">
-                  Bu problemde ayrıca {hiddenCasesCount} gizli judge testi bulunur.
+                  {format(m.tests.hiddenCount, { n: hiddenCasesCount })}
                 </p>
               )}
             </div>
           ) : (
-            <p className="text-xs text-muted-foreground">Bu problem için testcase bulunmuyor.</p>
+            <p className="text-xs text-muted-foreground">{m.tests.none}</p>
           )}
         </div>
       ) : resultContent ? (
@@ -133,9 +136,9 @@ export function TestPanel({
       ) : (
         <div role="tabpanel" className="flex min-h-[155px] flex-col items-center justify-center gap-2 p-6 text-center">
           <Terminal className="h-5 w-5 text-muted-foreground" />
-          <p className="text-sm font-medium text-foreground">Test sonuçları burada görünecek</p>
+          <p className="text-sm font-medium text-foreground">{m.tests.placeholderTitle}</p>
           <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
-            Kod çalıştırma altyapısı bağlandığında her testcase için durum, çıktı ve çalışma süresi burada listelenecek.
+            {m.tests.placeholderText}
           </p>
         </div>
       )}

@@ -17,6 +17,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { BookMarked, Bot, Lightbulb, Loader2, MessageCircle, ScanSearch, Send, Sparkles, TriangleAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/i18n/client";
+import { format } from "@/i18n/config";
+import type { Messages } from "@/i18n/messages";
 import {
   AiRequestError,
   requestChatAnswer,
@@ -33,16 +36,15 @@ import type {
   HintLevel,
 } from "./types";
 
-function getErrorMessage(error: unknown): string {
+function getErrorMessage(error: unknown, m: Messages): string {
   if (error instanceof AiRequestError) return error.message;
-  return "Beklenmeyen bir hata oluştu. Lütfen tekrar dene.";
+  return m.ai.unexpectedError;
 }
 
-const FallbackNotice = () => (
-  <p className="text-[11px] text-muted-foreground">
-    Not: AI anahtarı tanımlı olmadığı için bu yanıt hazır bir şablondan geldi.
-  </p>
-);
+const FallbackNotice = () => {
+  const { m } = useI18n();
+  return <p className="text-[11px] text-muted-foreground">{m.ai.fallbackNotice}</p>;
+};
 
 const ErrorNotice = ({ message }: { message: string }) => (
   <div className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-xs text-foreground">
@@ -60,13 +62,14 @@ interface AiExplanationCardProps {
 }
 
 export const AiExplanationCard: React.FC<AiExplanationCardProps> = ({ explanation, onClose }) => {
+  const { m } = useI18n();
   return (
     <div className="relative overflow-hidden rounded-lg border border-primary/30 bg-surface p-5 text-surface-foreground shadow-md">
       <div className="mb-3 flex items-center gap-2">
         <div className="rounded-md bg-primary/20 p-1.5 text-primary">
           <Sparkles className="h-4 w-4" />
         </div>
-        <h4 className="text-sm font-bold text-foreground">Akıllı Kod Rehberi</h4>
+        <h4 className="text-sm font-bold text-foreground">{m.ai.cardTitle}</h4>
       </div>
 
       <p className="mb-3 whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
@@ -76,7 +79,7 @@ export const AiExplanationCard: React.FC<AiExplanationCardProps> = ({ explanatio
       <div className="mb-3 flex items-center gap-2 rounded-md bg-secondary/60 p-2.5 text-xs text-muted-foreground">
         <BookMarked className="h-4 w-4 shrink-0 text-accent" />
         <span>
-          <strong>Önerilen Konu:</strong> {explanation.suggestedConcept}
+          <strong>{m.ai.suggestedConcept}</strong> {explanation.suggestedConcept}
         </span>
       </div>
 
@@ -87,7 +90,7 @@ export const AiExplanationCard: React.FC<AiExplanationCardProps> = ({ explanatio
 
       {onClose && (
         <button onClick={onClose} className="mt-3 text-xs text-muted-foreground underline hover:text-foreground">
-          Kapat
+          {m.ai.close}
         </button>
       )}
     </div>
@@ -104,6 +107,7 @@ interface AiErrorExplainButtonProps {
 }
 
 export const AiErrorExplainButton: React.FC<AiErrorExplainButtonProps> = ({ getContext, errorMessage }) => {
+  const { m } = useI18n();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{ data: CodeErrorExplanationResponse; fallback: boolean } | null>(null);
@@ -114,7 +118,7 @@ export const AiErrorExplainButton: React.FC<AiErrorExplainButtonProps> = ({ getC
     try {
       setResult(await requestErrorExplanation({ ...getContext(), errorMessage }));
     } catch (requestError) {
-      setError(getErrorMessage(requestError));
+      setError(getErrorMessage(requestError, m));
     } finally {
       setLoading(false);
     }
@@ -138,7 +142,7 @@ export const AiErrorExplainButton: React.FC<AiErrorExplainButtonProps> = ({ getC
         className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-primary/15 disabled:opacity-60"
       >
         {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5 text-primary" />}
-        Hatayı AI ile açıkla
+        {m.ai.explainError}
       </button>
       {error && <ErrorNotice message={error} />}
     </div>
@@ -150,17 +154,15 @@ export const AiErrorExplainButton: React.FC<AiErrorExplainButtonProps> = ({ getC
 // ===========================================================================
 type AssistantMode = "hint" | "review" | "chat";
 
-const MODES: { id: AssistantMode; label: string; icon: React.ElementType }[] = [
-  { id: "hint", label: "İpucu", icon: Lightbulb },
-  { id: "review", label: "Kodumu incele", icon: ScanSearch },
-  { id: "chat", label: "Soru sor", icon: MessageCircle },
+const MODES: { id: AssistantMode; label: (m: Messages) => string; icon: React.ElementType }[] = [
+  { id: "hint", label: (m) => m.ai.modeHint, icon: Lightbulb },
+  { id: "review", label: (m) => m.ai.modeReview, icon: ScanSearch },
+  { id: "chat", label: (m) => m.ai.modeChat, icon: MessageCircle },
 ];
 
-const HINT_LABELS: Record<HintLevel, string> = {
-  1: "Küçük ipucu",
-  2: "Yaklaşım",
-  3: "Sözde kod",
-};
+function hintLabel(level: HintLevel, m: Messages): string {
+  return level === 1 ? m.ai.hintLevel1 : level === 2 ? m.ai.hintLevel2 : m.ai.hintLevel3;
+}
 
 interface AiAssistantPanelProps {
   /** İstek atıldığı anda güncel problem + kod bilgisini döndürür. */
@@ -168,6 +170,7 @@ interface AiAssistantPanelProps {
 }
 
 export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ getContext }) => {
+  const { m } = useI18n();
   const [mode, setMode] = useState<AssistantMode>("hint");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -201,7 +204,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ getContext }
       setFallback(result.fallback);
       onSuccess(result.data);
     } catch (requestError) {
-      setError(getErrorMessage(requestError));
+      setError(getErrorMessage(requestError, m));
     } finally {
       setLoading(false);
     }
@@ -218,7 +221,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ getContext }
   function handleReview() {
     const context = getContext();
     if (!context.userCode.trim()) {
-      setError("İncelenecek bir kod yok. Önce editöre kodunu yaz.");
+      setError(m.ai.noCode);
       return;
     }
     void run(() => requestCodeReview(context), setReview);
@@ -240,7 +243,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ getContext }
 
   return (
     <div className="flex flex-col gap-3 p-4">
-      <div className="flex items-center gap-1 self-start rounded-md bg-secondary p-1" role="tablist" aria-label="AI asistan modu">
+      <div className="flex items-center gap-1 self-start rounded-md bg-secondary p-1" role="tablist" aria-label={m.ai.modesAria}>
         {MODES.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
@@ -256,7 +259,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ getContext }
               mode === id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
-            <Icon className="h-3.5 w-3.5" /> {label}
+            <Icon className="h-3.5 w-3.5" /> {label(m)}
           </button>
         ))}
       </div>
@@ -264,12 +267,12 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ getContext }
       {mode === "hint" && (
         <div className="space-y-3">
           <p className="text-xs text-muted-foreground">
-            İpuçları adım adım açılır: önce küçük bir ipucu, sonra yaklaşım, en son sözde kod. Asistan tam çözümü vermez.
+            {m.ai.hintIntro}
           </p>
           {hints.map((hint) => (
             <div key={hint.hintLevel} className="rounded-lg border border-primary/20 bg-primary/5 p-3">
               <div className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold text-primary">
-                <Lightbulb className="h-3.5 w-3.5" /> {hint.hintLevel}. seviye · {HINT_LABELS[hint.hintLevel]}
+                <Lightbulb className="h-3.5 w-3.5" /> {format(m.ai.hintHeader, { n: hint.hintLevel, label: hintLabel(hint.hintLevel, m) })}
               </div>
               <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">{hint.hint}</p>
             </div>
@@ -282,7 +285,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ getContext }
               className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground disabled:opacity-60"
             >
               {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Lightbulb className="h-3.5 w-3.5" />}
-              {hints.length === 0 ? "İpucu al" : `Sonraki ipucu (${HINT_LABELS[nextHintLevel]})`}
+              {hints.length === 0 ? m.ai.getHint : format(m.ai.nextHint, { label: hintLabel(nextHintLevel, m) })}
             </button>
           )}
         </div>
@@ -291,7 +294,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ getContext }
       {mode === "review" && (
         <div className="space-y-3">
           <p className="text-xs text-muted-foreground">
-            Asistan editördeki güncel kodunu okur; olası hataları, gözden kaçan durumları ve karmaşıklığı söyler.
+            {m.ai.reviewIntro}
           </p>
           {review && (
             <div className="space-y-2 rounded-lg border border-border bg-secondary/30 p-3 text-sm leading-relaxed text-foreground/90">
@@ -304,10 +307,10 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ getContext }
                 </ul>
               )}
               <p className="text-xs">
-                <strong className="text-foreground">Karmaşıklık:</strong> {review.complexity}
+                <strong className="text-foreground">{m.ai.complexity}</strong> {review.complexity}
               </p>
               <p className="text-xs text-accent">
-                <strong>Sonraki adım:</strong> {review.nextStep}
+                <strong>{m.ai.nextStep}</strong> {review.nextStep}
               </p>
             </div>
           )}
@@ -318,7 +321,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ getContext }
             className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground disabled:opacity-60"
           >
             {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ScanSearch className="h-3.5 w-3.5" />}
-            {review ? "Tekrar incele" : "Kodumu incele"}
+            {review ? m.ai.reviewAgain : m.ai.modeReview}
           </button>
         </div>
       )}
@@ -328,7 +331,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ getContext }
           <div className="max-h-56 space-y-2 overflow-y-auto">
             {messages.length === 0 && (
               <p className="text-xs text-muted-foreground">
-                Problemle veya kodunla ilgili istediğini sor. Örn: &quot;Neden iç içe döngü yavaş?&quot;
+                {m.ai.chatIntro}
               </p>
             )}
             {messages.map((message, index) => (
@@ -347,7 +350,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ getContext }
             ))}
             {loading && (
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Loader2 className="h-3.5 w-3.5 animate-spin" /> Asistan düşünüyor…
+                <Loader2 className="h-3.5 w-3.5 animate-spin" /> {m.ai.thinking}
               </div>
             )}
             <div ref={chatEndRef} />
@@ -357,8 +360,8 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ getContext }
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
               maxLength={1000}
-              placeholder="Sorunu yaz…"
-              aria-label="AI'a soru"
+              placeholder={m.ai.questionPlaceholder}
+              aria-label={m.ai.questionAria}
               className="flex-1 rounded-md border border-input bg-background px-3 py-1.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
             />
             <button
@@ -366,7 +369,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ getContext }
               disabled={loading || !question.trim()}
               className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground disabled:opacity-60"
             >
-              <Send className="h-3.5 w-3.5" /> Gönder
+              <Send className="h-3.5 w-3.5" /> {m.common.send}
             </button>
           </form>
         </div>

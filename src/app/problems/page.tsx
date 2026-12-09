@@ -1,9 +1,11 @@
 import { Code2 } from "lucide-react";
 import { getProblems } from "@/features/problems";
 import { ProblemsList } from "@/components/problems/ProblemsList";
+import { getMessages } from "@/i18n/server";
 
 export default async function ProblemsPage() {
-  const problems = await getProblems();
+  const { locale, m } = await getMessages();
+  const problems = await getProblems(locale);
 
   return (
     <div className="space-y-8">
@@ -12,11 +14,10 @@ export default async function ProblemsPage() {
         <div>
           <h1 className="text-3xl font-extrabold text-foreground flex items-center gap-3">
             <Code2 className="w-8 h-8 text-primary" />
-            <span>Algoritma Soruları</span>
+            <span>{m.problems.title}</span>
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Yeni başlayanlar için özenle seçilmiş, kurulumsuz tarayıcıda
-            çözülebilen pratik problemleri.
+            {m.problems.subtitle}
           </p>
         </div>
       </div>

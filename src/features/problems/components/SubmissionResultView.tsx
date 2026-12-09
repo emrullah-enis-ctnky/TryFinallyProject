@@ -11,43 +11,38 @@ import {
 } from "lucide-react";
 import type { SubmissionView, Verdict } from "@/features/judge";
 import { AiErrorExplainButton, type AiProblemContext } from "@/features/ai";
+import { useI18n } from "@/i18n/client";
+import { format } from "@/i18n/config";
 
 const VERDICT_META: Record<
   Verdict,
-  { label: string; colorClass: string; bgClass: string }
+  { colorClass: string; bgClass: string }
 > = {
   ACCEPTED: {
-    label: "Kabul Edildi (Accepted)",
     colorClass: "text-emerald-500",
     bgClass: "border-emerald-500/30 bg-emerald-500/10",
   },
   WRONG_ANSWER: {
-    label: "Yanlış Cevap (Wrong Answer)",
     colorClass: "text-rose-500",
     bgClass: "border-rose-500/30 bg-rose-500/10",
   },
   TIME_LIMIT: {
-    label: "Zaman Sınırı Aşıldı (Time Limit Exceeded)",
     colorClass: "text-amber-500",
     bgClass: "border-amber-500/30 bg-amber-500/10",
   },
   MEMORY_LIMIT: {
-    label: "Bellek Sınırı Aşıldı (Memory Limit Exceeded)",
     colorClass: "text-amber-500",
     bgClass: "border-amber-500/30 bg-amber-500/10",
   },
   RUNTIME_ERROR: {
-    label: "Çalışma Zamanı Hatası (Runtime Error)",
     colorClass: "text-rose-500",
     bgClass: "border-rose-500/30 bg-rose-500/10",
   },
   COMPILE_ERROR: {
-    label: "Derleme Hatası (Compile Error)",
     colorClass: "text-rose-500",
     bgClass: "border-rose-500/30 bg-rose-500/10",
   },
   INTERNAL_ERROR: {
-    label: "Sistem Hatası (Internal Error)",
     colorClass: "text-muted-foreground",
     bgClass: "border-border bg-secondary",
   },
@@ -66,12 +61,13 @@ export function SubmissionResultView({
   isPolling,
   getAiContext,
 }: SubmissionResultViewProps) {
+  const { m } = useI18n();
   if (error) {
     return (
       <div className="flex items-start gap-2.5 rounded-lg border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-400">
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
         <div>
-          <p className="font-semibold">İşlem Başarısız</p>
+          <p className="font-semibold">{m.judge.failed}</p>
           <p className="mt-1 opacity-90">{error}</p>
         </div>
       </div>
@@ -81,8 +77,8 @@ export function SubmissionResultView({
   if (!submission && !isPolling) {
     return (
       <div className="py-8 text-center text-xs text-muted-foreground">
-        Henüz bir çalıştırma yapılmadı. Kodunu test etmek için{" "}
-        <strong>Çalıştır</strong> veya <strong>Gönder</strong> butonunu kullan.
+        {m.judge.idleBefore} <strong>{m.editor.run}</strong> {m.judge.idleOr}{" "}
+        <strong>{m.common.send}</strong>{m.judge.idleAfter}
       </div>
     );
   }
@@ -97,8 +93,8 @@ export function SubmissionResultView({
         <Loader2 className="h-5 w-5 animate-spin text-primary" />
         <p className="font-medium text-foreground">
           {submission?.status === "RUNNING"
-            ? "Kodun testlerden geçiyor..."
-            : "Kuyrukta bekleniyor..."}
+            ? m.judge.runningTests
+            : m.judge.queued}
         </p>
       </div>
     );
@@ -129,10 +125,10 @@ export function SubmissionResultView({
           )}
           <div>
             <p className={`text-sm font-bold ${meta.colorClass}`}>
-              {meta.label}
+              {m.judge.verdicts[submission.status]}
             </p>
             <p className="text-[11px] text-muted-foreground">
-              {submission.passedCount} / {submission.totalCount} test geçti
+              {format(m.judge.passed, { passed: submission.passedCount, total: submission.totalCount })}
             </p>
           </div>
         </div>
@@ -148,13 +144,13 @@ export function SubmissionResultView({
           {submission.runtimeBeatsPercent !== null && (
             <span className="inline-flex items-center gap-1 rounded bg-background/60 px-2 py-1 font-medium text-emerald-400">
               <Zap className="h-3.5 w-3.5" />
-              Çözümlerin %{submission.runtimeBeatsPercent}&apos;inden hızlı
+              {format(m.judge.beats, { n: submission.runtimeBeatsPercent })}
             </span>
           )}
 
           {submission.pointsAwarded > 0 && (
             <span className="inline-flex items-center gap-1 rounded bg-amber-500/20 px-2 py-1 font-semibold text-amber-400">
-              <Trophy className="h-3.5 w-3.5" />+{submission.pointsAwarded} Puan
+              <Trophy className="h-3.5 w-3.5" />+{format(m.common.points, { n: submission.pointsAwarded })}
             </span>
           )}
         </div>
@@ -172,7 +168,7 @@ export function SubmissionResultView({
       {/* Derleme Hatası */}
       {result?.compileOutput && (
         <div className="space-y-1.5">
-          <p className="font-semibold text-rose-400">Derleme Çıktısı</p>
+          <p className="font-semibold text-rose-400">{m.judge.compileOutput}</p>
           <pre className="max-h-48 overflow-auto rounded-md border border-border bg-background p-3 font-mono text-[11px] text-rose-300">
             {result.compileOutput}
           </pre>
@@ -182,7 +178,7 @@ export function SubmissionResultView({
       {/* Sistem Hatası Teknik Detayı */}
       {result?.internalMessage && (
         <div className="space-y-1.5">
-          <p className="font-semibold text-amber-400">Sistem Hatası Detayı</p>
+          <p className="font-semibold text-amber-400">{m.judge.internalDetail}</p>
           <pre className="max-h-48 overflow-auto rounded-md border border-border bg-background p-3 font-mono text-[11px] text-amber-300">
             {result.internalMessage}
           </pre>
@@ -193,12 +189,12 @@ export function SubmissionResultView({
       {failedTest && (
         <div className="space-y-2.5 rounded-lg border border-border bg-background/50 p-3">
           <p className="font-semibold text-foreground">
-            Başarısız Test {failedTest.isHidden ? "(Gizli Test)" : ""}
+            {m.judge.failedTest} {failedTest.isHidden ? m.judge.hiddenTest : ""}
           </p>
 
           {failedTest.error && (
             <div>
-              <span className="text-[11px] text-rose-400">Hata Mesajı:</span>
+              <span className="text-[11px] text-rose-400">{m.judge.errorMessage}</span>
               <pre className="mt-1 overflow-auto rounded bg-secondary p-2 font-mono text-[11px] text-rose-300">
                 {failedTest.error}
               </pre>
@@ -208,7 +204,7 @@ export function SubmissionResultView({
           {failedTest.input !== undefined && (
             <div>
               <span className="text-[11px] text-muted-foreground">
-                Girdi (Input):
+                {m.judge.inputLabel}
               </span>
               <pre className="mt-1 overflow-auto rounded bg-secondary p-2 font-mono text-[11px] text-foreground">
                 {failedTest.input}
@@ -219,7 +215,7 @@ export function SubmissionResultView({
           {failedTest.actualOutput !== undefined && (
             <div>
               <span className="text-[11px] text-muted-foreground">
-                Senin Çıktın (Output):
+                {m.judge.yourOutput}
               </span>
               <pre className="mt-1 overflow-auto rounded bg-secondary p-2 font-mono text-[11px] text-rose-300">
                 {failedTest.actualOutput ?? "null"}
@@ -230,7 +226,7 @@ export function SubmissionResultView({
           {failedTest.expectedOutput !== undefined && (
             <div>
               <span className="text-[11px] text-muted-foreground">
-                Beklenen Çıktı (Expected):
+                {m.judge.expectedOutput}
               </span>
               <pre className="mt-1 overflow-auto rounded bg-secondary p-2 font-mono text-[11px] text-emerald-400">
                 {failedTest.expectedOutput}
@@ -255,7 +251,7 @@ export function SubmissionResultView({
         result.tests.length > 0 && (
           <div className="space-y-1.5">
             <p className="font-semibold text-muted-foreground">
-              Örnek Test Durumları
+              {m.judge.sampleCases}
             </p>
             <div className="flex flex-wrap gap-2">
               {result.tests.map((test, idx) => (
@@ -272,7 +268,7 @@ export function SubmissionResultView({
                   ) : (
                     <XCircle className="h-3 w-3" />
                   )}
-                  Test {idx + 1}
+                  {format(m.judge.test, { n: idx + 1 })}
                   {test.timeMs !== null ? ` (${test.timeMs}ms)` : ""}
                 </span>
               ))}

@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { auth } from "@/auth";
+import { getMessages } from "@/i18n/server";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { NavLink } from "./NavLink";
 import { ProfileLink } from "./ProfileLink"; 
 
 export async function Navbar() {
-  const session = await auth();
+  const [session, { m }] = await Promise.all([auth(), getMessages()]);
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
@@ -18,28 +20,30 @@ export async function Navbar() {
 
         {session?.user && (
           <NavLink href="/user">
-            Panelim
+            {m.nav.dashboard}
           </NavLink>
         )}
         
         <NavLink href="/problems">
-          Problemler
+          {m.nav.problems}
         </NavLink>
         
         <NavLink href="/leaderboard">
-          Sıralama
+          {m.nav.leaderboard}
         </NavLink>
 
         <NavLink href="/forum">
-          Forum
+          {m.nav.forum}
         </NavLink>
+
+        <LanguageSwitcher />
 
         {session?.user ? (
           <ProfileLink />
         ) : (
           <div className="flex items-center gap-4 ml-2 pl-4 border-l border-border/60">
             <Link href="/login" className="text-muted-foreground hover:text-foreground transition-colors">
-              Giriş Yap
+              {m.common.login}
             </Link>
           </div>
         )}

@@ -5,6 +5,7 @@ import { BookOpen, Lightbulb, Sparkles } from "lucide-react";
 import { DifficultyBadge, TopicBadges } from "../ui";
 import { MarkdownContent } from "./MarkdownContent";
 import type { Problem, ProblemContentLanguage } from "../types";
+import { useI18n } from "@/i18n/client";
 
 interface ProblemDescriptionPanelProps {
   difficulty: Problem["difficulty"];
@@ -17,6 +18,7 @@ export function ProblemDescriptionPanel({
   translation,
   aiPanel,
 }: ProblemDescriptionPanelProps) {
+  const { m } = useI18n();
   const [isHintVisible, setIsHintVisible] = useState(false);
   const [activeTab, setActiveTab] = useState<"description" | "ai">(
     "description",
@@ -37,7 +39,7 @@ export function ProblemDescriptionPanel({
             }`}
           >
             <BookOpen className="h-3.5 w-3.5" />
-            Açıklama
+            {m.problems.description}
           </button>
 
           <button
@@ -50,7 +52,7 @@ export function ProblemDescriptionPanel({
             }`}
           >
             <Sparkles className="h-3.5 w-3.5" />
-            AI Asistan
+            {m.problems.aiAssistant}
           </button>
         </div>
       )}
@@ -81,7 +83,7 @@ export function ProblemDescriptionPanel({
               >
                 <Lightbulb className="h-4 w-4 shrink-0 text-primary" />
                 <span>
-                  {isHintVisible ? "İpucunu gizle" : "İpucunu göster"}
+                  {isHintVisible ? m.problems.hideHint : m.problems.showHint}
                 </span>
                 <span
                   className="ml-auto text-xs text-muted-foreground"

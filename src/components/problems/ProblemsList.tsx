@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Search, Filter, X } from "lucide-react";
 import { DifficultyBadge, TopicBadges } from "@/features/problems/ui";
 import { ProblemDifficulty } from "@/features/problems";
+import { useI18n } from "@/i18n/client";
+import { format } from "@/i18n/config";
 
 interface Problem {
   id: string;
@@ -20,17 +22,10 @@ interface ProblemsListProps {
   problems: Problem[];
 }
 
-const DIFFICULTY_FILTERS: {
-  label: string;
-  value: "ALL" | ProblemDifficulty;
-}[] = [
-  { label: "Tümü", value: "ALL" },
-  { label: "Kolay", value: "kolay" },
-  { label: "Orta", value: "orta" },
-  { label: "Zor", value: "zor" },
-];
+const DIFFICULTY_FILTERS: ("ALL" | ProblemDifficulty)[] = ["ALL", "kolay", "orta", "zor"];
 
 export function ProblemsList({ problems }: ProblemsListProps) {
+  const { m } = useI18n();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDifficulty, setSelectedDifficulty] = useState("ALL");
 
@@ -78,13 +73,13 @@ export function ProblemsList({ problems }: ProblemsListProps) {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Soru veya etiket ara..."
+            placeholder={m.problems.searchPlaceholder}
             className="w-full pl-9 pr-8 py-2 rounded-lg bg-surface border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              aria-label="Aramayı temizle"
+              aria-label={m.common.clearSearch}
               className="absolute right-2.5 top-2.5 text-muted-foreground hover:text-foreground cursor-pointer"
             >
               <X className="w-4 h-4" />
@@ -95,18 +90,18 @@ export function ProblemsList({ problems }: ProblemsListProps) {
         <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
           <Filter className="w-4 h-4 text-muted-foreground mr-1 shrink-0" />
           {DIFFICULTY_FILTERS.map((filter) => {
-            const isActive = selectedDifficulty === filter.value;
+            const isActive = selectedDifficulty === filter;
             return (
               <button
-                key={filter.value}
-                onClick={() => setSelectedDifficulty(filter.value)}
+                key={filter}
+                onClick={() => setSelectedDifficulty(filter)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 cursor-pointer transition-colors ${
                   isActive
                     ? "bg-primary text-primary-foreground"
                     : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
                 }`}
               >
-                {filter.label}
+                {filter === "ALL" ? m.problems.all : m.difficulty[filter]}
               </button>
             );
           })}
@@ -138,10 +133,10 @@ export function ProblemsList({ problems }: ProblemsListProps) {
 
                 <div className="flex items-center gap-4 text-xs text-muted-foreground shrink-0">
                   <span className="font-semibold text-foreground">
-                    +{problem.points} Puan
+                    +{format(m.common.points, { n: problem.points })}
                   </span>
                   <span className="px-3 py-1.5 rounded-md bg-secondary text-foreground group-hover:bg-primary group-hover:text-primary-foreground transition-colors font-medium">
-                    Çöz
+                    {m.problems.solve}
                   </span>
                 </div>
               </div>
@@ -151,13 +146,13 @@ export function ProblemsList({ problems }: ProblemsListProps) {
       ) : (
         <div className="text-center py-12 border border-dashed border-border rounded-lg bg-surface/50">
           <p className="text-sm text-muted-foreground">
-            Arama kriterlerinize uygun soru bulunamadı.
+            {m.problems.noResults}
           </p>
           <button
             onClick={resetFilters}
             className="mt-3 text-xs font-semibold text-primary hover:underline cursor-pointer"
           >
-            Filtreleri Temizle
+            {m.common.clearFilters}
           </button>
         </div>
       )}

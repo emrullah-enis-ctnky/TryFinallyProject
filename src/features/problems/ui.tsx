@@ -16,6 +16,8 @@ import type {
   ProblemContentLanguage,
 } from "./types";
 import { Code2, Award, ChevronRight } from "lucide-react";
+import { useI18n } from "@/i18n/client";
+import { format } from "@/i18n/config";
 
 export const TopicBadges: React.FC<{ topics: string[] }> = ({ topics }) => (
   <span className="inline-flex flex-wrap items-center gap-1">
@@ -37,6 +39,7 @@ interface DifficultyBadgeProps {
 export const DifficultyBadge: React.FC<DifficultyBadgeProps> = ({
   difficulty,
 }) => {
+  const { m } = useI18n();
   const styles: Record<ProblemDifficulty, string> = {
     kolay: "bg-accent/20 text-accent border border-accent/30",
     orta: "bg-primary/20 text-primary border border-primary/30",
@@ -45,9 +48,9 @@ export const DifficultyBadge: React.FC<DifficultyBadgeProps> = ({
 
   return (
     <span
-      className={`text-xs px-2.5 py-0.5 rounded-full font-medium capitalize ${styles[difficulty]}`}
+      className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${styles[difficulty]}`}
     >
-      {difficulty}
+      {m.difficulty[difficulty]}
     </span>
   );
 };
@@ -61,6 +64,7 @@ export const ProblemCard: React.FC<ProblemCardProps> = ({
   problem,
   onSelect,
 }) => {
+  const { m } = useI18n();
   return (
     <Link
       href={`/problems/${problem.slug}`}
@@ -87,7 +91,7 @@ export const ProblemCard: React.FC<ProblemCardProps> = ({
 
       <div className="flex items-center gap-4 text-sm text-muted-foreground shrink-0">
         <span className="flex items-center gap-1 font-medium text-foreground">
-          <Award className="w-4 h-4 text-accent" />+{problem.points} Puan
+          <Award className="w-4 h-4 text-accent" />+{format(m.common.points, { n: problem.points })}
         </span>
         <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-transform group-hover:translate-x-1" />
       </div>

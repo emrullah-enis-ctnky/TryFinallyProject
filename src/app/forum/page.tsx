@@ -2,11 +2,12 @@ import Link from "next/link";
 import { MessageSquare, Plus } from "lucide-react";
 import { getForumThreads } from "@/features/forum";
 import { ForumThreadList } from "@/features/forum/ui";
+import { getMessages } from "@/i18n/server";
 
 export const dynamic = "force-dynamic";
 
 export default async function ForumPage() {
-  const threads = await getForumThreads();
+  const [threads, { m }] = await Promise.all([getForumThreads(), getMessages()]);
 
   return (
     <div className="space-y-8">
@@ -15,10 +16,10 @@ export default async function ForumPage() {
         <div>
           <h1 className="text-3xl font-extrabold text-foreground flex items-center gap-3">
             <MessageSquare className="w-8 h-8 text-accent" />
-            <span>Topluluk Forumu</span>
+            <span>{m.forum.title}</span>
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Yazılıma yeni başlayanların takıldığı noktaları özgürce sorduğu, birbirine yardım ettiği topluluk alanı.
+            {m.forum.subtitle}
           </p>
         </div>
 
@@ -28,7 +29,7 @@ export default async function ForumPage() {
           className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold text-xs hover:opacity-95 transition-opacity cursor-pointer shadow-sm w-fit"
         >
           <Plus className="w-4 h-4" />
-          <span>Yeni Konu Başlat</span>
+          <span>{m.forum.newThread}</span>
         </Link>
       </div>
 

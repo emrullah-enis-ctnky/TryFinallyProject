@@ -8,6 +8,7 @@ import { getProfileStats } from "@/features/gamification/profile-service";
 import { ProfileStatsCard } from "@/features/gamification/ProfileStatsCard";
 import { currentDbUser } from "@/lib/session-user";
 import { AiExplanationCard } from "@/features/ai";
+import { getMessages } from "@/i18n/server";
 
 export default async function HomePage() {
   // Oturumdaki kullanıcının veritabanı kaydını getir.
@@ -18,8 +19,9 @@ export default async function HomePage() {
   }
 
   // Problemleri, forum başlıklarını ve gerçek kullanıcı istatistiklerini yükle.
+  const { locale, m } = await getMessages();
   const [problems, threads, stats] = await Promise.all([
-    getProblems(),
+    getProblems(locale),
     getForumThreads(),
     getProfileStats(user.id),
   ]);
@@ -33,11 +35,10 @@ export default async function HomePage() {
       {/* Sade ve Samimi Karşılama (Hero Section) */}
       <section className="text-center max-w-2xl mx-auto pt-6 pb-2 space-y-4">
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-          Yazılıma İlk Adımını At
+          {m.dashboard.title}
         </h1>
         <p className="text-base text-muted-foreground leading-relaxed">
-          Kod yazmayı öğren, eğlenceli pratikler yap ve takıldığın her an
-          topluluktan ve asistanından yardım al.
+          {m.dashboard.text}
         </p>
 
         {/* Butonlar */}
@@ -47,7 +48,7 @@ export default async function HomePage() {
             className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-95 transition-opacity cursor-pointer shadow-sm"
           >
             <Code2 className="w-4 h-4" />
-            <span>Pratik Yapmaya Başla</span>
+            <span>{m.dashboard.startPractice}</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
@@ -55,7 +56,7 @@ export default async function HomePage() {
             className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-secondary text-secondary-foreground font-semibold text-sm hover:bg-secondary/80 border border-border transition-colors cursor-pointer"
           >
             <MessageSquare className="w-4 h-4 text-primary" />
-            <span>Soru Sor & Keşfet</span>
+            <span>{m.dashboard.askExplore}</span>
           </Link>
         </div>
       </section>
@@ -72,13 +73,13 @@ export default async function HomePage() {
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-foreground flex items-center gap-2">
               <Code2 className="w-4 h-4 text-primary" />
-              <span>Başlangıç Pratikleri</span>
+              <span>{m.dashboard.starterPractice}</span>
             </h2>
             <Link
               href="/problems"
               className="text-xs text-primary hover:underline flex items-center gap-1"
             >
-              <span>Tümünü Gör</span>
+              <span>{m.common.seeAll}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -94,15 +95,13 @@ export default async function HomePage() {
         <div className="space-y-4">
           <h2 className="text-base font-bold text-foreground flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-accent" />
-            <span>Yardımcı Rehber (Geliştiriliyor)</span>
+            <span>{m.dashboard.guide}</span>
           </h2>
           <AiExplanationCard
             explanation={{
-              simpleExplanation:
-                "Kodundaki küçük bir parantez veya noktalı virgül eksikliği bile bilgisayarın kafasını karıştırabilir.",
-              suggestedConcept: "Kod Satırlarını Sırayla Takip Etmek",
-              encouragingMessage:
-                "Hata yapmak öğrenmenin en doğal parçasıdır. Sakince tekrar dene!",
+              simpleExplanation: m.dashboard.guideExplanation,
+              suggestedConcept: m.dashboard.guideConcept,
+              encouragingMessage: m.dashboard.guideEncouragement,
             }}
           />
         </div>
@@ -113,13 +112,13 @@ export default async function HomePage() {
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold text-foreground flex items-center gap-2">
             <MessageSquare className="w-4 h-4 text-accent" />
-            <span>Topluluktan Son Sorular</span>
+            <span>{m.dashboard.latestQuestions}</span>
           </h2>
           <Link
             href="/forum"
             className="text-xs text-primary hover:underline flex items-center gap-1"
           >
-            <span>Foruma Git</span>
+            <span>{m.dashboard.goToForum}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

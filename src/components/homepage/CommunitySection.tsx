@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BrainCircuit, MessageSquare } from "lucide-react";
 import { ForumThreadCard } from "@/features/forum";
 import { AiExplanationCard } from "@/features/ai";
+import { getMessages } from "@/i18n/server";
 
 type CommunitySectionProps = {
   threads: Awaited<
@@ -9,7 +10,8 @@ type CommunitySectionProps = {
   >;
 };
 
-export default function CommunitySection({ threads }: CommunitySectionProps) {
+export default async function CommunitySection({ threads }: CommunitySectionProps) {
+  const { m } = await getMessages();
   return (
     <section
       id="community"
@@ -20,16 +22,14 @@ export default function CommunitySection({ threads }: CommunitySectionProps) {
           <div className="bg-background rounded-2xl p-6 border border-border shadow-md">
             <h3 className="text-lg font-bold text-foreground flex items-center gap-2 mb-4">
               <BrainCircuit className="w-5 h-5 text-primary" />
-              <span>Yapay Zeka Asistanı</span>
+              <span>{m.landing.aiAssistant}</span>
             </h3>
 
             <AiExplanationCard
               explanation={{
-                simpleExplanation:
-                  "Bir yerde takıldın mı? Asistanımız sana doğrudan cevabı vermek yerine, seni doğru mantığa yönlendirir.",
-                suggestedConcept: "Hata Ayıklama (Debugging) Tüyoları",
-                encouragingMessage:
-                  "Unutma, her hata yeni bir şey öğrenmek için fırsattır!",
+                simpleExplanation: m.landing.aiSampleExplanation,
+                suggestedConcept: m.landing.aiSampleConcept,
+                encouragingMessage: m.landing.aiSampleEncouragement,
               }}
             />
           </div>
@@ -37,7 +37,7 @@ export default function CommunitySection({ threads }: CommunitySectionProps) {
           <div className="bg-background rounded-2xl p-6 border border-border shadow-md">
             <h3 className="text-lg font-bold text-foreground flex items-center gap-2 mb-4">
               <MessageSquare className="w-5 h-5 text-accent" />
-              <span>Topluluk Forumu</span>
+              <span>{m.landing.communityForum}</span>
             </h3>
 
             <div className="space-y-3">
@@ -50,14 +50,12 @@ export default function CommunitySection({ threads }: CommunitySectionProps) {
 
         <div className="space-y-6 text-center lg:text-left">
           <h2 className="text-4xl md:text-5xl font-bold text-surface-foreground">
-            Yalnız Değilsin, <br />
-            <span className="text-primary">Birlikte Gelişiyoruz</span>
+            {m.landing.communityTitle} <br />
+            <span className="text-primary">{m.landing.communityTitleAccent}</span>
           </h2>
 
           <p className="text-lg text-muted-foreground">
-            Takıldığın algoritmalarda diğer öğrencilerin nasıl yaklaştığını gör,
-            forumda tartış ve yapay zeka desteğiyle ipuçları al. Projeye
-            başlamak için daha ne bekliyorsun?
+            {m.landing.communityText}
           </p>
 
           <div className="pt-6">
@@ -65,7 +63,7 @@ export default function CommunitySection({ threads }: CommunitySectionProps) {
               href="/login"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-bold text-xl hover:opacity-90 transition-transform hover:scale-105 shadow-xl shadow-primary/30"
             >
-              Kariyerine İlk Adımı At
+              {m.landing.communityCta}
               <ArrowRight className="w-6 h-6" />
             </Link>
           </div>
