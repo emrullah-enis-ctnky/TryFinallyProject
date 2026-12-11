@@ -235,6 +235,8 @@ export const de: Messages = {
     internalDetail: "Details zum Systemfehler",
     failedTest: "Fehlgeschlagener Test",
     hiddenTest: "(Versteckter Test)",
+    hiddenTestHint:
+      "Eingabe und Ausgabe versteckter Tests werden nicht angezeigt. Prüfe Grenzfälle wie leere Eingaben, negative Zahlen oder sehr große Werte.",
     errorMessage: "Fehlermeldung:",
     inputLabel: "Eingabe (Input):",
     yourOutput: "Deine Ausgabe (Output):",
@@ -304,6 +306,10 @@ export const de: Messages = {
     backToForum: "Zurück zum Forum",
     questionId: "Frage #{id}",
     replyTitle: "Antworte auch du",
+    loginToReply: "Melde dich an, um zu antworten.",
+    acceptedSolution: "Lösung",
+    markSolution: "Als Lösung markieren",
+    unmarkSolution: "Markierung entfernen",
     replyPlaceholder: "Schreib hier deine Gedanken und deine Hilfe...",
     sendReply: "Antwort senden",
     communityReplies: "Antworten der Community ({n})",
@@ -336,28 +342,57 @@ export const de: Messages = {
     subtitle:
       "Ein Einsteiger-Lehrplan, der dich Schritt für Schritt vom Nullpunkt zum algorithmischen Denken führt.",
     steps: "Lehrplan-Schritte",
-    module1: "1. Grundlagen des algorithmischen Denkens",
-    module2: "2. Arrays und Zeiger",
-    topicAlgorithm: "Was ist ein Algorithmus?",
-    topicBigO: "O-Notation (Big-O)",
-    topicTwoPointers: "Zwei Zeiger (Two Pointers)",
+    modules: {
+      basics: "1. Grundlagen des algorithmischen Denkens",
+      arrays: "2. Arrays und Zeiger",
+    },
     minutes: "{n} Min.",
-    lesson: "Lektion 1",
-    readingTime: "10 Minuten Lesezeit",
-    headingAlgorithm: "Was ist ein Algorithmus und warum ist er wichtig?",
-    headingBigO: "Komplexitätsanalyse mit der O-Notation",
-    headingTwoPointers: "Die Zwei-Zeiger-Technik (Two Pointers)",
-    intro:
-      "Ein Algorithmus ist eine endliche, geordnete Folge von Schritten, um ein bestimmtes Problem zu lösen oder ein Ziel zu erreichen. Vom Kuchenrezept bis zur Navigationskarte: Algorithmen gibt es überall im Leben.",
-    propertiesTitle: "3 grundlegende Eigenschaften eines Algorithmus:",
-    inputTerm: "Eingabe (Input):",
-    inputText: "Die zu verarbeitenden Daten.",
-    definitenessTerm: "Eindeutigkeit:",
-    definitenessText: "Jeder Schritt ist klar und lässt keinen Zweifel zu.",
-    finitenessTerm: "Endlichkeit:",
-    finitenessText:
-      "Er endet nach einer endlichen Anzahl von Schritten, ohne Endlosschleife.",
-    practiceLink: "Übungsaufgabe zu diesem Thema lösen (Summe zweier Zahlen)",
+    lesson: "Lektion {n}",
+    readingTime: "{n} Minuten Lesezeit",
+    practiceLink: "Übungsaufgabe zu diesem Thema lösen: {title}",
     nextTopic: "Zum nächsten Thema",
+    finishTopic: "Lektion abgeschlossen",
+    progress: "{done}/{total} Lektionen abgeschlossen",
+    topics: {
+      algorithm: {
+        title: "Was ist ein Algorithmus?",
+        heading: "Was ist ein Algorithmus und warum ist er wichtig?",
+        intro:
+          "Ein Algorithmus ist eine endliche, geordnete Folge von Schritten, um ein bestimmtes Problem zu lösen oder ein Ziel zu erreichen. Vom Kuchenrezept bis zur Navigationskarte: Algorithmen gibt es überall im Leben.",
+        boxTitle: "3 grundlegende Eigenschaften eines Algorithmus:",
+        points: [
+          { term: "Eingabe (Input):", text: "Die zu verarbeitenden Daten." },
+          { term: "Eindeutigkeit:", text: "Jeder Schritt ist klar und lässt keinen Zweifel zu." },
+          { term: "Endlichkeit:", text: "Er endet nach einer endlichen Anzahl von Schritten, ohne Endlosschleife." },
+        ],
+        problemTitle: "Ist Das Array Steigend",
+      },
+      bigO: {
+        title: "O-Notation (Big-O)",
+        heading: "Komplexitätsanalyse mit der O-Notation",
+        intro:
+          "Die O-Notation beschreibt grob, wie viele Schritte ein Algorithmus braucht, wenn die Eingabe wächst. Wir messen nicht die genaue Zeit, sondern das Wachstum: Was bei 10 Elementen nicht auffällt, kann bei 1 Million Elementen Minuten dauern.",
+        boxTitle: "Häufige Komplexitäten:",
+        points: [
+          { term: "O(1) konstant:", text: "Wie der Zugriff auf das erste Element eines Arrays; die Schrittzahl bleibt gleich, auch wenn die Eingabe wächst." },
+          { term: "O(n) linear:", text: "Das Array einmal von vorne bis hinten durchlaufen." },
+          { term: "O(n²) quadratisch:", text: "Mit zwei verschachtelten Schleifen alle Paare ausprobieren; bei großen Eingaben sehr langsam." },
+        ],
+        problemTitle: "Primzahlen Zählen",
+      },
+      twoPointers: {
+        title: "Zwei Zeiger (Two Pointers)",
+        heading: "Die Zwei-Zeiger-Technik (Two Pointers)",
+        intro:
+          "Wir setzen an jedes Ende eines sortierten Arrays einen Zeiger und schieben je nach Bedingung einen davon nach innen. So kommen wir statt mit verschachtelten Schleifen (O(n²)) in einem einzigen Durchlauf (O(n)) zum Ergebnis.",
+        boxTitle: "Schritt für Schritt:",
+        points: [
+          { term: "Start:", text: "Der linke Zeiger beginnt beim ersten Element, der rechte beim letzten." },
+          { term: "Vergleichen:", text: "Ist die Summe kleiner als das Ziel, den linken Zeiger nach rechts schieben, sonst den rechten nach links." },
+          { term: "Ende:", text: "Aufhören, wenn das Ziel gefunden ist oder sich die Zeiger treffen." },
+        ],
+        problemTitle: "Zielpaar Finden",
+      },
+    },
   },
 };

@@ -59,6 +59,11 @@ function emptyDetail(test: JudgeTestCase): TestRunDetail {
   return { id: test.id, isHidden: test.isHidden, passed: false, verdict: null, timeMs: null };
 }
 
+/** Gizli testin sadece sonucu kalır; girdi, beklenen çıktı, kullanıcının çıktısı ve hata metni silinir (NFA-9). */
+function hideContent(detail: TestRunDetail): TestRunDetail {
+  return { id: detail.id, isHidden: true, passed: detail.passed, verdict: detail.verdict, timeMs: detail.timeMs };
+}
+
 function internalError(request: JudgeRequest, message: string): JudgeResult {
   return {
     verdict: "INTERNAL_ERROR",
@@ -250,16 +255,17 @@ function evaluate(
 
     detail.verdict = testVerdict;
     detail.passed = testVerdict === "ACCEPTED";
+    // Gizli testlerin içeriği başarısız olsa da gösterilmez: aksi halde kullanıcı girdiyi
+    // print/System.out.println ile basıp test verisini öğrenebilir.
+    const shown = test.isHidden ? hideContent(detail) : detail;
     if (detail.passed) {
       passedCount += 1;
       runtimeMs = Math.max(runtimeMs ?? 0, detail.timeMs ?? 0);
     } else {
       verdict = testVerdict;
-      failedTest = detail;
+      failedTest = shown;
     }
-
-    // Gizli testlerin içeriği sadece başarısız olan testte gösterilir.
-    tests.push(test.isHidden && detail.passed ? { ...emptyDetail(test), passed: true, verdict: "ACCEPTED", timeMs: detail.timeMs } : detail);
+    tests.push(shown);
   }
 
   return {
@@ -269,6 +275,9 @@ function evaluate(
     runtimeMs,
     failedTest,
     tests,
-    extraStdout: truncate(extraStdout.trim() || undefined, MAX_SHOWN_STDOUT),
+    // Testlerin dışındaki çıktı hangi teste ait olduğu bilinmediği için gizli test varken gösterilmez.
+    extraStdout: request.tests.some((test) => test.isHidden)
+      ? undefined
+      : truncate(extraStdout.trim() || undefined, MAX_SHOWN_STDOUT),
   };
 }

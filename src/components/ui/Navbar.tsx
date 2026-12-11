@@ -24,7 +24,7 @@ export async function Navbar() {
 
         <NavLink href="/problems">{m.nav.problems}</NavLink>
 
-        <NavLink href="/lern-path">{m.nav.lernpfad}</NavLink>
+        <NavLink href="/learn">{m.nav.lernpfad}</NavLink>
 
         <NavLink href="/leaderboard">{m.nav.leaderboard}</NavLink>
 
