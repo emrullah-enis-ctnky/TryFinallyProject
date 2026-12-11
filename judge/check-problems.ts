@@ -4,7 +4,7 @@
  *   npm run judge:check                      (resmi çözümleri Docker'da çalıştırır)
  *   npm run judge:check -- --local           (resmi çözümleri bu bilgisayarda çalıştırır)
  *   npm run judge:check -- --no-run          (çözümleri çalıştırmadan sadece dosyaları kontrol eder)
- *   npm run judge:check -- two-sum           (sadece bir soru)
+ *   npm run judge:check -- hedef-cifti-var-mi           (sadece bir soru)
  *
  * ✗ hata   : düzeltilmeden soru judge'da çalışmaz ya da yanlış sonuç verir
  * ⚠ uyarı  : çalışır ama bir eksik ya da risk var
