@@ -155,3 +155,24 @@ export async function toggleCommentVote(threadId: string, commentId: string, inc
   const comment = await db.comment.findFirst({ where, select: { votes: true } });
   return comment?.votes ?? null;
 }
+
+/**
+ * Konu sahibi bir yorumu çözüm olarak işaretler (FA-13); konu "çözüldü" olur.
+ * Konuda tek çözüm vardır. Zaten çözüm olan yorum seçilirse işaret kaldırılır.
+ * Konu yoksa, yorum bu konuya ait değilse ya da kullanıcı konu sahibi değilse false döner.
+ */
+export async function toggleAcceptedAnswer(threadId: string, commentId: string, userId: string): Promise<boolean> {
+  const thread = await db.thread.findUnique({ where: { id: threadId }, select: { authorId: true } });
+  if (!thread || thread.authorId !== userId) return false;
+  const comment = await db.comment.findFirst({ where: { id: commentId, threadId }, select: { isAcceptedAnswer: true } });
+  if (!comment) return false;
+
+  const accept = !comment.isAcceptedAnswer;
+  await db.$transaction([
+    db.comment.updateMany({ where: { threadId, isAcceptedAnswer: true }, data: { isAcceptedAnswer: false } }),
+    ...(accept ? [db.comment.update({ where: { id: commentId }, data: { isAcceptedAnswer: true } })] : []),
+    db.thread.update({ where: { id: threadId }, data: { isResolved: accept } }),
+  ]);
+  logger.info("Forum", accept ? "Yorum çözüm olarak işaretlendi" : "Çözüm işareti kaldırıldı", { threadId, commentId });
+  return true;
+}

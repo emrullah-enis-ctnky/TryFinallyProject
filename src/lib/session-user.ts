@@ -18,6 +18,15 @@ export async function currentDbUser() {
   });
 }
 
+/** Oturumdaki kullanıcının veritabanı id'si; kayıt oluşturmaz. Giriş yoksa ya da kayıt yoksa null. */
+export async function currentDbUserId(): Promise<string | null> {
+  const session = await auth();
+  const email = session?.user?.email;
+  if (!email) return null;
+  const user = await db.user.findUnique({ where: { email }, select: { id: true } });
+  return user?.id ?? null;
+}
+
 export function jsonError(status: number, error: string) {
   return NextResponse.json({ error }, { status });
 }

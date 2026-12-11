@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useLayoutEffect, useEffect } from "react";
+import React, { useState, useLayoutEffect, useEffect, useTransition } from "react";
 import Link from "next/link";
 import type { ForumThread, ForumComment } from "./types";
 import {
@@ -17,6 +17,7 @@ import {
   toggleVoteAction,
   toggleCommentVoteAction,
   addCommentAction,
+  toggleSolutionAction,
 } from "./actions";
 import { useI18n } from "@/i18n/client";
 import { format, INTL_LOCALES } from "@/i18n/config";
@@ -200,6 +201,7 @@ interface CommentItemProps {
   isSubmittingReply: boolean;
   onReplySubmit: (e: React.FormEvent, parentCommentId: string) => void;
   canReply: boolean;
+  canMarkSolution: boolean;
 }
 
 const CommentItem: React.FC<CommentItemProps> = ({
@@ -213,9 +215,12 @@ const CommentItem: React.FC<CommentItemProps> = ({
   isSubmittingReply,
   onReplySubmit,
   canReply,
+  canMarkSolution,
 }) => {
   const { locale, m } = useI18n();
+  const [isMarking, startMarking] = useTransition();
   const isReplying = replyingToId === comment.id;
+  const isSolution = Boolean(comment.isAcceptedSolution);
   // Ekranın sağa doğru aşırı daralmasını önlemek için girintiyi 5. seviyede sabitle
   const shouldIndent = depth > 0 && depth <= 5;
 
@@ -228,15 +233,23 @@ const CommentItem: React.FC<CommentItemProps> = ({
       }
     >
       <div
-        className={
+        className={`${
           depth > 0
             ? "p-3 rounded-md bg-secondary/25 border border-border/60 space-y-2"
             : "space-y-2"
-        }
+        } ${isSolution ? "rounded-md ring-1 ring-accent/60 p-3" : ""}`}
       >
         {/* Yazar & Saat */}
         <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span className="font-semibold text-foreground">{comment.authorName}</span>
+          <span className="flex items-center gap-2">
+            <span className="font-semibold text-foreground">{comment.authorName}</span>
+            {isSolution && (
+              <span className="inline-flex items-center gap-1 text-accent font-semibold">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                {m.forum.acceptedSolution}
+              </span>
+            )}
+          </span>
           <span>
             {new Date(comment.createdAt).toLocaleTimeString(INTL_LOCALES[locale], {
               hour: "2-digit",
@@ -273,6 +286,17 @@ const CommentItem: React.FC<CommentItemProps> = ({
             >
               <CornerDownRight className="w-3 h-3" />
               <span>{isReplying ? m.forum.cancel : m.forum.reply}</span>
+            </button>
+          )}
+          {canMarkSolution && (
+            <button
+              type="button"
+              disabled={isMarking}
+              onClick={() => startMarking(() => toggleSolutionAction(threadId, comment.id))}
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:text-accent transition-colors cursor-pointer disabled:opacity-50"
+            >
+              <CheckCircle2 className="w-3 h-3" />
+              <span>{isSolution ? m.forum.unmarkSolution : m.forum.markSolution}</span>
             </button>
           )}
         </div>
@@ -322,6 +346,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
               isSubmittingReply={isSubmittingReply}
               onReplySubmit={onReplySubmit}
               canReply={canReply}
+              canMarkSolution={canMarkSolution}
             />
           ))}
         </div>
@@ -335,12 +360,15 @@ interface ForumCommentsSectionProps {
   comments: ForumComment[];
   /** Giriş yapmamış kullanıcı yanıt butonlarını görmez. */
   canReply: boolean;
+  /** Sadece konu sahibi yanıtları çözüm olarak işaretleyebilir. */
+  canMarkSolution: boolean;
 }
 
 export const ForumCommentsSection: React.FC<ForumCommentsSectionProps> = ({
   threadId,
   comments,
   canReply,
+  canMarkSolution,
 }) => {
   const { m } = useI18n();
   const [replyingToId, setReplyingToId] = useState<string | null>(null);
@@ -391,6 +419,7 @@ export const ForumCommentsSection: React.FC<ForumCommentsSectionProps> = ({
               isSubmittingReply={isSubmittingReply}
               onReplySubmit={handleReplySubmit}
               canReply={canReply}
+              canMarkSolution={canMarkSolution}
             />
           ))}
         </div>

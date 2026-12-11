@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { auth } from "@/auth";
+import { currentDbUserId } from "@/lib/session-user";
 import { ArrowLeft, CheckCircle2, User, AlertCircle, Send } from "lucide-react";
 import { getThreadById } from "@/features/forum/service";
 import { addCommentAction } from "@/features/forum/actions";
@@ -16,7 +17,12 @@ interface ThreadDetailPageProps {
 
 export default async function ThreadDetailPage({ params }: ThreadDetailPageProps) {
   const { id } = await params;
-  const [thread, { locale, m }, session] = await Promise.all([getThreadById(id), getMessages(), auth()]);
+  const [thread, { locale, m }, session, viewerId] = await Promise.all([
+    getThreadById(id),
+    getMessages(),
+    auth(),
+    currentDbUserId(),
+  ]);
   const isLoggedIn = Boolean(session?.user);
 
   if (!thread) {
@@ -107,7 +113,12 @@ export default async function ThreadDetailPage({ params }: ThreadDetailPageProps
       </div>
 
       {/* Etkileşimli Yorumlar ve Alt Yanıtlar Bölümü */}
-      <ForumCommentsSection threadId={thread.id} comments={comments} canReply={isLoggedIn} />
+      <ForumCommentsSection
+        threadId={thread.id}
+        comments={comments}
+        canReply={isLoggedIn}
+        canMarkSolution={viewerId !== null && viewerId === thread.authorId}
+      />
 
       {/* Ana Konuya Yeni Yanıt Formu (sadece giriş yapanlar) */}
       {!isLoggedIn ? (

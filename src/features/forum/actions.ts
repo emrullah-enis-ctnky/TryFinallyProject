@@ -8,6 +8,7 @@ import {
   addCommentToThread,
   toggleThreadVote,
   toggleCommentVote,
+  toggleAcceptedAnswer,
 } from "./service";
 
 const MAX_TITLE = 200;
@@ -65,4 +66,13 @@ export async function toggleCommentVoteAction(threadId: string, commentId: strin
   const updatedVotes = await toggleCommentVote(threadId, commentId, increment);
   revalidatePath(`/forum/${threadId}`);
   return updatedVotes;
+}
+
+/** Sadece konu sahibi bir yanıtı çözüm olarak işaretleyebilir; servis bunu kontrol eder. */
+export async function toggleSolutionAction(threadId: string, commentId: string) {
+  const user = await requireUser();
+  const changed = await toggleAcceptedAnswer(threadId, commentId, user.id);
+  if (!changed) throw new Error("Bu yanıtı sadece konunun sahibi çözüm olarak işaretleyebilir.");
+  revalidatePath(`/forum/${threadId}`);
+  revalidatePath("/forum");
 }
