@@ -331,29 +331,56 @@ export const tr = {
     subtitle:
       "Sıfırdan algoritmik düşünceye adım adım rehberlik eden başlangıç müfredatı.",
     steps: "Müfredat Adımları",
-    module1: "1. Temel Algoritmik Düşünce",
-    module2: "2. Diziler ve Göstericiler",
-    topicAlgorithm: "Algoritma Nedir?",
-    topicBigO: "Büyük O (Big-O) Notasyonu",
-    topicTwoPointers: "İki Gösterici (Two Pointers)",
+    modules: {
+      basics: "1. Temel Algoritmik Düşünce",
+      arrays: "2. Diziler ve Göstericiler",
+    },
     minutes: "{n} dk",
-    lesson: "Ders 1",
-    readingTime: "10 Dakika Okuma",
-    headingAlgorithm: "Algoritma Nedir ve Neden Önemlidir?",
-    headingBigO: "Büyük O (Big-O) Notasyonu ile Karmaşıklık Analizi",
-    headingTwoPointers: "İki Gösterici (Two Pointers) Tekniği",
-    intro:
-      "Algoritma, belirli bir problemi çözmek veya bir hedefe ulaşmak için izlenen sonlu ve sıralı adımlar bütünüdür. Bir kek tarifinden navigasyon haritasına kadar hayatın her alanında algoritmalar bulunur.",
-    propertiesTitle: "Bir Algoritmanın 3 Temel Özelliği:",
-    inputTerm: "Girdi (Input):",
-    inputText: "İşlenecek veriler.",
-    definitenessTerm: "Belirlilik:",
-    definitenessText:
-      "Her adımın net ve şüpheye yer bırakmayacak biçimde olması.",
-    finitenessTerm: "Sonluluk:",
-    finitenessText: "Sonsuz döngüye girmeden belirli sayıda adımda bitmesi.",
-    practiceLink: "Bu konunun pratik sorusunu çöz (İki Sayının Toplamı)",
+    lesson: "Ders {n}",
+    readingTime: "{n} dakika okuma",
+    practiceLink: "Bu konunun pratik sorusunu çöz: {title}",
     nextTopic: "Sıradaki Konuya Geç",
+    topics: {
+      algorithm: {
+        title: "Algoritma Nedir?",
+        heading: "Algoritma Nedir ve Neden Önemlidir?",
+        intro:
+          "Algoritma, belirli bir problemi çözmek veya bir hedefe ulaşmak için izlenen sonlu ve sıralı adımlar bütünüdür. Bir kek tarifinden navigasyon haritasına kadar hayatın her alanında algoritmalar bulunur.",
+        boxTitle: "Bir Algoritmanın 3 Temel Özelliği:",
+        points: [
+          { term: "Girdi (Input):", text: "İşlenecek veriler." },
+          { term: "Belirlilik:", text: "Her adımın net ve şüpheye yer bırakmayacak biçimde olması." },
+          { term: "Sonluluk:", text: "Sonsuz döngüye girmeden belirli sayıda adımda bitmesi." },
+        ],
+        problemTitle: "Dizi Artan mı",
+      },
+      bigO: {
+        title: "Büyük O (Big-O) Notasyonu",
+        heading: "Büyük O (Big-O) Notasyonu ile Karmaşıklık Analizi",
+        intro:
+          "Big-O, girdi büyüdükçe bir algoritmanın kaç adım attığını kabaca anlatır. Kesin süreyi değil büyüme hızını ölçeriz: 10 elemanda fark edilmeyen bir yavaşlık, 1 milyon elemanda dakikalar sürebilir.",
+        boxTitle: "Sık Görülen Karmaşıklıklar:",
+        points: [
+          { term: "O(1) sabit:", text: "Dizinin ilk elemanına erişmek gibi; girdi büyüse de adım sayısı değişmez." },
+          { term: "O(n) doğrusal:", text: "Diziyi bir kez baştan sona gezmek." },
+          { term: "O(n²) karesel:", text: "İç içe iki döngüyle tüm ikilileri denemek; büyük girdilerde çok yavaşlar." },
+        ],
+        problemTitle: "Asal Sayı Adedi",
+      },
+      twoPointers: {
+        title: "İki Gösterici (Two Pointers)",
+        heading: "İki Gösterici (Two Pointers) Tekniği",
+        intro:
+          "Sıralı bir dizinin iki ucuna birer gösterici koyar ve koşula göre birini içeri doğru kaydırırız. Böylece iç içe döngü (O(n²)) yerine diziyi tek geçişte (O(n)) tarayarak sonuca ulaşırız.",
+        boxTitle: "Adım Adım:",
+        points: [
+          { term: "Başlangıç:", text: "Sol gösterici ilk elemanda, sağ gösterici son elemanda başlar." },
+          { term: "Karşılaştır:", text: "Toplam hedeften küçükse solu sağa, büyükse sağı sola kaydır." },
+          { term: "Bitir:", text: "Hedef bulunursa ya da göstericiler buluşursa dur." },
+        ],
+        problemTitle: "Hedef Çifti Var mı",
+      },
+    },
   },
 };
 

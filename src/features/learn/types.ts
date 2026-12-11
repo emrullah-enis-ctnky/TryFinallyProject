@@ -1,27 +1,13 @@
-/**
- * ==============================================================================
- * TryFinally — Öğrenme Yol Haritası Tip Tanımları (Learn Types)
- * ==============================================================================
- * Adım adım algoritma ve programlama müfredatı, konu içerikleri ve ilerleme durumları.
- * ==============================================================================
- */
+import type { Messages } from "@/i18n/messages";
 
-export interface RoadmapTopic {
-  id: string;
-  slug: string;
-  title: string;
-  description: string;
-  order: number;
-  durationMinutes: number;
-  isCompleted?: boolean;
-  contentMarkdown?: string;
-  relatedProblemIds?: string[];
-}
+export type LearnTopicKey = keyof Messages["learn"]["topics"];
+export type LearnModuleKey = keyof Messages["learn"]["modules"];
 
-export interface RoadmapModule {
-  id: string;
-  title: string;
-  description: string;
-  order: number;
-  topics: RoadmapTopic[];
+/** Öğrenme yolundaki bir ders. Metinler i18n dosyalarında (learn.topics.<key>). */
+export interface LearnTopic {
+  key: LearnTopicKey;
+  module: LearnModuleKey;
+  minutes: number;
+  /** Dersin sonunda çözülecek sorunun slug'ı (problems/<slug>). */
+  problemSlug: string;
 }
