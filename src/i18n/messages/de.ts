@@ -345,6 +345,8 @@ export const de: Messages = {
     readingTime: "{n} Minuten Lesezeit",
     practiceLink: "Übungsaufgabe zu diesem Thema lösen: {title}",
     nextTopic: "Zum nächsten Thema",
+    finishTopic: "Lektion abgeschlossen",
+    progress: "{done}/{total} Lektionen abgeschlossen",
     topics: {
       algorithm: {
         title: "Was ist ein Algorithmus?",

@@ -340,6 +340,8 @@ export const tr = {
     readingTime: "{n} dakika okuma",
     practiceLink: "Bu konunun pratik sorusunu çöz: {title}",
     nextTopic: "Sıradaki Konuya Geç",
+    finishTopic: "Dersi Tamamladım",
+    progress: "{done}/{total} ders tamamlandı",
     topics: {
       algorithm: {
         title: "Algoritma Nedir?",

@@ -1,17 +1,45 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { BookOpen, Clock, ArrowRight, Code2 } from "lucide-react";
+import { BookOpen, CheckCircle, Clock, ArrowRight, Code2 } from "lucide-react";
 import { useI18n } from "@/i18n/client";
 import { format } from "@/i18n/config";
-import { LEARN_TOPICS, type LearnModuleKey } from "@/features/learn";
+import { LEARN_TOPICS, type LearnModuleKey, type LearnTopicKey } from "@/features/learn";
 
 const MODULES = [...new Set(LEARN_TOPICS.map((topic) => topic.module))] as LearnModuleKey[];
+
+// İlerleme tarayıcıda saklanır (hesap gerektirmez, giriş yapmadan da kullanılabilir).
+const PROGRESS_KEY = "tryfinally_learn_done";
+
+function loadProgress(): LearnTopicKey[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY) ?? "[]");
+    return Array.isArray(saved) ? saved.filter((key) => LEARN_TOPICS.some((topic) => topic.key === key)) : [];
+  } catch {
+    return [];
+  }
+}
 
 export default function LearnPage() {
   const { m } = useI18n();
   const [index, setIndex] = useState(0);
+  const [done, setDone] = useState<LearnTopicKey[]>([]);
+
+  // İlk açılışta kaldığı yerden, yani ilk tamamlanmamış dersten başlar.
+  useEffect(() => {
+    const saved = loadProgress();
+    setDone(saved);
+    const firstOpen = LEARN_TOPICS.findIndex((topic) => !saved.includes(topic.key));
+    setIndex(firstOpen === -1 ? LEARN_TOPICS.length - 1 : firstOpen);
+  }, []);
+
+  function completeAndContinue() {
+    const next = done.includes(topic.key) ? done : [...done, topic.key];
+    setDone(next);
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(next));
+    if (!isLast) setIndex(index + 1);
+  }
 
   const topic = LEARN_TOPICS[index];
   const text = m.learn.topics[topic.key];
@@ -34,6 +62,9 @@ export default function LearnPage() {
           <h2 className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
             {m.learn.steps}
           </h2>
+          <p className="text-xs text-muted-foreground">
+            {format(m.learn.progress, { done: done.length, total: LEARN_TOPICS.length })}
+          </p>
 
           {MODULES.map((moduleKey, moduleIndex) => (
             <div key={moduleKey} className={`space-y-2 ${moduleIndex > 0 ? "pt-3 border-t border-border" : ""}`}>
@@ -52,7 +83,11 @@ export default function LearnPage() {
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <div className="w-3.5 h-3.5 rounded-full border border-muted-foreground/40" />
+                        {done.includes(item.key) ? (
+                          <CheckCircle className="w-3.5 h-3.5 text-accent" />
+                        ) : (
+                          <div className="w-3.5 h-3.5 rounded-full border border-muted-foreground/40" />
+                        )}
                         <span>{m.learn.topics[item.key].title}</span>
                       </div>
                       <span className="text-[10px] opacity-80">{format(m.learn.minutes, { n: item.minutes })}</span>
@@ -104,14 +139,14 @@ export default function LearnPage() {
               <span>{format(m.learn.practiceLink, { title: text.problemTitle })}</span>
             </Link>
 
-            {!isLast && (
+            {!(isLast && done.includes(topic.key)) && (
               <button
                 type="button"
-                onClick={() => setIndex(index + 1)}
+                onClick={completeAndContinue}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary text-primary-foreground text-xs font-semibold hover:opacity-95 cursor-pointer"
               >
-                <span>{m.learn.nextTopic}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>{isLast ? m.learn.finishTopic : m.learn.nextTopic}</span>
+                {isLast ? <CheckCircle className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
               </button>
             )}
           </div>

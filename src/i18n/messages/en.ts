@@ -337,6 +337,8 @@ export const en: Messages = {
     readingTime: "{n} min read",
     practiceLink: "Solve the practice problem for this topic: {title}",
     nextTopic: "Go to the Next Topic",
+    finishTopic: "I Finished This Lesson",
+    progress: "{done}/{total} lessons completed",
     topics: {
       algorithm: {
         title: "What Is an Algorithm?",
