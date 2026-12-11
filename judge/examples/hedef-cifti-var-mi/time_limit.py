@@ -1,4 +1,4 @@
 class Solution:
-    def twoSum(self, nums, target):
+    def hasPairSum(self, nums, target):
         while True:
             pass

@@ -4,7 +4,7 @@
  *   npm run judge:try -- <soru-slug> <cpp|java|python> <kod-dosyası> [--run] [--local]
  *
  * Örnek:
- *   npm run judge:try -- two-sum python judge/examples/two-sum/accepted.py
+ *   npm run judge:try -- hedef-cifti-var-mi python problems/hedef-cifti-var-mi/solutions/solution.py
  *
  * --run   : sadece görünür testler ("Çalıştır" butonu gibi)
  * --local : Docker yerine doğrudan bu bilgisayarda çalıştır (sadece geliştirme için)

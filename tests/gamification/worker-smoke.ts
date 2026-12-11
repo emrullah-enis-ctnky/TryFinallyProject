@@ -28,11 +28,16 @@ for (const file of [".env.local", ".env"]) {
 
 const TEST_USER_ID = "tf-gamification-worker-smoke";
 const TEST_USER_NAME = "TryFinally Worker Smoke Test";
-const PROBLEM_ID = "iki-sayiyi-toplama";
+const PROBLEM_ID = "hedef-cifti-var-mi";
 
 const SOLUTION_CODE = `class Solution:
-    def addTwoNumbers(self, a, b):
-        return a + b`;
+    def hasPairSum(self, nums, target):
+        seen = set()
+        for n in nums:
+            if target - n in seen:
+                return True
+            seen.add(n)
+        return False`;
 
 /**
  * Yanlışlıkla ortak veya üretim veritabanında test yapılmasını engelle.

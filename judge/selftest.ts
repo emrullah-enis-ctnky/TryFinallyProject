@@ -3,7 +3,7 @@
  *
  * judge/examples/<soru-slug>/<beklenen-sonuç>.<uzantı> dosyalarının hepsini judge'dan
  * geçirir ve sonucun dosya adıyla aynı olup olmadığına bakar.
- * Örn. two-sum/time_limit.py -> TIME_LIMIT çıkmalı.
+ * Örn. hedef-cifti-var-mi/time_limit.py -> TIME_LIMIT çıkmalı.
  * Doğru (ACCEPTED) çözümler problems/<slug>/solutions/ altında; onları `npm run judge:check` dener.
  *
  *   npm run judge:selftest              (Docker ile)
