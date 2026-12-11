@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Code2, MessageSquare, ArrowRight, Sparkles } from "lucide-react";
 
-import { getProblems, ProblemCard } from "@/features/problems";
+import { getProblemSummaries, ProblemCard } from "@/features/problems";
 import { getForumThreads, ForumThreadCard } from "@/features/forum";
 import { getProfileStats } from "@/features/gamification/profile-service";
 import { ProfileStatsCard } from "@/features/gamification/ProfileStatsCard";
@@ -24,7 +24,7 @@ export default async function HomePage() {
   // Problemleri, forum başlıklarını ve gerçek kullanıcı istatistiklerini yükle.
   const { locale, m } = await getMessages();
   const [problems, threads, stats] = await Promise.all([
-    getProblems(locale),
+    getProblemSummaries(locale),
     getForumThreads(),
     getProfileStats(user.id),
   ]);

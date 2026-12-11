@@ -1,11 +1,11 @@
 
 import Link from "next/link";
 import { ArrowRight, Target } from "lucide-react";
-import { ProblemCard } from "@/features/problems";
+import { ProblemCard, type ProblemSummary } from "@/features/problems";
 import { getMessages } from "@/i18n/server";
 
 type FeaturesSectionProps = {
-  problems: Awaited<ReturnType<typeof import("@/features/problems").getProblems>>;
+  problems: ProblemSummary[];
 };
 
 export default async function FeaturesSection({ problems }: FeaturesSectionProps) {

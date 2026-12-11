@@ -44,6 +44,12 @@ export interface Problem {
   translations: Record<ProblemContentLanguage, ProblemTranslation>;
 }
 
+/** Fields shown on problem cards and lists. */
+export type ProblemSummary = Pick<
+  Problem,
+  "id" | "slug" | "title" | "difficulty" | "topics" | "description" | "points"
+>;
+
 export interface TestCaseResult {
   testCaseId: string;
   passed: boolean;

@@ -11,7 +11,7 @@
 import React from "react";
 import Link from "next/link";
 import type {
-  Problem,
+  ProblemSummary,
   ProblemDifficulty,
   ProblemContentLanguage,
 } from "./types";
@@ -56,7 +56,7 @@ export const DifficultyBadge: React.FC<DifficultyBadgeProps> = ({
 };
 
 interface ProblemCardProps {
-  problem: Problem;
+  problem: ProblemSummary;
   onSelect?: (slug: string) => void;
 }
 

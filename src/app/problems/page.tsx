@@ -1,11 +1,11 @@
 import { Code2 } from "lucide-react";
-import { getProblems } from "@/features/problems";
+import { getProblemSummaries } from "@/features/problems";
 import { ProblemsList } from "@/components/problems/ProblemsList";
 import { getMessages } from "@/i18n/server";
 
 export default async function ProblemsPage() {
   const { locale, m } = await getMessages();
-  const problems = await getProblems(locale);
+  const problems = await getProblemSummaries(locale);
 
   return (
     <div className="space-y-8">

@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { currentDbUser } from "@/lib/session-user";
 import { getProfileStats } from "@/features/gamification/profile-service";
 import { getLevelInfo } from "@/features/gamification/levels";
-import { getProblems } from "@/features/problems";
+import { getProblemSummaries } from "@/features/problems";
 import { ProfileStatsCard } from "@/features/gamification/ProfileStatsCard";
 
 import { SignOutButton } from "@/components/profile/SignOutButton";
@@ -29,7 +29,7 @@ export default async function ProfilePage() {
   }
 
   const { locale, m } = await getMessages();
-  const [stats, problems] = await Promise.all([getProfileStats(user.id), getProblems(locale)]);
+  const [stats, problems] = await Promise.all([getProfileStats(user.id), getProblemSummaries(locale)]);
   // Çözülen sorunun başlığı veritabanında tek dilde durur; seçili dildeki başlığı soru dosyasından al.
   const problemTitles = new Map(problems.map((problem) => [problem.slug, problem.title]));
   const dateLocale = INTL_LOCALES[locale];

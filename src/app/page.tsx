@@ -1,4 +1,4 @@
-import { getProblems } from "@/features/problems";
+import { getProblemSummaries } from "@/features/problems";
 import { getForumThreads } from "@/features/forum";
 import { getUserStats } from "@/features/gamification";
 import { getLocale } from "@/i18n/server";
@@ -12,7 +12,7 @@ import CommunitySection from "@/components/homepage/CommunitySection";
 export default async function LandingPage() {
   const locale = await getLocale();
   const [problems, threads, stats] = await Promise.all([
-    getProblems(locale),
+    getProblemSummaries(locale),
     getForumThreads(),
     getUserStats(),
   ]);
