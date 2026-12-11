@@ -7,6 +7,7 @@ import type {
   Problem,
   ProblemContentLanguage,
   ProblemDifficulty,
+  ProblemSummary,
   ProblemTranslation,
   SupportedLanguage,
   TestCase,
@@ -231,12 +232,59 @@ async function readProblem(directoryName: string, language: ProblemContentLangua
   };
 }
 
-/** Load every problem folder, using the requested statement language (Turkish by default). */
-export async function getProblems(language: ProblemContentLanguage = "tr"): Promise<Problem[]> {
-  logger.info("Problems", "Problem içerikleri yükleniyor", { language });
+// Problemler 600 dosyadan okunuyor; her istekte baştan okumak yerine bellekte tutuyoruz.
+// Geliştirmede .md dosyaları düzenlenebildiği için önbellek kısa süre sonra tazeleniyor.
+const CACHE_TTL_MS = process.env.NODE_ENV === "production" ? Infinity : 10_000;
+let cache: { loadedAt: number; problems: Promise<Problem[]> } | null = null;
+
+async function loadAllProblems(): Promise<Problem[]> {
+  logger.info("Problems", "Problem içerikleri diskten yükleniyor");
   const entries = await readdir(PROBLEMS_DIRECTORY, { withFileTypes: true });
   const directories = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
-  return Promise.all(directories.map((directory) => readProblem(directory, language)));
+  return Promise.all(directories.map((directory) => readProblem(directory, "tr")));
+}
+
+function cachedProblems(): Promise<Problem[]> {
+  if (!cache || Date.now() - cache.loadedAt > CACHE_TTL_MS) {
+    const problems = loadAllProblems();
+    const entry = { loadedAt: Date.now(), problems };
+    cache = entry;
+    // Hatalı okumayı önbellekte tutma; bir sonraki istek yeniden denesin.
+    problems.catch(() => {
+      if (cache === entry) cache = null;
+    });
+  }
+  return cache.problems;
+}
+
+function localize(problem: Problem, language: ProblemContentLanguage): Problem {
+  const selected = problem.translations[language];
+  return {
+    ...problem,
+    title: selected.title,
+    topics: selected.topics,
+    description: selected.description,
+    starterCode: selected.starterCode,
+    hints: selected.hints,
+    contentMarkdown: selected.contentMarkdown,
+  };
+}
+
+/** Load every problem folder, using the requested statement language (Turkish by default). */
+export async function getProblems(language: ProblemContentLanguage = "tr"): Promise<Problem[]> {
+  return (await cachedProblems()).map((problem) => localize(problem, language));
+}
+
+/**
+ * Lightweight list for cards and lists. Client components serialize every prop into the page,
+ * so they must not receive test cases or all translations.
+ */
+export async function getProblemSummaries(language: ProblemContentLanguage = "tr"): Promise<ProblemSummary[]> {
+  return (await cachedProblems()).map((problem) => {
+    const { id, slug, difficulty, points } = problem;
+    const { title, topics, description } = problem.translations[language];
+    return { id, slug, title, difficulty, topics, description, points };
+  });
 }
 
 /** Find one problem by slug and load its localized Markdown statements. */
@@ -244,9 +292,8 @@ export async function getProblemBySlug(
   slug: string,
   language: ProblemContentLanguage = "tr",
 ): Promise<Problem | null> {
-  logger.info("Problems", "Problem detayı yükleniyor", { slug, language });
-  const problems = await getProblems(language);
-  return problems.find((problem) => problem.slug === slug) ?? null;
+  const problem = (await cachedProblems()).find((candidate) => candidate.slug === slug);
+  return problem ? localize(problem, language) : null;
 }
 
 /** Load only problems tagged with the requested topic. Topic labels are exact and language-specific. */
