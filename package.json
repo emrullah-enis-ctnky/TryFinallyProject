@@ -9,6 +9,8 @@
     "start": "next start",
     "lint": "next lint",
     "db:seed": "tsx prisma/seed-forum.ts",
+    "test": "tsx --test \"tests/gamification/*.test.ts\" \"tests/judge/*.test.ts\" \"tests/forum/*.test.ts\"",
+    "test:api": "tsx --test \"tests/api/*.test.ts\"",
     "judge:worker": "tsx judge/worker.ts",
     "judge:try": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON judge/try.ts",
     "judge:selftest": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON judge/selftest.ts",
