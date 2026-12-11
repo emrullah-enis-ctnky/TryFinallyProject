@@ -35,7 +35,7 @@ export const en: Messages = {
     features: "Features",
     gamification: "Gamification",
     community: "Community",
-    lernpfad: "Lern Path",
+    lernpfad: "Learn Path",
   },
   landing: {
     heroBadge: "Built for the Developers of Tomorrow (assuming you find a job)",
@@ -329,61 +329,48 @@ export const en: Messages = {
       "hata-yardim": "Debugging Help",
     },
   },
-  learn: {
-    title: "Learning Roadmap",
-    subtitle:
-      "A beginner curriculum that guides you step by step from zero to algorithmic thinking.",
-    steps: "Curriculum Steps",
-    modules: {
-      basics: "1. Basics of Algorithmic Thinking",
-      arrays: "2. Arrays and Pointers",
-    },
-    minutes: "{n} min",
-    lesson: "Lesson {n}",
-    readingTime: "{n} min read",
-    practiceLink: "Solve the practice problem for this topic: {title}",
-    nextTopic: "Go to the Next Topic",
-    finishTopic: "I Finished This Lesson",
-    progress: "{done}/{total} lessons completed",
+    learnPath: {
+    title: "Learning Path",
+    empty: "No problems added yet.",
     topics: {
-      algorithm: {
-        title: "What Is an Algorithm?",
-        heading: "What Is an Algorithm and Why Does It Matter?",
-        intro:
-          "An algorithm is a finite, ordered sequence of steps for solving a specific problem or reaching a goal. From a cake recipe to a navigation map, algorithms are everywhere in life.",
-        boxTitle: "3 Basic Properties of an Algorithm:",
-        points: [
-          { term: "Input:", text: "The data to be processed." },
-          { term: "Definiteness:", text: "Every step is clear and leaves no room for doubt." },
-          { term: "Finiteness:", text: "It ends after a finite number of steps, without an infinite loop." },
-        ],
-        problemTitle: "Is Array Increasing",
+      basics: "Basics",
+      dataStructures: "Basic Data Structures",
+      algorithms: "Basic Algorithms",
+      math: "Math and Number Theory",
+      trees: "Trees",
+      graphs: "Graphs",
+      dp: "Dynamic Programming",
+    },
+        goalLabel: "Goal",
+    coversLabel: "Covers",
+    descriptions: {
+      basics: {
+        goal: "Take your first steps in coding and problem solving: reading input and thinking step by step with loops and conditions.",
+        covers: "Digits and numbers, string handling, loops, conditions, simple array operations.",
       },
-      bigO: {
-        title: "Big-O Notation",
-        heading: "Complexity Analysis with Big-O Notation",
-        intro:
-          "Big-O roughly describes how many steps an algorithm takes as the input grows. We measure the growth rate, not the exact time: a slowdown you don't notice with 10 elements can take minutes with 1 million.",
-        boxTitle: "Common Complexities:",
-        points: [
-          { term: "O(1) constant:", text: "Like accessing the first element of an array; the number of steps stays the same as the input grows." },
-          { term: "O(n) linear:", text: "Walking through the array once from start to end." },
-          { term: "O(n²) quadratic:", text: "Trying all pairs with two nested loops; becomes very slow for large inputs." },
-        ],
-        problemTitle: "Count Prime Numbers",
+      dataStructures: {
+        goal: "Learn to store data in the right structure. The right data structure often makes a solution dramatically faster.",
+        covers: "Arrays, matrices, linked lists, stacks and queues, hash tables, heaps, monotonic structures.",
       },
-      twoPointers: {
-        title: "Two Pointers",
-        heading: "The Two Pointers Technique",
-        intro:
-          "We place one pointer at each end of a sorted array and move one of them inwards depending on a condition. Instead of nested loops (O(n²)), we reach the result in a single pass (O(n)).",
-        boxTitle: "Step by Step:",
-        points: [
-          { term: "Start:", text: "The left pointer starts at the first element, the right pointer at the last." },
-          { term: "Compare:", text: "If the sum is smaller than the target, move left to the right; if it is larger, move right to the left." },
-          { term: "Finish:", text: "Stop when the target is found or the pointers meet." },
-        ],
-        problemTitle: "Pair Reaches Target",
+      algorithms: {
+        goal: "Recognize common solution techniques and learn which one fits a given problem.",
+        covers: "Sorting, binary search, two pointers, sliding window, prefix sums, greedy, backtracking.",
+      },
+      math: {
+        goal: "Solve number-related problems with mathematical and bit-level reasoning.",
+        covers: "GCD, prime numbers, combinatorics, bit operations, powers of two.",
+      },
+      trees: {
+        goal: "Work with hierarchical data and strengthen recursive thinking.",
+        covers: "Binary trees, levels and depth, binary search trees, tries.",
+      },
+      graphs: {
+        goal: "Learn to model relationships, paths and connections as graphs.",
+        covers: "BFS, DFS, shortest paths, topological sort, Union-Find, minimum spanning tree.",
+      },
+      dp: {
+        goal: "Solve big problems fast by splitting them into subproblems and reusing their results.",
+        covers: "1D and 2D DP, coin and sum problems, longest common and increasing subsequence, interval DP.",
       },
     },
   },

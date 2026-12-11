@@ -337,61 +337,48 @@ export const de: Messages = {
       "hata-yardim": "Fehlerhilfe",
     },
   },
-  learn: {
-    title: "Lern-Roadmap",
-    subtitle:
-      "Ein Einsteiger-Lehrplan, der dich Schritt für Schritt vom Nullpunkt zum algorithmischen Denken führt.",
-    steps: "Lehrplan-Schritte",
-    modules: {
-      basics: "1. Grundlagen des algorithmischen Denkens",
-      arrays: "2. Arrays und Zeiger",
-    },
-    minutes: "{n} Min.",
-    lesson: "Lektion {n}",
-    readingTime: "{n} Minuten Lesezeit",
-    practiceLink: "Übungsaufgabe zu diesem Thema lösen: {title}",
-    nextTopic: "Zum nächsten Thema",
-    finishTopic: "Lektion abgeschlossen",
-    progress: "{done}/{total} Lektionen abgeschlossen",
+    learnPath: {
+    title: "Lernpfad",
+    empty: "Noch keine Aufgaben hinzugefügt.",
     topics: {
-      algorithm: {
-        title: "Was ist ein Algorithmus?",
-        heading: "Was ist ein Algorithmus und warum ist er wichtig?",
-        intro:
-          "Ein Algorithmus ist eine endliche, geordnete Folge von Schritten, um ein bestimmtes Problem zu lösen oder ein Ziel zu erreichen. Vom Kuchenrezept bis zur Navigationskarte: Algorithmen gibt es überall im Leben.",
-        boxTitle: "3 grundlegende Eigenschaften eines Algorithmus:",
-        points: [
-          { term: "Eingabe (Input):", text: "Die zu verarbeitenden Daten." },
-          { term: "Eindeutigkeit:", text: "Jeder Schritt ist klar und lässt keinen Zweifel zu." },
-          { term: "Endlichkeit:", text: "Er endet nach einer endlichen Anzahl von Schritten, ohne Endlosschleife." },
-        ],
-        problemTitle: "Ist Das Array Steigend",
+      basics: "Grundlagen",
+      dataStructures: "Grundlegende Datenstrukturen",
+      algorithms: "Grundlegende Algorithmen",
+      math: "Mathematik und Zahlentheorie",
+      trees: "Bäume",
+      graphs: "Graphen",
+      dp: "Dynamische Programmierung",
+    },
+        goalLabel: "Ziel",
+    coversLabel: "Inhalt",
+    descriptions: {
+      basics: {
+        goal: "Die ersten Schritte beim Programmieren und Problemlösen: Eingaben lesen und mit Schleifen und Bedingungen Schritt für Schritt denken.",
+        covers: "Ziffern und Zahlen, String-Verarbeitung, Schleifen, Bedingungen, einfache Array-Operationen.",
       },
-      bigO: {
-        title: "O-Notation (Big-O)",
-        heading: "Komplexitätsanalyse mit der O-Notation",
-        intro:
-          "Die O-Notation beschreibt grob, wie viele Schritte ein Algorithmus braucht, wenn die Eingabe wächst. Wir messen nicht die genaue Zeit, sondern das Wachstum: Was bei 10 Elementen nicht auffällt, kann bei 1 Million Elementen Minuten dauern.",
-        boxTitle: "Häufige Komplexitäten:",
-        points: [
-          { term: "O(1) konstant:", text: "Wie der Zugriff auf das erste Element eines Arrays; die Schrittzahl bleibt gleich, auch wenn die Eingabe wächst." },
-          { term: "O(n) linear:", text: "Das Array einmal von vorne bis hinten durchlaufen." },
-          { term: "O(n²) quadratisch:", text: "Mit zwei verschachtelten Schleifen alle Paare ausprobieren; bei großen Eingaben sehr langsam." },
-        ],
-        problemTitle: "Primzahlen Zählen",
+      dataStructures: {
+        goal: "Daten in der passenden Struktur speichern lernen. Die richtige Datenstruktur macht eine Lösung oft deutlich schneller.",
+        covers: "Arrays, Matrizen, verkettete Listen, Stack und Queue, Hashtabellen, Heaps, monotone Strukturen.",
       },
-      twoPointers: {
-        title: "Zwei Zeiger (Two Pointers)",
-        heading: "Die Zwei-Zeiger-Technik (Two Pointers)",
-        intro:
-          "Wir setzen an jedes Ende eines sortierten Arrays einen Zeiger und schieben je nach Bedingung einen davon nach innen. So kommen wir statt mit verschachtelten Schleifen (O(n²)) in einem einzigen Durchlauf (O(n)) zum Ergebnis.",
-        boxTitle: "Schritt für Schritt:",
-        points: [
-          { term: "Start:", text: "Der linke Zeiger beginnt beim ersten Element, der rechte beim letzten." },
-          { term: "Vergleichen:", text: "Ist die Summe kleiner als das Ziel, den linken Zeiger nach rechts schieben, sonst den rechten nach links." },
-          { term: "Ende:", text: "Aufhören, wenn das Ziel gefunden ist oder sich die Zeiger treffen." },
-        ],
-        problemTitle: "Zielpaar Finden",
+      algorithms: {
+        goal: "Gängige Lösungstechniken kennenlernen und erkennen, welche zu einer Aufgabe passt.",
+        covers: "Sortieren, binäre Suche, Zwei-Zeiger-Technik, Sliding Window, Präfixsummen, Greedy, Backtracking.",
+      },
+      math: {
+        goal: "Aufgaben mit Zahlen mithilfe von mathematischem und bitweisem Denken lösen.",
+        covers: "ggT, Primzahlen, Kombinatorik, Bitoperationen, Zweierpotenzen.",
+      },
+      trees: {
+        goal: "Mit hierarchischen Daten arbeiten und rekursives Denken festigen.",
+        covers: "Binärbäume, Ebenen und Tiefe, binäre Suchbäume, Tries.",
+      },
+      graphs: {
+        goal: "Beziehungen, Wege und Verbindungen als Graphen modellieren lernen.",
+        covers: "BFS, DFS, kürzeste Wege, topologische Sortierung, Union-Find, minimaler Spannbaum.",
+      },
+      dp: {
+        goal: "Große Probleme schnell lösen, indem man sie in Teilprobleme zerlegt und deren Ergebnisse wiederverwendet.",
+        covers: "1D- und 2D-DP, Münz- und Summenprobleme, längste gemeinsame und aufsteigende Teilfolge, Intervall-DP.",
       },
     },
   },
