@@ -229,6 +229,8 @@ export const en: Messages = {
     internalDetail: "System Error Details",
     failedTest: "Failed Test",
     hiddenTest: "(Hidden Test)",
+    hiddenTestHint:
+      "The input and output of hidden tests are not shown. Check edge cases such as empty input, negative numbers or very large values.",
     errorMessage: "Error Message:",
     inputLabel: "Input:",
     yourOutput: "Your Output:",

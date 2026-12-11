@@ -235,6 +235,8 @@ export const de: Messages = {
     internalDetail: "Details zum Systemfehler",
     failedTest: "Fehlgeschlagener Test",
     hiddenTest: "(Versteckter Test)",
+    hiddenTestHint:
+      "Eingabe und Ausgabe versteckter Tests werden nicht angezeigt. Prüfe Grenzfälle wie leere Eingaben, negative Zahlen oder sehr große Werte.",
     errorMessage: "Fehlermeldung:",
     inputLabel: "Eingabe (Input):",
     yourOutput: "Deine Ausgabe (Output):",

@@ -233,6 +233,8 @@ export const tr = {
     internalDetail: "Sistem Hatası Detayı",
     failedTest: "Başarısız Test",
     hiddenTest: "(Gizli Test)",
+    hiddenTestHint:
+      "Gizli testlerin girdisi ve çıktısı gösterilmez. Boş girdi, negatif sayılar veya çok büyük değerler gibi sınır durumlarını kontrol et.",
     errorMessage: "Hata Mesajı:",
     inputLabel: "Girdi (Input):",
     yourOutput: "Senin Çıktın (Output):",

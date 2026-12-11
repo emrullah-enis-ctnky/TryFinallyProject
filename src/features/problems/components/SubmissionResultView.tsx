@@ -107,7 +107,7 @@ export function SubmissionResultView({
   const aiErrorMessage =
     result?.compileOutput ||
     failedTest?.error ||
-    (failedTest
+    (failedTest && !failedTest.isHidden
       ? `Durum: ${submission.status} | Girdi: ${failedTest.input ?? "-"} | Beklenen: ${failedTest.expectedOutput ?? "-"} | Çıktı: ${failedTest.actualOutput ?? "null"}`
       : `Durum: ${submission.status} (${submission.passedCount}/${submission.totalCount} test geçti)`);
 
@@ -191,6 +191,10 @@ export function SubmissionResultView({
           <p className="font-semibold text-foreground">
             {m.judge.failedTest} {failedTest.isHidden ? m.judge.hiddenTest : ""}
           </p>
+
+          {failedTest.isHidden && (
+            <p className="text-[11px] text-muted-foreground">{m.judge.hiddenTestHint}</p>
+          )}
 
           {failedTest.error && (
             <div>
