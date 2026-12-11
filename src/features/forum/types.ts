@@ -7,20 +7,14 @@
  * ==============================================================================
  */
 
-export type ForumCategory =
-  | "genel"
-  | "algoritmalar"
-  | "javascript"
-  | "python"
-  | "soru-cevap"
-  | "hata-yardim";
+export const FORUM_CATEGORIES = ["genel", "algoritmalar", "javascript", "python", "soru-cevap", "hata-yardim"] as const;
+export type ForumCategory = (typeof FORUM_CATEGORIES)[number];
 
 export interface ForumComment {
   id: string;
   threadId: string;
   authorId: string;
   authorName: string;
-  authorAvatar?: string;
   content: string;
   createdAt: string;
   votes: number;
@@ -31,16 +25,12 @@ export interface ForumComment {
 export interface ForumThread {
   id: string;
   title: string;
-  slug: string;
   content: string;
   category: ForumCategory;
   tags: string[];
   authorId: string;
   authorName: string;
-  authorAvatar?: string;
-  problemId?: string; // İlgili problem varsa bağlantısı
   createdAt: string;
-  updatedAt: string;
   votes: number;
   commentCount: number;
   isResolved: boolean;
