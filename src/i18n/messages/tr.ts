@@ -303,6 +303,7 @@ export const tr = {
     backToForum: "Foruma Dön",
     questionId: "Soru #{id}",
     replyTitle: "Sen de Yanıtla",
+    loginToReply: "Yanıt yazmak için giriş yapmalısın.",
     replyPlaceholder: "Düşüncelerini ve yardımını buraya yaz...",
     sendReply: "Yanıtı Gönder",
     communityReplies: "Topluluk Yanıtları ({n})",

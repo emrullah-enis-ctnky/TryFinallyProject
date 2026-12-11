@@ -199,6 +199,7 @@ interface CommentItemProps {
   setReplyText: (text: string) => void;
   isSubmittingReply: boolean;
   onReplySubmit: (e: React.FormEvent, parentCommentId: string) => void;
+  canReply: boolean;
 }
 
 const CommentItem: React.FC<CommentItemProps> = ({
@@ -211,6 +212,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
   setReplyText,
   isSubmittingReply,
   onReplySubmit,
+  canReply,
 }) => {
   const { locale, m } = useI18n();
   const isReplying = replyingToId === comment.id;
@@ -255,22 +257,24 @@ const CommentItem: React.FC<CommentItemProps> = ({
             commentId={comment.id}
             initialVotes={comment.votes}
           />
-          <button
-            type="button"
-            onClick={() => {
-              if (isReplying) {
-                setReplyingToId(null);
-                setReplyText("");
-              } else {
-                setReplyingToId(comment.id);
-                setReplyText("");
-              }
-            }}
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:text-primary transition-colors cursor-pointer"
-          >
-            <CornerDownRight className="w-3 h-3" />
-            <span>{isReplying ? m.forum.cancel : m.forum.reply}</span>
-          </button>
+          {canReply && (
+            <button
+              type="button"
+              onClick={() => {
+                if (isReplying) {
+                  setReplyingToId(null);
+                  setReplyText("");
+                } else {
+                  setReplyingToId(comment.id);
+                  setReplyText("");
+                }
+              }}
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:text-primary transition-colors cursor-pointer"
+            >
+              <CornerDownRight className="w-3 h-3" />
+              <span>{isReplying ? m.forum.cancel : m.forum.reply}</span>
+            </button>
+          )}
         </div>
 
         {/* Yanıt Yazma Formu */}
@@ -317,6 +321,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
               setReplyText={setReplyText}
               isSubmittingReply={isSubmittingReply}
               onReplySubmit={onReplySubmit}
+              canReply={canReply}
             />
           ))}
         </div>
@@ -328,11 +333,14 @@ const CommentItem: React.FC<CommentItemProps> = ({
 interface ForumCommentsSectionProps {
   threadId: string;
   comments: ForumComment[];
+  /** Giriş yapmamış kullanıcı yanıt butonlarını görmez. */
+  canReply: boolean;
 }
 
 export const ForumCommentsSection: React.FC<ForumCommentsSectionProps> = ({
   threadId,
   comments,
+  canReply,
 }) => {
   const { m } = useI18n();
   const [replyingToId, setReplyingToId] = useState<string | null>(null);
@@ -382,6 +390,7 @@ export const ForumCommentsSection: React.FC<ForumCommentsSectionProps> = ({
               setReplyText={setReplyText}
               isSubmittingReply={isSubmittingReply}
               onReplySubmit={handleReplySubmit}
+              canReply={canReply}
             />
           ))}
         </div>

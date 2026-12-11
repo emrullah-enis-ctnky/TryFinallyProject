@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { auth } from "@/auth";
 import { ArrowLeft, CheckCircle2, User, AlertCircle, Send } from "lucide-react";
 import { getThreadById } from "@/features/forum/service";
 import { addCommentAction } from "@/features/forum/actions";
@@ -15,7 +16,8 @@ interface ThreadDetailPageProps {
 
 export default async function ThreadDetailPage({ params }: ThreadDetailPageProps) {
   const { id } = await params;
-  const [thread, { locale, m }] = await Promise.all([getThreadById(id), getMessages()]);
+  const [thread, { locale, m }, session] = await Promise.all([getThreadById(id), getMessages(), auth()]);
+  const isLoggedIn = Boolean(session?.user);
 
   if (!thread) {
     return (
@@ -105,37 +107,49 @@ export default async function ThreadDetailPage({ params }: ThreadDetailPageProps
       </div>
 
       {/* Etkileşimli Yorumlar ve Alt Yanıtlar Bölümü */}
-      <ForumCommentsSection threadId={thread.id} comments={comments} />
+      <ForumCommentsSection threadId={thread.id} comments={comments} canReply={isLoggedIn} />
 
-      {/* Ana Konuya Yeni Yanıt Formu */}
-      <form
-        action={async (formData: FormData) => {
-          "use server";
-          const content = formData.get("content")?.toString();
-          if (content?.trim()) {
-            await addCommentAction(thread.id, content.trim());
-          }
-        }}
-        className="p-4 rounded-lg border border-border bg-surface space-y-3"
-      >
-        <h3 className="text-xs font-bold text-foreground">{m.forum.replyTitle}</h3>
-        <textarea
-          name="content"
-          placeholder={m.forum.replyPlaceholder}
-          rows={3}
-          required
-          className="w-full p-3 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-primary text-sm resize-none"
-        />
-        <div className="flex justify-end">
-          <button
-            type="submit"
-            className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary text-primary-foreground text-xs font-semibold cursor-pointer hover:opacity-95"
+      {/* Ana Konuya Yeni Yanıt Formu (sadece giriş yapanlar) */}
+      {!isLoggedIn ? (
+        <div className="p-4 rounded-lg border border-border bg-surface flex items-center justify-between gap-3 text-xs">
+          <span className="text-muted-foreground">{m.forum.loginToReply}</span>
+          <Link
+            href="/login"
+            className="px-4 py-2 rounded-md bg-primary text-primary-foreground font-semibold hover:opacity-95"
           >
-            <Send className="w-3.5 h-3.5" />
-            <span>{m.forum.sendReply}</span>
-          </button>
+            {m.common.login}
+          </Link>
         </div>
-      </form>
+      ) : (
+        <form
+          action={async (formData: FormData) => {
+            "use server";
+            const content = formData.get("content")?.toString();
+            if (content?.trim()) {
+              await addCommentAction(thread.id, content.trim());
+            }
+          }}
+          className="p-4 rounded-lg border border-border bg-surface space-y-3"
+        >
+          <h3 className="text-xs font-bold text-foreground">{m.forum.replyTitle}</h3>
+          <textarea
+            name="content"
+            placeholder={m.forum.replyPlaceholder}
+            rows={3}
+            required
+            className="w-full p-3 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-primary text-sm resize-none"
+          />
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary text-primary-foreground text-xs font-semibold cursor-pointer hover:opacity-95"
+            >
+              <Send className="w-3.5 h-3.5" />
+              <span>{m.forum.sendReply}</span>
+            </button>
+          </div>
+        </form>
+      )}
     </div>
   );
 }

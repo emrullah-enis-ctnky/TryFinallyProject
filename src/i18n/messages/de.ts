@@ -306,6 +306,7 @@ export const de: Messages = {
     backToForum: "Zurück zum Forum",
     questionId: "Frage #{id}",
     replyTitle: "Antworte auch du",
+    loginToReply: "Melde dich an, um zu antworten.",
     replyPlaceholder: "Schreib hier deine Gedanken und deine Hilfe...",
     sendReply: "Antwort senden",
     communityReplies: "Antworten der Community ({n})",

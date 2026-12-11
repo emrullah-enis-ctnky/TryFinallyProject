@@ -1,9 +1,13 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
 import { ArrowLeft, Send } from "lucide-react";
 import { createThreadAction } from "@/features/forum/actions";
 import { getMessages } from "@/i18n/server";
 
 export default async function CreateThreadPage() {
+  const session = await auth();
+  if (!session?.user) redirect("/login");
   const { m } = await getMessages();
   return (
     <div className="max-w-3xl mx-auto space-y-6">

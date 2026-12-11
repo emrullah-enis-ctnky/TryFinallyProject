@@ -298,6 +298,7 @@ export const en: Messages = {
     backToForum: "Back to Forum",
     questionId: "Question #{id}",
     replyTitle: "Write a Reply",
+    loginToReply: "You need to sign in to reply.",
     replyPlaceholder: "Share your thoughts and help here...",
     sendReply: "Send Reply",
     communityReplies: "Community Replies ({n})",
