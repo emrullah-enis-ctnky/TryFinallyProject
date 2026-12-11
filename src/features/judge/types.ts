@@ -45,7 +45,7 @@ export interface JudgeRequest {
   tests: JudgeTestCase[];
 }
 
-/** Bir testin ekranda gösterilecek sonucu. Gizli testlerde girdi/çıktı alanları boş kalır (başarısız olan hariç). */
+/** Bir testin ekranda gösterilecek sonucu. Gizli testlerde sadece sonuç ve süre dolu, girdi/çıktı/hata alanları boş kalır. */
 export interface TestRunDetail {
   id: string;
   isHidden: boolean;
@@ -67,11 +67,11 @@ export interface JudgeResult {
   runtimeMs: number | null;
   /** Derleme hatası metni (COMPILE_ERROR). */
   compileOutput?: string;
-  /** İlk başarısız test; LeetCode gibi gizli olsa da girdisi gösterilir. */
+  /** İlk başarısız test. Gizli bir testse içeriği boştur (NFA-9). */
   failedTest?: TestRunDetail;
   /** Sırasıyla tüm testler. Çalışmayan testler passed=false, verdict=null olur. */
   tests: TestRunDetail[];
-  /** Testlerin dışında basılan çıktı (ör. C++ printf). */
+  /** Testlerin dışında basılan çıktı (ör. C++ printf). Gizli test içeren gönderimlerde boş. */
   extraStdout?: string;
   /** INTERNAL_ERROR için teknik açıklama. */
   internalMessage?: string;
