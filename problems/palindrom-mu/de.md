@@ -31,13 +31,13 @@ Vergleiche Zeichen von beiden Enden und bewege dich zur Mitte.
 #include <vector>
 class Solution {
 public:
-  bool isPalindrome(std::string text) { return False; }
+  bool isPalindrome(std::string text) { return false; }
 };
 ```
 
 ```java
 class Solution {
-  public boolean isPalindrome(String text) { return False; }
+  public boolean isPalindrome(String text) { return false; }
 }
 ```
 

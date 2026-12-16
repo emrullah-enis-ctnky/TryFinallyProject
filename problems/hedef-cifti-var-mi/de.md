@@ -31,13 +31,13 @@ Beginne an beiden Enden und vergleiche die Summe.
 #include <vector>
 class Solution {
 public:
-  bool hasPairSum(std::vector<int>& nums, int target) { return False; }
+  bool hasPairSum(std::vector<int>& nums, int target) { return false; }
 };
 ```
 
 ```java
 class Solution {
-  public boolean hasPairSum(int[] nums, int target) { return False; }
+  public boolean hasPairSum(int[] nums, int target) { return false; }
 }
 ```
 

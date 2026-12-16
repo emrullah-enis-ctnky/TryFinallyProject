@@ -31,13 +31,13 @@ Beginne an einem Knoten und besuche seine Nachbarn nacheinander.
 #include <vector>
 class Solution {
 public:
-  bool hasPath(int n, std::vector<std::vector<int>>& edges, int source, int destination) { return False; }
+  bool hasPath(int n, std::vector<std::vector<int>>& edges, int source, int destination) { return false; }
 };
 ```
 
 ```java
 class Solution {
-  public boolean hasPath(int n, int[][] edges, int source, int destination) { return False; }
+  public boolean hasPath(int n, int[][] edges, int source, int destination) { return false; }
 }
 ```
 

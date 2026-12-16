@@ -31,13 +31,13 @@ Färbe in jeder zusammenhängenden Komponente Nachbarn jeweils mit der Gegenfarb
 #include <vector>
 class Solution {
 public:
-  bool isBipartite(std::vector<std::vector<int>>& graph) { return False; }
+  bool isBipartite(std::vector<std::vector<int>>& graph) { return false; }
 };
 ```
 
 ```java
 class Solution {
-  public boolean isBipartite(int[][] graph) { return False; }
+  public boolean isBipartite(int[][] graph) { return false; }
 }
 ```
 
