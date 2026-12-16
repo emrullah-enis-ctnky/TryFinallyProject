@@ -31,13 +31,13 @@ Vergleiche jedes benachbarte Paar einmal.
 #include <vector>
 class Solution {
 public:
-  bool isStrictlyIncreasing(std::vector<int>& nums) { return False; }
+  bool isStrictlyIncreasing(std::vector<int>& nums) { return false; }
 };
 ```
 
 ```java
 class Solution {
-  public boolean isStrictlyIncreasing(int[] nums) { return False; }
+  public boolean isStrictlyIncreasing(int[] nums) { return false; }
 }
 ```
 

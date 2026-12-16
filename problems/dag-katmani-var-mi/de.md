@@ -31,13 +31,13 @@ Gehe bis zum Gipfel und prüfe danach das strenge Fallen bis zum Ende.
 #include <vector>
 class Solution {
 public:
-  bool isMountain(std::vector<int>& nums) { return False; }
+  bool isMountain(std::vector<int>& nums) { return false; }
 };
 ```
 
 ```java
 class Solution {
-  public boolean isMountain(int[] nums) { return False; }
+  public boolean isMountain(int[] nums) { return false; }
 }
 ```
 

@@ -31,13 +31,13 @@ Schiebe die Zahl um ein Bit nach rechts und bilde das XOR mit dem Original.
 #include <vector>
 class Solution {
 public:
-  bool hasAlternatingBits(int n) { return False; }
+  bool hasAlternatingBits(int n) { return false; }
 };
 ```
 
 ```java
 class Solution {
-  public boolean hasAlternatingBits(int n) { return False; }
+  public boolean hasAlternatingBits(int n) { return false; }
 }
 ```
 

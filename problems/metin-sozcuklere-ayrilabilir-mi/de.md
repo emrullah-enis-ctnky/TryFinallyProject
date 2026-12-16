@@ -31,13 +31,13 @@ Verfolge, welche Präfixe des Textes gebildet werden können.
 #include <vector>
 class Solution {
 public:
-  bool canSegment(std::string text, std::vector<std::string>& words) { return False; }
+  bool canSegment(std::string text, std::vector<std::string>& words) { return false; }
 };
 ```
 
 ```java
 class Solution {
-  public boolean canSegment(String text, String[] words) { return False; }
+  public boolean canSegment(String text, String[] words) { return false; }
 }
 ```
 
