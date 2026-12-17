@@ -1,4 +1,3 @@
-
 import { Award, CheckCircle, Shield, Star } from "lucide-react";
 import { redirect } from "next/navigation";
 import { currentDbUser } from "@/lib/session-user";
@@ -8,18 +7,9 @@ import { getProblemSummaries } from "@/features/problems";
 import { ProfileStatsCard } from "@/features/gamification/ProfileStatsCard";
 
 import { SignOutButton } from "@/components/profile/SignOutButton";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import { getMessages } from "@/i18n/server";
-import { format } from "@/i18n/config";
-import { INTL_LOCALES } from "@/i18n/config";
-
-function getInitials(name: string): string {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join("");
-}
+import { format, INTL_LOCALES } from "@/i18n/config";
 
 export default async function ProfilePage() {
   const user = await currentDbUser();
@@ -29,9 +19,14 @@ export default async function ProfilePage() {
   }
 
   const { locale, m } = await getMessages();
-  const [stats, problems] = await Promise.all([getProfileStats(user.id), getProblemSummaries(locale)]);
+  const [stats, problems] = await Promise.all([
+    getProfileStats(user.id),
+    getProblemSummaries(locale),
+  ]);
   // Çözülen sorunun başlığı veritabanında tek dilde durur; seçili dildeki başlığı soru dosyasından al.
-  const problemTitles = new Map(problems.map((problem) => [problem.slug, problem.title]));
+  const problemTitles = new Map(
+    problems.map((problem) => [problem.slug, problem.title]),
+  );
   const dateLocale = INTL_LOCALES[locale];
 
   if (!stats) {
@@ -40,7 +35,6 @@ export default async function ProfilePage() {
 
   const displayName = user.name?.trim() || user.email || m.profile.defaultName;
   const email = user.email ?? m.profile.noEmail;
-  const initials = getInitials(displayName);
 
   // Toplam puana göre seviye ve ilerleme bilgilerini hesapla.
   const levelInfo = getLevelInfo(stats.totalPoints);
@@ -50,19 +44,23 @@ export default async function ProfilePage() {
       {/* Kullanıcı Başlık Kartı */}
       <div className="p-6 rounded-lg border border-border bg-surface text-surface-foreground shadow-sm flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6">
         <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-          <div className="w-20 h-20 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center text-primary text-xl font-black">
-            {initials}
-          </div>
+          <UserAvatar
+            src={user.image}
+            name={displayName}
+            sizeClassName="w-20 h-20"
+            interactive={false}
+            className="border-2 border-primary bg-primary/20 text-xl font-black"
+          />
           <div>
             <div className="flex items-center justify-center sm:justify-start gap-2">
-              <h1 className="text-2xl font-black text-foreground">{displayName}</h1>
+              <h1 className="text-2xl font-black text-foreground">
+                {displayName}
+              </h1>
               <span className="text-xs px-2 py-0.5 rounded-full bg-accent/20 text-accent font-semibold">
                 {format(m.common.level, { n: levelInfo.level })}
               </span>
             </div>
-            <p className="text-sm text-muted-foreground mt-0.5">
-              {email}
-            </p>
+            <p className="text-sm text-muted-foreground mt-0.5">{email}</p>
             <div className="flex items-center justify-center sm:justify-start gap-4 text-xs text-muted-foreground mt-2">
               <span className="flex items-center gap-1 text-accent font-medium">
                 <Shield className="w-3.5 h-3.5" />
@@ -98,7 +96,9 @@ export default async function ProfilePage() {
         {/* İlerleme Bilgileri */}
         <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
           <span>
-            {format(m.profile.pointsInLevel, { current: levelInfo.currentLevelPoints })}
+            {format(m.profile.pointsInLevel, {
+              current: levelInfo.currentLevelPoints,
+            })}
           </span>
           <span>
             {format(m.profile.percent, { n: levelInfo.progressPercent })}
@@ -135,7 +135,9 @@ export default async function ProfilePage() {
       <div className="p-6 rounded-lg border border-border bg-surface space-y-4">
         <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
           <Award className="w-5 h-5 text-primary" />
-          <span>{format(m.profile.badgesTitle, { n: stats.badges.length })}</span>
+          <span>
+            {format(m.profile.badgesTitle, { n: stats.badges.length })}
+          </span>
         </h2>
 
         {stats.badges.length === 0 ? (
@@ -167,11 +169,14 @@ export default async function ProfilePage() {
                   </p>
                   <p className="text-xs text-muted-foreground mt-2">
                     {format(m.profile.earnedOn, {
-                      date: new Date(badge.unlockedAt).toLocaleDateString(dateLocale, {
-                        day: "numeric",
-                        month: "long",
-                        year: "numeric",
-                      }),
+                      date: new Date(badge.unlockedAt).toLocaleDateString(
+                        dateLocale,
+                        {
+                          day: "numeric",
+                          month: "long",
+                          year: "numeric",
+                        },
+                      ),
                     })}
                   </p>
                 </div>
@@ -210,7 +215,9 @@ export default async function ProfilePage() {
                     {problemTitles.get(solution.problemId) ?? solution.title}
                   </span>
                   <span className="ml-2 text-muted-foreground">
-                    {format(m.profile.solvedWith, { language: solution.language })}
+                    {format(m.profile.solvedWith, {
+                      language: solution.language,
+                    })}
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
@@ -218,11 +225,14 @@ export default async function ProfilePage() {
                     {m.profile.success}
                   </span>
                   <span className="text-muted-foreground">
-                    {new Date(solution.solvedAt).toLocaleDateString(dateLocale, {
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                    })}
+                    {new Date(solution.solvedAt).toLocaleDateString(
+                      dateLocale,
+                      {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      },
+                    )}
                   </span>
                 </div>
               </div>
