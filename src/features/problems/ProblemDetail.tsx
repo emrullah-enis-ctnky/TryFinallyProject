@@ -6,7 +6,8 @@ import { ArrowLeft } from "lucide-react";
 import { PROBLEM_CONTENT_LANGUAGES } from "./ui";
 import { ProblemDescriptionPanel } from "./components/ProblemDescriptionPanel";
 import { CodeEditorPanel } from "./components/CodeEditorPanel";
-import { TestPanel } from "./components/TestPanel";
+import { TestPanel, type TestPanelTab } from "./components/TestPanel";
+import { SubmissionHistory } from "@/features/judge/ui";
 import { SubmissionResultView } from "./components/SubmissionResultView";
 import { AiAssistantPanel, type AiProblemContext } from "@/features/ai";
 import { useI18n } from "@/i18n/client";
@@ -30,9 +31,11 @@ export function ProblemDetail({ problem }: { problem: Problem }) {
   const [contentLanguage, setContentLanguage] =
     useState<ProblemContentLanguage>(locale);
   const [language, setLanguage] = useState<SupportedLanguage>("cpp");
-  const [activeTestPanel, setActiveTestPanel] = useState<"testcase" | "result">(
+  const [activeTestPanel, setActiveTestPanel] = useState<TestPanelTab>(
     "testcase",
   );
+  // Bir "Einreichen" bitince artar; gönderim geçmişi yeniden yüklenir.
+  const [historyKey, setHistoryKey] = useState(0);
 
   // Judge state'leri
   const [activeKind, setActiveKind] = useState<SubmissionKind | null>(null);
@@ -204,6 +207,7 @@ export function ProblemDetail({ problem }: { problem: Problem }) {
             pollTimerRef.current = setTimeout(poll, POLL_INTERVAL_MS);
           } else {
             setActiveKind(null);
+            if (kind === "submit") setHistoryKey((key) => key + 1);
           }
         } catch {
           setJudgeError(m.judge.connectionLost);
@@ -281,6 +285,9 @@ export function ProblemDetail({ problem }: { problem: Problem }) {
                 isPolling={activeKind !== null}
                 getAiContext={getAiContext}
               />
+            }
+            submissionsContent={
+              <SubmissionHistory problemSlug={problem.slug} refreshKey={historyKey} />
             }
           />
         </section>
