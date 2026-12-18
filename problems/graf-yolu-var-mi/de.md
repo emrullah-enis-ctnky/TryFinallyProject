@@ -1,6 +1,6 @@
 ---
 slug: graf-yolu-var-mi
-title: Gibt Es Einen Graphpfad
+title: Gibt es einen Graphpfad
 difficulty: orta
 topics: [Graphen]
 points: 25

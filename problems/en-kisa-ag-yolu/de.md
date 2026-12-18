@@ -1,6 +1,6 @@
 ---
 slug: en-kisa-ag-yolu
-title: Kürzester Weg Im Netzwerk
+title: Kürzester Weg im Netzwerk
 difficulty: orta
 topics: [Graphen, Warteschlange & Deque]
 points: 30

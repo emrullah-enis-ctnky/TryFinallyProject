@@ -1,6 +1,6 @@
 ---
 slug: frekans-eslesmesi
-title: Vorkommen Zählen
+title: Vorkommen zählen
 difficulty: kolay
 topics: [Arrays, Hashing]
 points: 15

@@ -1,6 +1,6 @@
 ---
 slug: balonlari-patlat
-title: Ballons Mit Pfeilen
+title: Ballons mit Pfeilen
 difficulty: orta
 topics: [Intervalle, Greedy-Algorithmus, Sortieren]
 points: 30

@@ -1,6 +1,6 @@
 ---
 slug: izgarada-sozcuk-bul
-title: Wort Im Gitter Finden
+title: Wort im Gitter finden
 difficulty: zor
 topics: [Rückverfolgung, Graphen, Zeichenfolgen]
 points: 45

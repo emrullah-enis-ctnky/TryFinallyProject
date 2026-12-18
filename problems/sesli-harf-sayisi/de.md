@@ -1,6 +1,6 @@
 ---
 slug: sesli-harf-sayisi
-title: Vokale Zählen
+title: Vokale zählen
 difficulty: kolay
 topics: [Zeichenfolgen]
 points: 10

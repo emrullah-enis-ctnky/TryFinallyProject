@@ -1,6 +1,6 @@
 ---
 slug: en-buyuk-dolu-kare
-title: Größtes Volles Quadrat
+title: Größtes volles Quadrat
 difficulty: orta
 topics: [Dynamische Programmierung 2D, Arrays]
 points: 30

@@ -1,6 +1,6 @@
 ---
 slug: en-uzun-ortak-alt-dizi
-title: Längste Gemeinsame Teilfolge
+title: Längste gemeinsame Teilfolge
 difficulty: orta
 topics: [Dynamische Programmierung 2D]
 points: 30

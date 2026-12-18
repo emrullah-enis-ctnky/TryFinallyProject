@@ -1,6 +1,6 @@
 ---
 slug: tek-cift-indeksi
-title: Indizes Für Ein Zahlenpaar
+title: Indizes für ein Zahlenpaar
 difficulty: kolay
 topics: [Arrays, Hashing]
 points: 20

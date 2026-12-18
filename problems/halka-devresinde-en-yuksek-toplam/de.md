@@ -1,6 +1,6 @@
 ---
 slug: halka-devresinde-en-yuksek-toplam
-title: Höchster Wert Im Kreis
+title: Höchster Wert im Kreis
 difficulty: orta
 topics: [Dynamische Programmierung 1D, Arrays]
 points: 30

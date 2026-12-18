@@ -1,6 +1,6 @@
 ---
 slug: ekleme-yerini-bul
-title: Einfügeposition Finden
+title: Einfügeposition finden
 difficulty: orta
 topics: [Binäre Suche]
 points: 25

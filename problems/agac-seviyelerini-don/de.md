@@ -1,6 +1,6 @@
 ---
 slug: agac-seviyelerini-don
-title: Baumebenen Zurückgeben
+title: Baumebenen zurückgeben
 difficulty: orta
 topics: [Bäume, Warteschlange & Deque]
 points: 30

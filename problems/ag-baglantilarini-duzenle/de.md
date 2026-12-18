@@ -1,6 +1,6 @@
 ---
 slug: ag-baglantilarini-duzenle
-title: Netzwerk Neu Verbinden
+title: Netzwerk neu verbinden
 difficulty: orta
 topics: [Graphen, Greedy-Algorithmus]
 points: 30

@@ -1,6 +1,6 @@
 ---
 slug: en-uzun-tekrarsiz-parca
-title: Längste Zeichenfolge Ohne Wiederholung
+title: Längste Zeichenfolge ohne Wiederholung
 difficulty: orta
 topics: [Gleitendes Fenster, Zeichenfolgen]
 points: 25

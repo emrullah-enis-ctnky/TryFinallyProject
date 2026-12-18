@@ -1,6 +1,6 @@
 ---
 slug: artan-mi
-title: Ist Das Array Steigend
+title: Ist das Array steigend
 difficulty: kolay
 topics: [Arrays]
 points: 10

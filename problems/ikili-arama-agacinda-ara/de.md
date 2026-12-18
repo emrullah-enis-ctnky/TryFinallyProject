@@ -1,6 +1,6 @@
 ---
 slug: ikili-arama-agacinda-ara
-title: Suche Im Binärsuchbaum
+title: Suche im Binärsuchbaum
 difficulty: kolay
 topics: [Binäre Suchbäume, Binäre Suche]
 points: 20

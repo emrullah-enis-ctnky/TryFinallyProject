@@ -1,6 +1,6 @@
 ---
 slug: bozuk-para-yollari
-title: Münzkombinationen Zählen
+title: Münzkombinationen zählen
 difficulty: orta
 topics: [Dynamische Programmierung 1D]
 points: 30

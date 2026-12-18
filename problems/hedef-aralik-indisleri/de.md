@@ -1,6 +1,6 @@
 ---
 slug: hedef-aralik-indisleri
-title: Zielbereich Indizes
+title: Indizes des Zielbereichs
 difficulty: orta
 topics: [Binäre Suche]
 points: 25

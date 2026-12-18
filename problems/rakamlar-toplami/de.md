@@ -1,6 +1,6 @@
 ---
 slug: rakamlar-toplami
-title: Ziffernsumme berechnen
+title: Ziffernsumme rekursiv berechnen
 difficulty: kolay
 topics: [Rekursion]
 points: 10
