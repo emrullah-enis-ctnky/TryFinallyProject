@@ -201,6 +201,7 @@ export const tr = {
     reset: "Kodu Sıfırla",
   },
   tests: {
+    submissions: "Gönderimler",
     panelAria: "Test paneli",
     caseSelectAria: "Testcase seçimi",
     testcase: "Testcase",
@@ -215,6 +216,23 @@ export const tr = {
       "Kod çalıştırma altyapısı bağlandığında her testcase için durum, çıktı ve çalışma süresi burada listelenecek.",
   },
   judge: {
+    history: {
+      loading: "Gönderimler yükleniyor...",
+      error: "Gönderimler yüklenemedi. Giriş yaptığından emin ol.",
+      empty: "Henüz gönderim yok. Kodunu \"Gönder\" ile gönderdiğinde burada listelenecek.",
+      status: "Durum",
+      language: "Dil",
+      runtime: "Süre",
+      tests: "Test",
+      time: "Zaman",
+      pending: "Sırada",
+      running: "Çalışıyor",
+      justNow: "az önce",
+      minutesAgo: "{n} dk önce",
+      hoursAgo: "{n} sa önce",
+      daysAgo: "{n} gün önce",
+      yesterday: "dün",
+    },
     createFailed: "Gönderim oluşturulamadı.",
     resultFailed: "Sonuç alınamadı.",
     timeout:

@@ -203,6 +203,7 @@ export const de: Messages = {
     reset: "Code zurücksetzen",
   },
   tests: {
+    submissions: "Einreichungen",
     panelAria: "Testbereich",
     caseSelectAria: "Testfall-Auswahl",
     testcase: "Testfall",
@@ -217,6 +218,23 @@ export const de: Messages = {
       "Sobald die Ausführung verbunden ist, werden hier Status, Ausgabe und Laufzeit jedes Testfalls aufgelistet.",
   },
   judge: {
+    history: {
+      loading: "Einreichungen werden geladen...",
+      error: "Die Einreichungen konnten nicht geladen werden. Bist du angemeldet?",
+      empty: "Noch keine Einreichungen. Sobald du deinen Code einreichst, erscheint er hier.",
+      status: "Status",
+      language: "Sprache",
+      runtime: "Laufzeit",
+      tests: "Tests",
+      time: "Zeit",
+      pending: "In der Warteschlange",
+      running: "Läuft",
+      justNow: "gerade eben",
+      minutesAgo: "vor {n} Min.",
+      hoursAgo: "vor {n} Std.",
+      daysAgo: "vor {n} Tagen",
+      yesterday: "gestern",
+    },
     createFailed: "Die Einreichung konnte nicht erstellt werden.",
     resultFailed: "Das Ergebnis konnte nicht abgerufen werden.",
     timeout:

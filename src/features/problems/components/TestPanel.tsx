@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Terminal } from "lucide-react";
+import { History, Terminal } from "lucide-react";
 import type { Problem } from "../types";
 import { useI18n } from "@/i18n/client";
 import { format } from "@/i18n/config";
@@ -26,12 +26,15 @@ function formatInputs(input: string, inputNames: string[]): string {
   }
 }
 
+export type TestPanelTab = "testcase" | "result" | "submissions";
+
 interface TestPanelProps {
   testCases: Problem["testCases"];
   inputNames: string[];
-  activeTab: "testcase" | "result";
-  onTabChange: (tab: "testcase" | "result") => void;
+  activeTab: TestPanelTab;
+  onTabChange: (tab: TestPanelTab) => void;
   resultContent?: ReactNode;
+  submissionsContent?: ReactNode;
 }
 
 export function TestPanel({
@@ -40,6 +43,7 @@ export function TestPanel({
   activeTab,
   onTabChange,
   resultContent,
+  submissionsContent,
 }: TestPanelProps) {
   const { m } = useI18n();
   const visibleCases = testCases.filter((testCase) => !testCase.isHidden);
@@ -82,9 +86,27 @@ export function TestPanel({
         >
           <Terminal className="h-3.5 w-3.5" /> {m.tests.result}
         </button>
+
+        {submissionsContent && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "submissions"}
+            onClick={() => onTabChange("submissions")}
+            className={`flex items-center gap-1.5 border-b-2 py-3 text-xs font-semibold transition-colors ${
+              activeTab === "submissions"
+                ? "border-primary text-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <History className="h-3.5 w-3.5" /> {m.tests.submissions}
+          </button>
+        )}
       </div>
 
-      {activeTab === "testcase" ? (
+      {activeTab === "submissions" && submissionsContent ? (
+        <div role="tabpanel">{submissionsContent}</div>
+      ) : activeTab === "testcase" ? (
         <div role="tabpanel" className="p-4">
           <div role="tablist" aria-label={m.tests.caseSelectAria} className="mb-4 flex gap-2 overflow-x-auto">
             {visibleCases.map((testCase, index) => (
