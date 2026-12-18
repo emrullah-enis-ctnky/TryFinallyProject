@@ -1,6 +1,6 @@
 ---
 slug: daha-sicak-gun-bekle
-title: Nächster Wärmerer Tag
+title: Nächster wärmerer Tag
 difficulty: orta
 topics: [Stapel, Arrays]
 points: 30

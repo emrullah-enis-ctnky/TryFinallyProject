@@ -1,6 +1,6 @@
 ---
 slug: kelime-sayisi
-title: Wörter Zählen
+title: Wörter zählen
 difficulty: kolay
 topics: [Zeichenfolgen]
 points: 10

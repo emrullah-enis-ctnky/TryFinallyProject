@@ -1,6 +1,6 @@
 ---
 slug: alt-dizi-hedef-sayisi
-title: Teilfolgen Mit Zielsummen
+title: Teilfolgen mit Zielsumme
 difficulty: orta
 topics: [Präfixsumme]
 points: 30

@@ -1,6 +1,6 @@
 ---
 slug: bagli-listeyi-ters-cevir
-title: Verkettete Liste Umkehren
+title: Verkettete Liste umkehren
 difficulty: orta
 topics: [Verkettete Listen]
 points: 30

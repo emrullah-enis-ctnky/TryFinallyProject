@@ -1,6 +1,6 @@
 ---
 slug: en-buyuk-ortak-bolen
-title: Größter Gemeinsamer Teiler
+title: Größter gemeinsamer Teiler
 difficulty: kolay
 topics: [Rekursion]
 points: 15

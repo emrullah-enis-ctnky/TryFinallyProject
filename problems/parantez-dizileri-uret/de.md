@@ -1,6 +1,6 @@
 ---
 slug: parantez-dizileri-uret
-title: Klammerfolgen Erzeugen
+title: Klammerfolgen erzeugen
 difficulty: orta
 topics: [Rückverfolgung]
 points: 30

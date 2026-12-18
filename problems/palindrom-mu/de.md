@@ -1,6 +1,6 @@
 ---
 slug: palindrom-mu
-title: Textpalindrom Prüfen
+title: Textpalindrom prüfen
 difficulty: kolay
 topics: [Zwei Zeiger]
 points: 15

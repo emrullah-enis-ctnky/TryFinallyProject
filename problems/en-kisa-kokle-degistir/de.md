@@ -1,6 +1,6 @@
 ---
 slug: en-kisa-kokle-degistir
-title: Wörter Durch Wurzeln Ersetzen
+title: Wörter durch Wurzeln ersetzen
 difficulty: orta
 topics: [Präfixbaum, Zeichenfolgen]
 points: 30

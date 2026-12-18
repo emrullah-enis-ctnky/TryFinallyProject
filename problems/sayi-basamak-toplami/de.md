@@ -1,6 +1,6 @@
 ---
 slug: sayi-basamak-toplami
-title: Ziffernsumme Berechnen
+title: Ziffernsumme berechnen
 difficulty: kolay
 topics: [Arrays]
 points: 10

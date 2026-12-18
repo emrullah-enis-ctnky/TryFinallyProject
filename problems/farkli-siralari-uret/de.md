@@ -1,6 +1,6 @@
 ---
 slug: farkli-siralari-uret
-title: Aufgabenreihenfolgen Erzeugen
+title: Aufgabenreihenfolgen erzeugen
 difficulty: orta
 topics: [Rückverfolgung, Arrays]
 points: 30

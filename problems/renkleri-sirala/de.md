@@ -1,6 +1,6 @@
 ---
 slug: renkleri-sirala
-title: Teilefarben Sortieren
+title: Teilefarben sortieren
 difficulty: orta
 topics: [Sortieren, Zwei Zeiger]
 points: 25

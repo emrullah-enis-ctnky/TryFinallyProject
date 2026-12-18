@@ -1,6 +1,6 @@
 ---
 slug: matrisi-transpoze-et
-title: Matrix Transponieren
+title: Matrix transponieren
 difficulty: orta
 topics: [Arrays]
 points: 25

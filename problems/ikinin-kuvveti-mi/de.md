@@ -1,6 +1,6 @@
 ---
 slug: ikinin-kuvveti-mi
-title: Zweierpotenz Prüfen
+title: Zweierpotenz prüfen
 difficulty: kolay
 topics: [Bitmanipulation]
 points: 10

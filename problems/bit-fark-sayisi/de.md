@@ -1,6 +1,6 @@
 ---
 slug: bit-fark-sayisi
-title: Bitunterschied Zählen
+title: Bitunterschiede zählen
 difficulty: kolay
 topics: [Bitmanipulation]
 points: 15

@@ -1,6 +1,6 @@
 ---
 slug: asal-sayi-adedi
-title: Primzahlen Zählen
+title: Primzahlen zählen
 difficulty: orta
 topics: [Arrays]
 points: 25

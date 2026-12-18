@@ -1,6 +1,6 @@
 ---
 slug: ters-metin
-title: Text Umkehren
+title: Text umkehren
 difficulty: kolay
 topics: [Zeichenfolgen]
 points: 10

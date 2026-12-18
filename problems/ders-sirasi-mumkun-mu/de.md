@@ -1,6 +1,6 @@
 ---
 slug: ders-sirasi-mumkun-mu
-title: Sind Alle Kurse Machbar
+title: Sind alle Kurse machbar
 difficulty: orta
 topics: [Graphen, Warteschlange & Deque]
 points: 30

@@ -1,6 +1,6 @@
 ---
 slug: ikili-renklenebilir-mi
-title: Ist Der Graph Bipartit
+title: Ist der Graph bipartit
 difficulty: orta
 topics: [Graphen]
 points: 30

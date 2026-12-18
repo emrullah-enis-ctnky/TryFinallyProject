@@ -1,6 +1,6 @@
 ---
 slug: hedefe-ulasmak-icin-min-adim
-title: Minimale Sprünge Zum Ziel
+title: Minimale Sprünge zum Ziel
 difficulty: orta
 topics: [Greedy-Algorithmus]
 points: 30
