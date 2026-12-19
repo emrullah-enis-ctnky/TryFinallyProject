@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BrainCircuit, MessageSquare } from "lucide-react";
+import { auth } from "@/auth";
 import { ForumThreadCard } from "@/features/forum";
 import { AiExplanationCard } from "@/features/ai";
 import { getMessages } from "@/i18n/server";
@@ -11,7 +12,7 @@ type CommunitySectionProps = {
 };
 
 export default async function CommunitySection({ threads }: CommunitySectionProps) {
-  const { m } = await getMessages();
+  const [{ m }, session] = await Promise.all([getMessages(), auth()]);
   return (
     <section
       id="community"
@@ -42,7 +43,11 @@ export default async function CommunitySection({ threads }: CommunitySectionProp
 
             <div className="space-y-3">
               {threads.slice(0, 1).map((thread) => (
-                <ForumThreadCard key={thread.id} thread={thread} />
+                <ForumThreadCard
+                  key={thread.id}
+                  thread={thread}
+                  canVote={Boolean(session?.user)}
+                />
               ))}
             </div>
           </div>

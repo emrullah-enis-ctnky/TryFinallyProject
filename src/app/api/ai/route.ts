@@ -12,6 +12,9 @@
 
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
+import { format } from "@/i18n/config";
+import { MESSAGES } from "@/i18n/messages";
+import { getLocale } from "@/i18n/server";
 import { logger } from "@/lib/logger";
 import {
   AiValidationError,
@@ -66,13 +69,20 @@ async function runAction(payload: AiApiRequest): Promise<AiApiResponse> {
 }
 
 export async function POST(request: Request) {
+  const cookieLocale = await getLocale();
   let payload: AiApiRequest;
   try {
-    payload = parseAiRequest(await request.json());
+    payload = parseAiRequest(await request.json(), cookieLocale);
   } catch (error) {
-    const message = error instanceof AiValidationError ? error.message : "İstek gövdesi geçerli JSON değil";
+    const message =
+      error instanceof AiValidationError
+        ? error.message
+        : MESSAGES[cookieLocale].api.ai.invalidJson;
     return errorResponse(400, { ok: false, code: "BAD_REQUEST", error: message });
   }
+
+  const locale = payload.responseLanguage ?? cookieLocale;
+  const aiErrors = MESSAGES[locale].api.ai;
 
   const rateLimit = checkAiRateLimit(await getRateLimitKey(request));
   if (!rateLimit.allowed) {
@@ -81,7 +91,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         code: "RATE_LIMITED",
-        error: `Çok fazla istek gönderdin. ${rateLimit.retryAfterSeconds} saniye sonra tekrar dene.`,
+        error: format(aiErrors.rateLimited, { seconds: rateLimit.retryAfterSeconds }),
       },
       { "Retry-After": String(rateLimit.retryAfterSeconds) },
     );
@@ -94,7 +104,7 @@ export async function POST(request: Request) {
     return errorResponse(503, {
       ok: false,
       code: "AI_UNAVAILABLE",
-      error: "AI asistanına şu anda ulaşılamıyor. Biraz sonra tekrar dene.",
+      error: aiErrors.unavailable,
     });
   }
 }

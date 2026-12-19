@@ -10,6 +10,8 @@
 import { NextResponse } from "next/server";
 import db from "@/lib/db";
 import { logger } from "@/lib/logger";
+import { getMessages } from "@/i18n/server";
+import type { Messages } from "@/i18n/messages";
 import { getProblemBySlug } from "@/features/problems/service";
 import type {
   CreateSubmissionRequest,
@@ -25,32 +27,35 @@ const LANGUAGE_TO_DB = { cpp: "CPP", java: "JAVA", python: "PYTHON" } as const;
 const LANGUAGE_FROM_DB: Record<string, JudgeLanguage> = { CPP: "cpp", JAVA: "java", PYTHON: "python" };
 const DIFFICULTY_TO_DB = { kolay: "EASY", orta: "MEDIUM", zor: "HARD" } as const;
 
-function parseBody(body: unknown): CreateSubmissionRequest | string {
-  if (!body || typeof body !== "object") return "Geçersiz istek gövdesi.";
+function parseBody(body: unknown, errors: Messages["api"]["submissions"]): CreateSubmissionRequest | string {
+  if (!body || typeof body !== "object") return errors.invalidBody;
   const { problemSlug, language, code, kind } = body as Record<string, unknown>;
-  if (typeof problemSlug !== "string" || !/^[a-z0-9-]+$/.test(problemSlug)) return "Geçersiz soru.";
-  if (typeof language !== "string" || !(language in LANGUAGE_TO_DB)) return "Desteklenmeyen dil.";
-  if (typeof code !== "string" || code.trim() === "") return "Kod boş olamaz.";
-  if (code.length > MAX_CODE_LENGTH) return "Kod çok uzun (en fazla 64 KB).";
-  if (kind !== "run" && kind !== "submit") return "kind 'run' ya da 'submit' olmalı.";
+  if (typeof problemSlug !== "string" || !/^[a-z0-9-]+$/.test(problemSlug)) return errors.invalidProblem;
+  if (typeof language !== "string" || !(language in LANGUAGE_TO_DB)) return errors.unsupportedLanguage;
+  if (typeof code !== "string" || code.trim() === "") return errors.emptyCode;
+  if (code.length > MAX_CODE_LENGTH) return errors.codeTooLong;
+  if (kind !== "run" && kind !== "submit") return errors.invalidKind;
   return { problemSlug, language: language as JudgeLanguage, code, kind };
 }
 
 export async function POST(request: Request) {
-  const user = await currentDbUser();
-  if (!user) return jsonError(401, "Kod göndermek için giriş yapmalısın.");
+  const { m } = await getMessages();
+  const errors = m.api.submissions;
 
-  const parsed = parseBody(await request.json().catch(() => null));
+  const user = await currentDbUser();
+  if (!user) return jsonError(401, errors.loginToSubmit);
+
+  const parsed = parseBody(await request.json().catch(() => null), errors);
   if (typeof parsed === "string") return jsonError(400, parsed);
 
   const problem = await getProblemBySlug(parsed.problemSlug);
-  if (!problem) return jsonError(404, "Soru bulunamadı.");
+  if (!problem) return jsonError(404, errors.problemNotFound);
 
   // Aynı anda tek bekleyen gönderim: kuyruğu tek kişinin doldurmasını engeller.
   const waiting = await db.submission.count({
     where: { userId: user.id, status: { in: ["PENDING", "RUNNING"] } },
   });
-  if (waiting > 0) return jsonError(429, "Önceki gönderimin hâlâ değerlendiriliyor, birazdan tekrar dene.");
+  if (waiting > 0) return jsonError(429, errors.alreadyRunning);
 
   // Sorular dosyadan okunuyor; Submission tablosu Problem tablosuna bağlı olduğu için
   // sorunun bir kopyasını (id = slug) veritabanında tutuyoruz.
@@ -92,12 +97,15 @@ export async function POST(request: Request) {
 }
 
 export async function GET(request: Request) {
+  const { m } = await getMessages();
+  const errors = m.api.submissions;
+
   const user = await currentDbUser();
-  if (!user) return jsonError(401, "Gönderimlerini görmek için giriş yapmalısın.");
+  if (!user) return jsonError(401, errors.loginToViewHistory);
 
   const url = new URL(request.url);
   const problemSlug = url.searchParams.get("problem");
-  if (!problemSlug || !/^[a-z0-9-]+$/.test(problemSlug)) return jsonError(400, "problem parametresi gerekli.");
+  if (!problemSlug || !/^[a-z0-9-]+$/.test(problemSlug)) return jsonError(400, errors.problemParamRequired);
   const limit = Math.min(50, Math.max(1, Number(url.searchParams.get("limit")) || 20));
 
   // "Çalıştır" denemeleri geçmişte gösterilmez, LeetCode'daki gibi sadece "Gönder"ler.

@@ -38,7 +38,8 @@ export default async function LeaderboardPage() {
   const { locale, m } = await getMessages();
   const numberLocale = INTL_LOCALES[locale];
   const { entries, totalUsers, currentUser } = await getLeaderboard(
-    session?.user?.email
+    session?.user?.email,
+    m.profile.defaultName,
   );
 
   const topThree = entries.slice(0, 3);

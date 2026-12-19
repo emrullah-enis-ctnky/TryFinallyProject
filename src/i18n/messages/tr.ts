@@ -40,13 +40,12 @@ export const tr = {
     lernpfad: "Öğrenme Yolu",
   },
   landing: {
-    heroBadge:
-      "Geleceğin Yazılımcıları İçin Geliştirildi (İşsiz kalmazsanız tabii)",
+    heroBadge: "Geleceğin Yazılımcıları İçin Geliştirildi",
     heroTitle: "Yazılıma İlk Adımını",
     heroTitleAccent: "Sağlam At",
     heroText:
       "Kod yazmayı ezberleyerek değil, deneyimleyerek öğren. Eğlenceli pratikler yap, takıldığın yerde yapay zekadan destek al.",
-    heroCta: "Hemen Başla — 250€",
+    heroCta: "Ücretsiz Başla",
     explore: "Keşfet",
     featuresTitle: "Zorluk Seviyene Uygun",
     featuresTitleAccent: "Görevler",
@@ -90,7 +89,7 @@ export const tr = {
     startPractice: "Pratik Yapmaya Başla",
     askExplore: "Soru Sor & Keşfet",
     starterPractice: "Başlangıç Pratikleri",
-    guide: "Yardımcı Rehber (Geliştiriliyor)",
+    guide: "Yardımcı Rehber",
     guideExplanation:
       "Kodundaki küçük bir parantez veya noktalı virgül eksikliği bile bilgisayarın kafasını karıştırabilir.",
     guideConcept: "Kod Satırlarını Sırayla Takip Etmek",
@@ -128,6 +127,11 @@ export const tr = {
     noSolutionsHint: "İlk problemini çözerek ilerlemeni burada görebilirsin.",
     solvedWith: "{language} ile çözüldü",
     success: "Başarılı",
+    publicMember: "Topluluk Üyesi",
+    publicNoBadges: "Bu kullanıcı henüz rozet kazanmadı.",
+    publicNoSolutions: "Bu kullanıcı henüz problem çözmedi.",
+    viewOwnProfile: "Kendi profiline git",
+    backToForum: "Foruma dön",
   },
   badges: {
     "badge-first-code": {
@@ -322,6 +326,11 @@ export const tr = {
     questionId: "Soru #{id}",
     replyTitle: "Sen de Yanıtla",
     loginToReply: "Yanıt yazmak için giriş yapmalısın.",
+    loginToVote: "Oy vermek için giriş yapmalısın.",
+    viewProfile: "{name} profilini görüntüle",
+    requiredFieldsError: "Başlık ve içerik alanları zorunludur.",
+    onlyOwnerSolutionError:
+      "Bu yanıtı sadece konunun sahibi çözüm olarak işaretleyebilir.",
     acceptedSolution: "Çözüm",
     markSolution: "Çözüm olarak işaretle",
     unmarkSolution: "İşareti kaldır",
@@ -394,6 +403,57 @@ export const tr = {
         covers: "1B ve 2B DP, para ve toplam problemleri, en uzun ortak ve artan alt dizi, aralık DP.",
       },
     },
+  },
+  api: {
+    submissions: {
+      loginToSubmit: "Kod göndermek için giriş yapmalısın.",
+      loginToViewHistory: "Gönderimlerini görmek için giriş yapmalısın.",
+      loginRequired: "Giriş yapmalısın.",
+      invalidBody: "Geçersiz istek gövdesi.",
+      invalidProblem: "Geçersiz soru.",
+      unsupportedLanguage: "Desteklenmeyen programlama dili.",
+      emptyCode: "Kod boş olamaz.",
+      codeTooLong: "Kod çok uzun (en fazla 64 KB).",
+      invalidKind: "kind 'run' ya da 'submit' olmalı.",
+      problemNotFound: "Soru bulunamadı.",
+      submissionNotFound: "Gönderim bulunamadı.",
+      alreadyRunning:
+        "Önceki gönderimin hâlâ değerlendiriliyor, birazdan tekrar dene.",
+      problemParamRequired: "problem parametresi gerekli.",
+    },
+    ai: {
+      invalidJson: "İstek gövdesi geçerli JSON değil.",
+      invalidBody: "İstek gövdesi geçersiz.",
+      invalidLanguage: "'language' cpp, java veya python olmalı.",
+      invalidResponseLanguage: "'responseLanguage' tr, en veya de olmalı.",
+      invalidAction: "'action' explain-error, hint, review veya chat olmalı.",
+      invalidHintLevel: "'hintLevel' 1, 2 veya 3 olmalı.",
+      emptyReviewCode: "İncelenecek kod boş olamaz.",
+      fieldMustBeString: "'{field}' metin olmalı.",
+      fieldEmpty: "'{field}' boş olamaz.",
+      fieldTooLong: "'{field}' en fazla {max} karakter olabilir.",
+      historyMustBeArray: "'history' bir liste olmalı.",
+      historyItemInvalid: "'history[{index}]' geçersiz.",
+      historyRoleInvalid: "'history[{index}].role' geçersiz.",
+      historyContentInvalid: "'history[{index}].content' metin olmalı.",
+      rateLimited:
+        "Çok fazla istek gönderdin. {seconds} saniye sonra tekrar dene.",
+      unavailable:
+        "AI asistanına şu anda ulaşılamıyor. Biraz sonra tekrar dene.",
+    },
+  },
+  errors: {
+    notFoundBadge: "Hata 404",
+    notFoundTitle: "Aradığın sayfa bulunamadı",
+    notFoundText:
+      "Bağlantı yanlış yazılmış olabilir ya da sayfa taşınmış olabilir. Aşağıdan platforma geri dönebilirsin.",
+    serverErrorBadge: "Hata 500",
+    serverErrorTitle: "Beklenmeyen bir hata oluştu",
+    serverErrorText:
+      "İşlem sırasında teknik bir sorun meydana geldi. Sayfayı yenileyerek tekrar deneyebilirsin.",
+    tryAgain: "Tekrar Dene",
+    backHome: "Ana Sayfaya Dön",
+    browseProblems: "Problemlere Göz At",
   },
 };
 

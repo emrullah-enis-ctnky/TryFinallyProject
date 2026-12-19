@@ -38,12 +38,12 @@ export const en: Messages = {
     lernpfad: "Learn Path",
   },
   landing: {
-    heroBadge: "Built for the Developers of Tomorrow (assuming you find a job)",
+    heroBadge: "Built for the Developers of Tomorrow",
     heroTitle: "Take Your First Step",
     heroTitleAccent: "Into Coding",
     heroText:
       "Learn to code by doing, not by memorizing. Practice with fun exercises and get AI support whenever you get stuck.",
-    heroCta: "Get Started — €250",
+    heroCta: "Get Started for Free",
     explore: "Explore",
     featuresTitle: "Tasks That Match",
     featuresTitleAccent: "Your Level",
@@ -87,7 +87,7 @@ export const en: Messages = {
     startPractice: "Start Practicing",
     askExplore: "Ask & Explore",
     starterPractice: "Starter Exercises",
-    guide: "Helper Guide (In Development)",
+    guide: "Helper Guide",
     guideExplanation:
       "Even a single missing bracket or semicolon in your code can confuse the computer.",
     guideConcept: "Following Code Line by Line",
@@ -124,6 +124,11 @@ export const en: Messages = {
     noSolutionsHint: "Solve your first problem to see your progress here.",
     solvedWith: "solved with {language}",
     success: "Accepted",
+    publicMember: "Community Member",
+    publicNoBadges: "This user hasn't earned any badges yet.",
+    publicNoSolutions: "This user hasn't solved any problems yet.",
+    viewOwnProfile: "Go to your profile",
+    backToForum: "Back to Forum",
   },
   badges: {
     "badge-first-code": {
@@ -317,6 +322,11 @@ export const en: Messages = {
     questionId: "Question #{id}",
     replyTitle: "Write a Reply",
     loginToReply: "You need to sign in to reply.",
+    loginToVote: "You need to sign in to vote.",
+    viewProfile: "View {name}'s profile",
+    requiredFieldsError: "Title and content are required.",
+    onlyOwnerSolutionError:
+      "Only the topic author can mark an answer as the solution.",
     acceptedSolution: "Solution",
     markSolution: "Mark as solution",
     unmarkSolution: "Remove mark",
@@ -391,5 +401,56 @@ export const en: Messages = {
         covers: "1D and 2D DP, coin and sum problems, longest common and increasing subsequence, interval DP.",
       },
     },
+  },
+  api: {
+    submissions: {
+      loginToSubmit: "You need to sign in to submit code.",
+      loginToViewHistory: "You need to sign in to view your submissions.",
+      loginRequired: "You need to sign in.",
+      invalidBody: "Invalid request body.",
+      invalidProblem: "Invalid problem identifier.",
+      unsupportedLanguage: "Unsupported programming language.",
+      emptyCode: "Code cannot be empty.",
+      codeTooLong: "Code is too long (maximum 64 KB).",
+      invalidKind: "'kind' must be 'run' or 'submit'.",
+      problemNotFound: "Problem not found.",
+      submissionNotFound: "Submission not found.",
+      alreadyRunning:
+        "Your previous submission is still being evaluated. Please try again shortly.",
+      problemParamRequired: "The 'problem' parameter is required.",
+    },
+    ai: {
+      invalidJson: "Request body is not valid JSON.",
+      invalidBody: "Invalid request body.",
+      invalidLanguage: "'language' must be cpp, java, or python.",
+      invalidResponseLanguage: "'responseLanguage' must be tr, en, or de.",
+      invalidAction: "'action' must be explain-error, hint, review, or chat.",
+      invalidHintLevel: "'hintLevel' must be 1, 2, or 3.",
+      emptyReviewCode: "Code to review cannot be empty.",
+      fieldMustBeString: "'{field}' must be a string.",
+      fieldEmpty: "'{field}' cannot be empty.",
+      fieldTooLong: "'{field}' can be at most {max} characters.",
+      historyMustBeArray: "'history' must be an array.",
+      historyItemInvalid: "'history[{index}]' is invalid.",
+      historyRoleInvalid: "'history[{index}].role' is invalid.",
+      historyContentInvalid: "'history[{index}].content' must be a string.",
+      rateLimited:
+        "You have sent too many requests. Please try again in {seconds} seconds.",
+      unavailable:
+        "The AI assistant is currently unavailable. Please try again later.",
+    },
+  },
+  errors: {
+    notFoundBadge: "Error 404",
+    notFoundTitle: "Page not found",
+    notFoundText:
+      "The link may be incorrect or the page may have moved. You can return to the platform below.",
+    serverErrorBadge: "Error 500",
+    serverErrorTitle: "Something went wrong",
+    serverErrorText:
+      "An unexpected technical error occurred. You can try again or go back to the home page.",
+    tryAgain: "Try Again",
+    backHome: "Back to Home",
+    browseProblems: "Browse Problems",
   },
 };

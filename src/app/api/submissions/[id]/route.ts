@@ -5,6 +5,7 @@
 
 import { NextResponse } from "next/server";
 import db from "@/lib/db";
+import { getMessages } from "@/i18n/server";
 import type { JudgeLanguage, JudgeResult, SubmissionStatus, SubmissionView } from "@/features/judge";
 import { currentDbUser, jsonError } from "@/lib/session-user";
 
@@ -41,16 +42,16 @@ async function runtimeBeatsPercent(submission: {
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+  const [{ id }, { m }] = await Promise.all([params, getMessages()]);
   const user = await currentDbUser();
-  if (!user) return jsonError(401, "Giriş yapmalısın.");
+  if (!user) return jsonError(401, m.api.submissions.loginRequired);
 
   const submission = await db.submission.findUnique({
     where: { id },
     include: { solvedBy: true, problem: { select: { pointsAwarded: true } } },
   });
   // Başkasının gönderimini "bulunamadı" gibi gösteriyoruz.
-  if (!submission || submission.userId !== user.id) return jsonError(404, "Gönderim bulunamadı.");
+  if (!submission || submission.userId !== user.id) return jsonError(404, m.api.submissions.submissionNotFound);
 
   const view: SubmissionView = {
     id: submission.id,

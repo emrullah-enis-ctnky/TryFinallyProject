@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MessageSquare, Plus } from "lucide-react";
+import { auth } from "@/auth";
 import { getForumThreads } from "@/features/forum";
 import { ForumThreadList } from "@/features/forum/ui";
 import { getMessages } from "@/i18n/server";
@@ -7,7 +8,11 @@ import { getMessages } from "@/i18n/server";
 export const dynamic = "force-dynamic";
 
 export default async function ForumPage() {
-  const [threads, { m }] = await Promise.all([getForumThreads(), getMessages()]);
+  const [threads, { m }, session] = await Promise.all([
+    getForumThreads(),
+    getMessages(),
+    auth(),
+  ]);
 
   return (
     <div className="space-y-8">
@@ -34,7 +39,7 @@ export default async function ForumPage() {
       </div>
 
       {/* Etkileşimli Arama, Kategori Filtresi ve Konu Listesi */}
-      <ForumThreadList initialThreads={threads} />
+      <ForumThreadList initialThreads={threads} canVote={Boolean(session?.user)} />
     </div>
   );
 }

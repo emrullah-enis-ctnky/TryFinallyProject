@@ -2,7 +2,10 @@
 
 import React, { useState, useLayoutEffect, useEffect, useTransition } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import type { ForumThread, ForumComment } from "./types";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import {
   MessageSquare,
   ThumbsUp,
@@ -25,15 +28,18 @@ import { format, INTL_LOCALES } from "@/i18n/config";
 interface UpvoteButtonProps {
   threadId: string;
   initialVotes: number;
+  canVote?: boolean;
   showLabel?: boolean;
 }
 
 export const UpvoteButton: React.FC<UpvoteButtonProps> = ({
   threadId,
   initialVotes,
+  canVote = true,
   showLabel = false,
 }) => {
   const { m } = useI18n();
+  const router = useRouter();
   const [votes, setVotes] = useState(initialVotes);
   const [hasVoted, setHasVoted] = useState(false);
   const [isPending, setIsPending] = useState(false);
@@ -45,16 +51,26 @@ export const UpvoteButton: React.FC<UpvoteButtonProps> = ({
   }, [initialVotes]);
 
   useLayoutEffect(() => {
+    if (!canVote) {
+      setHasVoted(false);
+      return;
+    }
     const savedVote = localStorage.getItem(storageKey);
     if (savedVote === "true") {
       setHasVoted(true);
     }
-  }, [storageKey]);
+  }, [storageKey, canVote]);
 
   const handleVote = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (isPending) return;
+
+    if (!canVote) {
+      toast.info(m.forum.loginToVote);
+      router.push("/login");
+      return;
+    }
 
     const nextVoted = !hasVoted;
     setHasVoted(nextVoted);
@@ -91,6 +107,7 @@ export const UpvoteButton: React.FC<UpvoteButtonProps> = ({
       type="button"
       onClick={handleVote}
       disabled={isPending}
+      title={!canVote ? m.forum.loginToVote : undefined}
       className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer transition-colors ${
         hasVoted
           ? "bg-primary text-primary-foreground"
@@ -108,13 +125,17 @@ interface CommentUpvoteButtonProps {
   threadId: string;
   commentId: string;
   initialVotes: number;
+  canVote?: boolean;
 }
 
 export const CommentUpvoteButton: React.FC<CommentUpvoteButtonProps> = ({
   threadId,
   commentId,
   initialVotes,
+  canVote = true,
 }) => {
+  const { m } = useI18n();
+  const router = useRouter();
   const [votes, setVotes] = useState(initialVotes || 0);
   const [hasVoted, setHasVoted] = useState(false);
   const [isPending, setIsPending] = useState(false);
@@ -126,14 +147,24 @@ export const CommentUpvoteButton: React.FC<CommentUpvoteButtonProps> = ({
   }, [initialVotes]);
 
   useLayoutEffect(() => {
+    if (!canVote) {
+      setHasVoted(false);
+      return;
+    }
     const savedVote = localStorage.getItem(storageKey);
     if (savedVote === "true") {
       setHasVoted(true);
     }
-  }, [storageKey]);
+  }, [storageKey, canVote]);
 
   const handleVote = async () => {
     if (isPending) return;
+
+    if (!canVote) {
+      toast.info(m.forum.loginToVote);
+      router.push("/login");
+      return;
+    }
 
     const nextVoted = !hasVoted;
     setHasVoted(nextVoted);
@@ -170,6 +201,7 @@ export const CommentUpvoteButton: React.FC<CommentUpvoteButtonProps> = ({
       type="button"
       onClick={handleVote}
       disabled={isPending}
+      title={!canVote ? m.forum.loginToVote : undefined}
       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold cursor-pointer transition-colors ${
         hasVoted
           ? "bg-primary text-primary-foreground"
@@ -201,6 +233,7 @@ interface CommentItemProps {
   isSubmittingReply: boolean;
   onReplySubmit: (e: React.FormEvent, parentCommentId: string) => void;
   canReply: boolean;
+  canVote: boolean;
   canMarkSolution: boolean;
 }
 
@@ -215,6 +248,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
   isSubmittingReply,
   onReplySubmit,
   canReply,
+  canVote,
   canMarkSolution,
 }) => {
   const { locale, m } = useI18n();
@@ -239,10 +273,23 @@ const CommentItem: React.FC<CommentItemProps> = ({
             : "space-y-2"
         } ${isSolution ? "rounded-md ring-1 ring-accent/60 p-3" : ""}`}
       >
-        {/* Yazar & Saat */}
+        {/* Yazar & Saat (Profil resmi ve isim yazarın profiline gider — UC-5) */}
         <div className="flex items-center justify-between text-xs text-muted-foreground">
           <span className="flex items-center gap-2">
-            <span className="font-semibold text-foreground">{comment.authorName}</span>
+            <Link
+              href={`/profile/${comment.authorId}`}
+              title={format(m.forum.viewProfile, { name: comment.authorName })}
+              className="group inline-flex items-center gap-2 text-foreground transition-colors hover:text-primary"
+            >
+              <UserAvatar
+                src={comment.authorImage}
+                name={comment.authorName}
+                sizeClassName="h-6 w-6"
+              />
+              <span className="font-semibold group-hover:underline">
+                {comment.authorName}
+              </span>
+            </Link>
             {isSolution && (
               <span className="inline-flex items-center gap-1 text-accent font-semibold">
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -269,6 +316,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
             threadId={threadId}
             commentId={comment.id}
             initialVotes={comment.votes}
+            canVote={canVote}
           />
           {canReply && (
             <button
@@ -346,6 +394,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
               isSubmittingReply={isSubmittingReply}
               onReplySubmit={onReplySubmit}
               canReply={canReply}
+              canVote={canVote}
               canMarkSolution={canMarkSolution}
             />
           ))}
@@ -360,6 +409,8 @@ interface ForumCommentsSectionProps {
   comments: ForumComment[];
   /** Giriş yapmamış kullanıcı yanıt butonlarını görmez. */
   canReply: boolean;
+  /** Giriş yapmamış kullanıcı oy veremez. */
+  canVote?: boolean;
   /** Sadece konu sahibi yanıtları çözüm olarak işaretleyebilir. */
   canMarkSolution: boolean;
 }
@@ -368,6 +419,7 @@ export const ForumCommentsSection: React.FC<ForumCommentsSectionProps> = ({
   threadId,
   comments,
   canReply,
+  canVote = canReply,
   canMarkSolution,
 }) => {
   const { m } = useI18n();
@@ -419,6 +471,7 @@ export const ForumCommentsSection: React.FC<ForumCommentsSectionProps> = ({
               isSubmittingReply={isSubmittingReply}
               onReplySubmit={handleReplySubmit}
               canReply={canReply}
+              canVote={canVote}
               canMarkSolution={canMarkSolution}
             />
           ))}
@@ -430,14 +483,20 @@ export const ForumCommentsSection: React.FC<ForumCommentsSectionProps> = ({
 
 interface ForumThreadCardProps {
   thread: ForumThread;
+  canVote?: boolean;
   onClick?: (id: string) => void;
 }
 
-export const ForumThreadCard: React.FC<ForumThreadCardProps> = ({ thread, onClick }) => {
+export const ForumThreadCard: React.FC<ForumThreadCardProps> = ({
+  thread,
+  canVote = true,
+  onClick,
+}) => {
   const { m } = useI18n();
+  const router = useRouter();
   return (
     <div
-      onClick={() => onClick?.(thread.id)}
+      onClick={() => (onClick ? onClick(thread.id) : router.push(`/forum/${thread.id}`))}
       className="p-5 rounded-lg border border-border bg-surface text-surface-foreground hover:border-primary/50 transition-colors cursor-pointer shadow-sm"
     >
       <div className="flex items-start justify-between gap-4">
@@ -473,7 +532,7 @@ export const ForumThreadCard: React.FC<ForumThreadCardProps> = ({ thread, onClic
         </div>
 
         <div className="flex flex-col items-end gap-2 text-sm text-muted-foreground shrink-0">
-          <UpvoteButton threadId={thread.id} initialVotes={thread.votes} />
+          <UpvoteButton threadId={thread.id} initialVotes={thread.votes} canVote={canVote} />
           <span className="flex items-center gap-1">
             <MessageSquare className="w-4 h-4" />
             {format(m.forum.replies, { n: thread.commentCount })}
@@ -486,11 +545,15 @@ export const ForumThreadCard: React.FC<ForumThreadCardProps> = ({ thread, onClic
 
 interface ForumThreadListProps {
   initialThreads: ForumThread[];
+  canVote?: boolean;
 }
 
 const CATEGORY_FILTERS = ["ALL", "genel", "algoritmalar", "javascript", "python"];
 
-export const ForumThreadList: React.FC<ForumThreadListProps> = ({ initialThreads }) => {
+export const ForumThreadList: React.FC<ForumThreadListProps> = ({
+  initialThreads,
+  canVote = true,
+}) => {
   const { m } = useI18n();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("ALL");
@@ -597,8 +660,14 @@ export const ForumThreadList: React.FC<ForumThreadListProps> = ({ initialThreads
                         {m.common.resolved}
                       </span>
                     )}
-                    <span className="text-xs text-muted-foreground">
-                      {format(m.forum.postedBy, { name: thread.authorName })}
+                    <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <UserAvatar
+                        src={thread.authorImage}
+                        name={thread.authorName}
+                        sizeClassName="h-5 w-5"
+                        interactive={false}
+                      />
+                      <span>{format(m.forum.postedBy, { name: thread.authorName })}</span>
                     </span>
                   </div>
 
@@ -624,7 +693,11 @@ export const ForumThreadList: React.FC<ForumThreadListProps> = ({ initialThreads
                 </div>
 
                 <div className="flex flex-col items-end gap-2 text-xs text-muted-foreground shrink-0">
-                  <UpvoteButton threadId={thread.id} initialVotes={thread.votes} />
+                  <UpvoteButton
+                    threadId={thread.id}
+                    initialVotes={thread.votes}
+                    canVote={canVote}
+                  />
                   <span className="flex items-center gap-1">
                     <MessageSquare className="w-3.5 h-3.5" />
                     {format(m.forum.replies, { n: thread.commentCount })}

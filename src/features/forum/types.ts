@@ -15,6 +15,7 @@ export interface ForumComment {
   threadId: string;
   authorId: string;
   authorName: string;
+  authorImage?: string | null;
   content: string;
   createdAt: string;
   votes: number;
@@ -30,6 +31,7 @@ export interface ForumThread {
   tags: string[];
   authorId: string;
   authorName: string;
+  authorImage?: string | null;
   createdAt: string;
   votes: number;
   commentCount: number;

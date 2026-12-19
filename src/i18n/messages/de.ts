@@ -38,13 +38,12 @@ export const de: Messages = {
     lernpfad: "Lernpfad",
   },
   landing: {
-    heroBadge:
-      "Entwickelt für die Entwickler von morgen (sofern ihr einen Job findet)",
+    heroBadge: "Entwickelt für die Entwickler von morgen",
     heroTitle: "Mach deinen ersten Schritt",
     heroTitleAccent: "ins Programmieren",
     heroText:
       "Lerne Programmieren durch Ausprobieren statt durch Auswendiglernen. Löse spannende Übungen und hol dir KI-Unterstützung, wenn du nicht weiterkommst.",
-    heroCta: "Jetzt starten — 250 €",
+    heroCta: "Jetzt kostenlos starten",
     explore: "Entdecken",
     featuresTitle: "Aufgaben passend zu",
     featuresTitleAccent: "deinem Niveau",
@@ -89,7 +88,7 @@ export const de: Messages = {
     startPractice: "Jetzt üben",
     askExplore: "Fragen & Entdecken",
     starterPractice: "Einstiegsübungen",
-    guide: "Hilfe-Leitfaden (in Entwicklung)",
+    guide: "Hilfe-Leitfaden",
     guideExplanation:
       "Schon eine fehlende Klammer oder ein fehlendes Semikolon kann den Computer verwirren.",
     guideConcept: "Code Zeile für Zeile verfolgen",
@@ -127,6 +126,11 @@ export const de: Messages = {
       "Löse deine erste Aufgabe, um hier deinen Fortschritt zu sehen.",
     solvedWith: "gelöst mit {language}",
     success: "Erfolgreich",
+    publicMember: "Community-Mitglied",
+    publicNoBadges: "Dieses Mitglied hat noch keine Abzeichen erhalten.",
+    publicNoSolutions: "Dieses Mitglied hat noch keine Aufgaben gelöst.",
+    viewOwnProfile: "Zu meinem Profil",
+    backToForum: "Zurück zum Forum",
   },
   badges: {
     "badge-first-code": {
@@ -325,6 +329,11 @@ export const de: Messages = {
     questionId: "Frage #{id}",
     replyTitle: "Antworte auch du",
     loginToReply: "Melde dich an, um zu antworten.",
+    loginToVote: "Melde dich an, um Beiträge zu bewerten.",
+    viewProfile: "Profil von {name} ansehen",
+    requiredFieldsError: "Titel und Inhalt sind Pflichtfelder.",
+    onlyOwnerSolutionError:
+      "Nur die Erstellerin oder der Ersteller des Themas kann eine Antwort als Lösung markieren.",
     acceptedSolution: "Lösung",
     markSolution: "Als Lösung markieren",
     unmarkSolution: "Markierung entfernen",
@@ -399,5 +408,56 @@ export const de: Messages = {
         covers: "1D- und 2D-DP, Münz- und Summenprobleme, längste gemeinsame und aufsteigende Teilfolge, Intervall-DP.",
       },
     },
+  },
+  api: {
+    submissions: {
+      loginToSubmit: "Melde dich an, um Code einzureichen.",
+      loginToViewHistory: "Melde dich an, um deine Einreichungen zu sehen.",
+      loginRequired: "Anmeldung erforderlich.",
+      invalidBody: "Ungültiger Anfrageinhalt.",
+      invalidProblem: "Ungültige Aufgabe.",
+      unsupportedLanguage: "Nicht unterstützte Programmiersprache.",
+      emptyCode: "Der Code darf nicht leer sein.",
+      codeTooLong: "Der Code ist zu lang (höchstens 64 KB).",
+      invalidKind: "'kind' muss 'run' oder 'submit' sein.",
+      problemNotFound: "Aufgabe nicht gefunden.",
+      submissionNotFound: "Einreichung nicht gefunden.",
+      alreadyRunning:
+        "Deine vorherige Einreichung wird noch geprüft. Bitte versuche es gleich erneut.",
+      problemParamRequired: "Der Parameter 'problem' ist erforderlich.",
+    },
+    ai: {
+      invalidJson: "Der Anfrageinhalt ist kein gültiges JSON.",
+      invalidBody: "Ungültiger Anfrageinhalt.",
+      invalidLanguage: "'language' muss cpp, java oder python sein.",
+      invalidResponseLanguage: "'responseLanguage' muss tr, en oder de sein.",
+      invalidAction: "'action' muss explain-error, hint, review oder chat sein.",
+      invalidHintLevel: "'hintLevel' muss 1, 2 oder 3 sein.",
+      emptyReviewCode: "Der zu prüfende Code darf nicht leer sein.",
+      fieldMustBeString: "'{field}' muss ein Text sein.",
+      fieldEmpty: "'{field}' darf nicht leer sein.",
+      fieldTooLong: "'{field}' darf höchstens {max} Zeichen lang sein.",
+      historyMustBeArray: "'history' muss eine Liste sein.",
+      historyItemInvalid: "'history[{index}]' ist ungültig.",
+      historyRoleInvalid: "'history[{index}].role' ist ungültig.",
+      historyContentInvalid: "'history[{index}].content' muss ein Text sein.",
+      rateLimited:
+        "Du hast zu viele Anfragen gesendet. Bitte versuche es in {seconds} Sekunden erneut.",
+      unavailable:
+        "Der KI-Assistent ist momentan nicht erreichbar. Bitte versuche es später erneut.",
+    },
+  },
+  errors: {
+    notFoundBadge: "Fehler 404",
+    notFoundTitle: "Seite nicht gefunden",
+    notFoundText:
+      "Der Link ist möglicherweise fehlerhaft oder die Seite wurde verschoben. Über die Schaltflächen unten gelangst du zurück zur Plattform.",
+    serverErrorBadge: "Fehler 500",
+    serverErrorTitle: "Ein unerwarteter Fehler ist aufgetreten",
+    serverErrorText:
+      "Bei der Verarbeitung ist ein technisches Problem aufgetreten. Bitte versuche es erneut oder kehre zur Startseite zurück.",
+    tryAgain: "Erneut versuchen",
+    backHome: "Zur Startseite",
+    browseProblems: "Aufgaben ansehen",
   },
 };

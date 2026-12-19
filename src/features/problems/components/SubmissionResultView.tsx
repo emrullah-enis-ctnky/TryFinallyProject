@@ -104,12 +104,13 @@ export function SubmissionResultView({
   const result = submission.result;
   const failedTest = result?.failedTest;
 
+  const verdictLabel = m.judge.verdicts[submission.status];
   const aiErrorMessage =
     result?.compileOutput ||
     failedTest?.error ||
     (failedTest && !failedTest.isHidden
-      ? `Durum: ${submission.status} | Girdi: ${failedTest.input ?? "-"} | Beklenen: ${failedTest.expectedOutput ?? "-"} | Çıktı: ${failedTest.actualOutput ?? "null"}`
-      : `Durum: ${submission.status} (${submission.passedCount}/${submission.totalCount} test geçti)`);
+      ? `${verdictLabel} | ${m.judge.inputLabel} ${failedTest.input ?? "-"} | ${m.judge.expectedOutput} ${failedTest.expectedOutput ?? "-"} | ${m.judge.yourOutput} ${failedTest.actualOutput ?? "null"}`
+      : `${verdictLabel} (${format(m.judge.passed, { passed: submission.passedCount, total: submission.totalCount })})`);
 
   return (
     <div className="space-y-4 text-xs">

@@ -36,11 +36,12 @@ export interface LeaderboardData {
 function toEntry(
   user: RankedUser,
   rank: number,
-  currentUserId?: string
+  currentUserId: string | undefined,
+  defaultName: string,
 ): LeaderboardEntry {
   return {
     id: user.id,
-    name: user.name?.trim() || "TryFinally Kullanıcısı",
+    name: user.name?.trim() || defaultName,
     totalPoints: user.totalPoints,
     level: user.level,
     rank,
@@ -53,7 +54,8 @@ function toEntry(
  * E-posta adresleri veya diğer özel kullanıcı bilgileri dışarı aktarılmaz.
  */
 export async function getLeaderboard(
-  currentUserEmail?: string | null
+  currentUserEmail?: string | null,
+  defaultName = "TryFinally Kullanıcısı",
 ): Promise<LeaderboardData> {
   const [users, totalUsers, currentUser] = await Promise.all([
     db.user.findMany({
@@ -71,7 +73,7 @@ export async function getLeaderboard(
   ]);
 
   const entries = users.map((user, index) =>
-    toEntry(user, index + 1, currentUser?.id)
+    toEntry(user, index + 1, currentUser?.id, defaultName)
   );
 
   // Kullanıcı ilk 20'deyse kendi sırasını zaten biliyoruz.
@@ -95,7 +97,8 @@ export async function getLeaderboard(
     currentUserEntry = toEntry(
       currentUser,
       usersAhead + 1,
-      currentUser.id
+      currentUser.id,
+      defaultName,
     );
   }
 

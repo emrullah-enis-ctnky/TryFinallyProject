@@ -7,7 +7,7 @@ import db from "@/lib/db";
 import { logger } from "@/lib/logger";
 import { FORUM_CATEGORIES, type ForumCategory, type ForumComment, type ForumThread } from "./types";
 
-const AUTHOR = { select: { id: true, name: true, email: true } } as const;
+const AUTHOR = { select: { id: true, name: true, email: true, image: true } } as const;
 
 function authorName(author: { name: string | null; email: string | null }): string {
   return author.name || author.email?.split("@")[0] || "?";
@@ -26,7 +26,7 @@ type ThreadRow = {
   votes: number;
   isResolved: boolean;
   createdAt: Date;
-  author: { id: string; name: string | null; email: string | null };
+  author: { id: string; name: string | null; email: string | null; image: string | null };
 };
 
 function toThread(row: ThreadRow, commentCount: number): ForumThread {
@@ -38,6 +38,7 @@ function toThread(row: ThreadRow, commentCount: number): ForumThread {
     tags: row.tags,
     authorId: row.author.id,
     authorName: authorName(row.author),
+    authorImage: row.author.image,
     createdAt: row.createdAt.toISOString(),
     votes: row.votes,
     commentCount,
@@ -70,6 +71,7 @@ export async function getThreadById(id: string): Promise<ForumThread | null> {
       threadId: comment.threadId,
       authorId: comment.author.id,
       authorName: authorName(comment.author),
+      authorImage: comment.author.image,
       content: comment.content,
       createdAt: comment.createdAt.toISOString(),
       votes: comment.votes,

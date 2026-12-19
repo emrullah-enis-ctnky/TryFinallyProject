@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { auth } from "@/auth";
 import { currentDbUserId } from "@/lib/session-user";
-import { ArrowLeft, CheckCircle2, User, AlertCircle, Send } from "lucide-react";
+import { ArrowLeft, CheckCircle2, AlertCircle, Send } from "lucide-react";
 import { getThreadById } from "@/features/forum/service";
 import { addCommentAction } from "@/features/forum/actions";
 import { UpvoteButton, ForumCommentsSection } from "@/features/forum/ui";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import { getMessages } from "@/i18n/server";
 import { format } from "@/i18n/config";
 import { INTL_LOCALES } from "@/i18n/config";
@@ -82,10 +83,18 @@ export default async function ThreadDetailPage({ params }: ThreadDetailPageProps
         <h1 className="text-2xl font-black text-foreground">{thread.title}</h1>
 
         <div className="flex items-center gap-3 text-xs text-muted-foreground border-b border-border pb-4">
-          <div className="flex items-center gap-1.5 font-medium text-foreground">
-            <User className="w-4 h-4 text-primary" />
-            <span>{thread.authorName}</span>
-          </div>
+          <Link
+            href={`/profile/${thread.authorId}`}
+            title={format(m.forum.viewProfile, { name: thread.authorName })}
+            className="group inline-flex items-center gap-2 font-medium text-foreground transition-colors hover:text-primary"
+          >
+            <UserAvatar
+              src={thread.authorImage}
+              name={thread.authorName}
+              sizeClassName="h-7 w-7"
+            />
+            <span className="group-hover:underline">{thread.authorName}</span>
+          </Link>
           <span>•</span>
           <span>{new Date(thread.createdAt).toLocaleDateString(INTL_LOCALES[locale])}</span>
         </div>
@@ -108,7 +117,12 @@ export default async function ThreadDetailPage({ params }: ThreadDetailPageProps
         )}
 
         <div className="flex items-center gap-3 pt-4 border-t border-border">
-          <UpvoteButton threadId={thread.id} initialVotes={thread.votes} showLabel />
+          <UpvoteButton
+            threadId={thread.id}
+            initialVotes={thread.votes}
+            canVote={isLoggedIn}
+            showLabel
+          />
         </div>
       </div>
 
@@ -117,6 +131,7 @@ export default async function ThreadDetailPage({ params }: ThreadDetailPageProps
         threadId={thread.id}
         comments={comments}
         canReply={isLoggedIn}
+        canVote={isLoggedIn}
         canMarkSolution={viewerId !== null && viewerId === thread.authorId}
       />
 

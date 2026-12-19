@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { currentDbUser } from "@/lib/session-user";
+import { getMessages } from "@/i18n/server";
 import {
   createThread,
   addCommentToThread,
@@ -30,7 +31,8 @@ export async function createThreadAction(formData: FormData) {
   const tagsRaw = formData.get("tags")?.toString() || "";
 
   if (!title || !content) {
-    throw new Error("Başlık ve içerik alanları zorunludur.");
+    const { m } = await getMessages();
+    throw new Error(m.forum.requiredFieldsError);
   }
 
   const tags = tagsRaw
@@ -56,6 +58,7 @@ export async function addCommentAction(threadId: string, content: string, parent
 }
 
 export async function toggleVoteAction(threadId: string, increment: boolean) {
+  await requireUser();
   const updatedVotes = await toggleThreadVote(threadId, increment);
   revalidatePath("/forum");
   revalidatePath(`/forum/${threadId}`);
@@ -63,6 +66,7 @@ export async function toggleVoteAction(threadId: string, increment: boolean) {
 }
 
 export async function toggleCommentVoteAction(threadId: string, commentId: string, increment: boolean) {
+  await requireUser();
   const updatedVotes = await toggleCommentVote(threadId, commentId, increment);
   revalidatePath(`/forum/${threadId}`);
   return updatedVotes;
@@ -72,7 +76,10 @@ export async function toggleCommentVoteAction(threadId: string, commentId: strin
 export async function toggleSolutionAction(threadId: string, commentId: string) {
   const user = await requireUser();
   const changed = await toggleAcceptedAnswer(threadId, commentId, user.id);
-  if (!changed) throw new Error("Bu yanıtı sadece konunun sahibi çözüm olarak işaretleyebilir.");
+  if (!changed) {
+    const { m } = await getMessages();
+    throw new Error(m.forum.onlyOwnerSolutionError);
+  }
   revalidatePath(`/forum/${threadId}`);
   revalidatePath("/forum");
 }

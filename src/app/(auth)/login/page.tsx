@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { signIn } from "@/auth";
+import { isTestLoginEnabled, signIn } from "@/auth";
 import { Code2, Zap } from "lucide-react";
 import { getMessages } from "@/i18n/server";
 
@@ -36,7 +36,7 @@ export default async function LoginPage() {
           <form
             action={async () => {
               "use server";
-              await signIn("google", { redirectTo: "/user" });
+              await signIn("google", { redirectTo: "/user/profile" });
             }}
           >
             <button
@@ -53,29 +53,31 @@ export default async function LoginPage() {
             </button>
           </form>
 
-          {/* Ayırıcı Çizgi */}
-          <div className="relative flex items-center py-2">
-            <div className="flex-grow border-t border-border"></div>
-            <span className="flex-shrink-0 mx-4 text-xs text-muted-foreground uppercase tracking-wider">{m.login.or}</span>
-            <div className="flex-grow border-t border-border"></div>
-          </div>
+          {/* 2. Test Girişi Butonu (Sadece Geliştirme Ortamında Aktif) */}
+          {isTestLoginEnabled && (
+            <>
+              <div className="relative flex items-center py-2">
+                <div className="flex-grow border-t border-border"></div>
+                <span className="flex-shrink-0 mx-4 text-xs text-muted-foreground uppercase tracking-wider">{m.login.or}</span>
+                <div className="flex-grow border-t border-border"></div>
+              </div>
 
-          {/* 2. Test Girişi Butonu (Sadece Geliştirme Ortamında İşinize Yarar) */}
-          <form
-            action={async () => {
-              "use server";
-              // "credentials" sağlayıcısını çağırıyoruz
-              await signIn("credentials", { redirectTo: "/user" });
-            }}
-          >
-            <button
-              type="submit"
-              className="w-full flex items-center justify-center gap-3 bg-secondary text-secondary-foreground font-medium py-3 px-4 rounded-xl hover:bg-secondary/80 border border-border transition-colors shadow-sm"
-            >
-              <Zap className="w-5 h-5 text-accent" />
-              {m.login.testAccount}
-            </button>
-          </form>
+              <form
+                action={async () => {
+                  "use server";
+                  await signIn("credentials", { redirectTo: "/user/profile" });
+                }}
+              >
+                <button
+                  type="submit"
+                  className="w-full flex items-center justify-center gap-3 bg-secondary text-secondary-foreground font-medium py-3 px-4 rounded-xl hover:bg-secondary/80 border border-border transition-colors shadow-sm"
+                >
+                  <Zap className="w-5 h-5 text-accent" />
+                  {m.login.testAccount}
+                </button>
+              </form>
+            </>
+          )}
         </div>
 
         <div className="text-xs text-muted-foreground pt-4 border-t border-border/50">

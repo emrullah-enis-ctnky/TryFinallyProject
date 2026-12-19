@@ -1,15 +1,14 @@
 // *****************************
 // Bu dosyaya dokunmayın
 // *****************************
-import { auth } from "@/auth"; 
+import { auth } from "@/auth";
 
 export default auth((req) => {
-  const isLoggedIn = !!req.auth; 
+  const isLoggedIn = !!req.auth;
   const { pathname } = req.nextUrl;
 
- 
   const isProtectedRoute = pathname.startsWith("/user");
-  
+
   const isAuthRoute = pathname.startsWith("/login");
 
   if (isAuthRoute) {
@@ -28,7 +27,5 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: [
-    '/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)',
-  ],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
 };
