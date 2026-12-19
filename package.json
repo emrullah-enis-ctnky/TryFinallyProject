@@ -9,14 +9,13 @@
     "start": "next start",
     "lint": "next lint",
     "db:seed": "tsx prisma/seed-forum.ts",
-    "test": "tsx --test \"tests/gamification/*.test.ts\" \"tests/judge/*.test.ts\" \"tests/forum/*.test.ts\"",
+    "test": "tsx --test \"tests/gamification/*.test.ts\" \"tests/judge/*.test.ts\" \"tests/forum/*.test.ts\" \"tests/problems/*.test.ts\"",
     "test:api": "tsx --test \"tests/api/*.test.ts\"",
     "judge:worker": "tsx judge/worker.ts",
     "judge:try": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON judge/try.ts",
     "judge:selftest": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON judge/selftest.ts",
     "judge:check": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON judge/check-problems.ts",
-    "judge:images": "docker pull python:3.12-slim && docker pull eclipse-temurin:21-jdk && docker pull gcc:14",
-    "ai:selftest": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/ai-selftest.ts"
+    "judge:images": "docker pull python:3.12-slim && docker pull eclipse-temurin:21-jdk && docker pull gcc:14"
   },
   "dependencies": {
     "@codemirror/lang-cpp": "^6.0.3",

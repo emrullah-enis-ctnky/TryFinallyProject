@@ -16,7 +16,7 @@ Projekt im Kurs INF303 Software Engineering (Türkisch-Deutsche Universität, Wi
 - **Gamification**: Punkte für die erste richtige Lösung, Level, Abzeichen, Rangliste, Profilseite
 - **KI-Assistent** (Google Gemini): Hinweise in Stufen, Fehlererklärung, Code-Bewertung – ohne fertige Lösung
 - **Forum**: Themen, verschachtelte Antworten, Bewertungen, Antwort als Lösung markieren
-- **Lernpfad** mit Lektionen und passenden Übungsaufgaben; der Fortschritt wird im Browser gespeichert
+- **Lernpfad**: strukturierter 7-Stufen-Lernpfad mit 73 zugeordneten Übungsaufgaben
 - **Oberfläche** auf Türkisch, Englisch und Deutsch umschaltbar
 
 ## Voraussetzungen
@@ -38,7 +38,7 @@ cp .env.example .env
 # 3. Abhängigkeiten installieren
 npm ci
 
-# 4. Datenbank starten und Tabellen anlegen
+# 4. Datenbank starten, Migrationen ausführen und Prisma-Client erzeugen
 docker compose up -d
 npx prisma migrate deploy
 npx prisma generate
@@ -61,23 +61,23 @@ Ohne laufenden Judge-Worker bleiben Einreichungen im Zustand „wartet“.
 
 ### Anmelden
 
-- **Testkonto** (nur Entwicklungsumgebung): Auf der Login-Seite „Schnellanmeldung mit Testkonto“ klicken. Dafür sind keine Zugangsdaten nötig.
-- **Google**: `AUTH_GOOGLE_ID` und `AUTH_GOOGLE_SECRET` in `.env` eintragen (OAuth-Client in der Google Cloud Console,
+- **Testkonto** (nur in der Entwicklungsumgebung aktiv, im Produktivbetrieb deaktiviert): Auf der Login-Seite „Schnellanmeldung mit Testkonto“ klicken – ohne Zugangsdaten.
+- **Google (optional)**: `AUTH_GOOGLE_ID` und `AUTH_GOOGLE_SECRET` in `.env` eintragen (OAuth-Client in der Google Cloud Console,
   Weiterleitungs-URL `http://localhost:3000/api/auth/callback/google`) und `AUTH_SECRET` setzen (z. B. `npx auth secret`).
 
-### KI-Assistent
+### KI-Assistent (optional)
 
-`GEMINI_API_KEY` in `.env` eintragen (kostenlos unter https://aistudio.google.com/app/apikey). Ohne Schlüssel zeigt der
-Assistent einen allgemeinen Hinweis; alles andere funktioniert weiter.
+`GEMINI_API_KEY` in `.env` eintragen (kostenlos unter https://aistudio.google.com/app/apikey). Ohne Schlüssel liefert der
+Assistent allgemeine Fallback-Hinweise in der gewählten Sprache; alle anderen Funktionen arbeiten uneingeschränkt weiter.
 
 ## Tests
 
 | Befehl | Was wird geprüft? | Voraussetzung |
 | :--- | :--- | :--- |
-| `npm test` | Gamification, Judge-Komponenten (inkl. Sandbox), Forum-Service | Datenbank und Docker laufen |
-| `npm run test:api` | Schnittstelle `/api/submissions` (401/400/404/429/202) | zusätzlich `npm run dev` |
-| `npm run judge:selftest` | 12 absichtlich fehlerhafte Lösungen erhalten das erwartete Ergebnis | Docker |
-| `npm run judge:check` | Musterlösungen aller 150 Aufgaben in allen drei Sprachen | Docker |
+| `npm test` | Gamification, Judge-Komponenten (inkl. Sandbox), Forum-Service, Aufgabenliste | Datenbank und Docker laufen |
+| `npm run test:api` | Schnittstellen `/api/submissions` (401/400/404/429/202) und `/api/ai` (Längen-/Ratenlimits) | zusätzlich `npm run dev` und `npm run judge:worker` |
+| `npm run judge:selftest` | 15 absichtlich fehlerhafte Lösungen (5 Fehlerarten × 3 Sprachen) erhalten das erwartete Ergebnis | Docker |
+| `npm run judge:check` | Musterlösungen aller 150 Aufgaben in allen drei Sprachen (450 Lösungen) | Docker |
 | `npx tsx tests/perf/response-time.ts` | Antwortzeit von 60 Einreichungen (NFA-6) | `npm run dev` und `npm run judge:worker` |
 
 ## Projektstruktur
@@ -87,7 +87,7 @@ judge/            Judge-Worker, Engine (Codegenerierung, Sandbox, Vergleich) und
 problems/<slug>/  eine Aufgabe: tr.md, en.md, de.md, testcases.json, solutions/
 prisma/           Datenbankschema, Migrationen, Beispieldaten
 src/app/          Seiten und API (Next.js App Router)
-src/features/     Module: ai, forum, gamification, judge, learn, problems, runner
+src/features/     Module: ai, forum, gamification, judge, problems, runner
 src/i18n/         Texte der Oberfläche (tr, en, de)
 tests/            automatische Tests
 ```
